@@ -34,6 +34,17 @@ test('audit accounts separately for playable records and all assessment appearan
   }
 })
 
+test('all 421 original IDs have primary placements in the eight official modules', () => {
+  const modules = new Set(read('public/data/modules.json').map(m => m.title))
+  const {mapping} = read('public/data/reviewer-index.json')
+  const originals = Object.entries(mapping).filter(([, q]) => q.bank === 'original')
+  assert.deepEqual(originals.map(([id]) => Number(id)), Array.from({length:421}, (_, i) => i + 1))
+  assert.ok(originals.every(([,q]) => modules.has(q.module)))
+  const mixed = originals.filter(([,q]) => q.mappingBasis === 'reviewed primary module')
+  assert.equal(mixed.length,206)
+  assert.ok(mixed.every(([,q]) => q.mappingNote && /section [1-8]\.\d+/.test(q.courseCitation)))
+})
+
 test('private bank loads with unique stable IDs, valid keys, accessible text and ledger references',
   {skip: !existsSync(privateBank)}, () => {
     const data = read('local-data/questions.json')

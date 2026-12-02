@@ -276,11 +276,21 @@ def import_source(source_root, capture=False):
     reviewed_file = ROOT / "scripts" / "reviewed-keys.json"
     reviewed = json_file(reviewed_file) if reviewed_file.exists() else {}
     course = CourseIndex(module_list, pages)
+    module_reviews = json_file(ROOT / "scripts" / "original-module-review.json")
     missing, groups = [], defaultdict(list)
     questions = []
     for row in raw:
         bank = "bonus" if row["id"] in known_ids else "original"
         q = convert(row, bank, course, image_map, source_root, notes, reviewed, capture, missing)
+        if bank == "original" and str(row["id"]) in module_reviews:
+            placement = module_reviews[str(row["id"])]
+            module = module_list[int(placement["section"].split(".")[0]) - 1]
+            section = next(s for s in module["topics"] if s["section"] == placement["section"])
+            q.update(module=module["title"], topic=section["title"], mappingBasis="reviewed primary module",
+                     mappingNote=placement["note"], courseCitation=f"{Path(module['path']).name}, section {section['section']}, PDF pp. {placement['pages']}")
+            evidence = reviewed.get(str(row["id"]))
+            if evidence:
+                q["courseCitation"] += " · " + evidence["citation"]
         questions.append(q)
         key = hashlib.sha256(json.dumps(fingerprint(row), ensure_ascii=False).encode()).hexdigest()[:16]
         groups[key].append(q)
@@ -344,6 +354,7 @@ def import_source(source_root, capture=False):
         "assetWarnings": [q["id"] for q in questions if q.get("assetNote") or q.get("answerAssetNote")],
         "embeddedImages": sum(len(q["assets"]) + len(q["answerAssets"]) for q in questions),
         "courseReviews": list(reviewed),
+        "reviewedOriginalPlacements": list(module_reviews),
         "textExhibits": sum(bool(q["exhibit"]) for q in questions),
         "verifiedEligible": dict(Counter(q["bank"] for q in questions if not q["disputed"] and q["correctOptionIds"])),
         "validationFailures": [],
@@ -364,8 +375,9 @@ def write_report(audit):
         "The upstream UI embeds a second copy of the bonus bank for offline play. This copy has the same role as its JSON file "
         "and is counted once.", "",
         "The inspected repository root and README provide no redistribution license. The private local bank lives in "
-        "`local-data/questions.json`. The static build contains the course index and accepts a personal bank import. "
-        "The supplied course ZIPs and the reviewer stay out of the deployable directory.", "",
+        "`local-data/questions.json`. On first use, the static application retrieves the pinned upstream files and stores the "
+        "decoded bank in the learner's browser. Study continues from that local copy. The build ships an authored course "
+        "classification index with the game. A personal JSON import is also supported.", "",
         "## Source integrity", "",
     ]
     if audit["sourceFetchError"]:
@@ -382,8 +394,10 @@ def write_report(audit):
     lines += ["", "### Course mapping", "", "| Official module or review group | Original | Bonus |", "|---|---:|---:|"]
     for label, groups in sorted(audit["byModule"].items()):
         lines.append(f"| {label} | {groups.get('original', 0)} | {groups.get('bonus', 0)} |")
-    lines += ["", "Numbered source banks, Linux Review and Python Review map directly to the course module. "
-              "Mixed final and assessment items use shared, rarity-weighted vocabulary from the prompt, options and slide text. "
+    lines += ["", "Numbered source banks, Linux Review and Python Review map directly to the course module. All 206 mixed "
+              "finals questions have a reviewed primary module and section citation. The rationale identifies supporting topics "
+              "where a question spans modules. [Reviewed original placements](scripts/original-module-review.json)", "",
+              "Remaining mixed bonus items use shared, rarity-weighted vocabulary from the prompt, options and slide text. "
               "A low score or small lead over another module places the item in Cross-module review. Topic and related-reading "
               "suggestions use the closest slide in the selected module. Each record retains its original bank label and mapping basis.", "",
               "| Mapping evidence | Questions |","|---|---:|"]
@@ -425,14 +439,37 @@ def write_report(audit):
     if not audit["imageInventoryComplete"]:
         lines += ["The raw HTML reader omitted the oversized inline image dictionary. The full raster count is unknown. "
                   "Items referring to exhibits carry a visible notice where the original image could not be checked. "
-                  "Original-318 also references a separate JPEG. A complete source checkout allows the importer to preserve inline "
-                  "images and retry the source JPEG. The application reads exhibits locally.", ""]
+                  "Original-318 also references a separate JPEG. The browser's pinned import and the local-checkout importer "
+                  "read the full source dictionary when it is available, then store supported images with the bank. "
+                  "The application displays exhibits from the local copy.", ""]
     if audit["missingAssets"]:
         lines += [f"- {item['id']} ({item['role']}) · {item['reason']}" for item in audit["missingAssets"]]
     lines += ["", f"The importer reported {len(audit['validationFailures'])} source ID, bank membership or answer-reference validation failures. "
               "The machine-readable audit includes type and module totals, exact duplicate groups, asset warnings, conflicting keys and excluded occurrences. "
               "[Machine-readable audit](data-audit.json)", ""]
     (ROOT / "DATA-AUDIT.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_browser_index(bank):
+    """Only export our classifications, review decisions and course pointers."""
+    review_path = ROOT / "scripts" / "reviewed-keys.json"
+    reviewed = json_file(review_path) if review_path.exists() else {}
+    mapping = {}
+    for question in bank["questions"]:
+        sid = question["sourceId"]
+        row = {k: question[k] for k in ("bank", "module", "topic", "courseCitation", "mappingBasis",
+                                         "duplicateGroup", "shuffleSafe")}
+        if question.get("mappingNote"):
+            row["mappingNote"] = question["mappingNote"]
+        note = question["disputeNote"] or ""
+        row["flaggedSourceNotes"] = [i for i, s in enumerate(question["sourceKeyNotes"]) if s in note]
+        if sid in reviewed and reviewed[sid]["disputed"]:
+            row["reviewNote"] = reviewed[sid]["note"]
+        if "Duplicate source occurrences have different keys." in note:
+            row["conflictingDuplicate"] = True
+        mapping[sid] = row
+    save_json(ROOT / "public" / "data" / "reviewer-index.json",
+              {"version": 1, "commit": bank["source"]["commit"], "mapping": mapping})
 
 
 def main():
@@ -445,6 +482,7 @@ def main():
     save_json(out, bank)
     save_json(ROOT / "data-audit.json", audit)
     write_report(audit)
+    write_browser_index(bank)
     print(f"Imported {len(bank['questions'])} questions into {out}")
 
 

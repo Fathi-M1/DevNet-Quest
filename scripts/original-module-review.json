@@ -1,0 +1,1032 @@
+{
+  "1": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "2": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "3": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "4": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "5": {
+    "section": "5.6",
+    "pages": "64–85",
+    "note": "The tested operation diagnoses network addressing or reachability from a host."
+  },
+  "6": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "7": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "8": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "9": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "10": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "11": {
+    "section": "5.2",
+    "pages": "13–21",
+    "note": "These questions assess link-layer addressing and delivery on the local network."
+  },
+  "12": {
+    "section": "8.2",
+    "pages": "5–6",
+    "note": "Cisco SDKs package tools for developers working with platform APIs."
+  },
+  "13": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "14": {
+    "section": "8.3",
+    "pages": "15–16",
+    "note": "RESTCONF payload encoding is part of model-driven device programmability. The item also draws on the data formats introduced in Module 3."
+  },
+  "15": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "16": {
+    "section": "7.2",
+    "pages": "14–21",
+    "note": "DevOps and site reliability engineering share principles for running reliable software."
+  },
+  "17": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "18": {
+    "section": "7.4",
+    "pages": "31–89",
+    "note": "The course groups Ansible configuration and stateless automation design within automation tools."
+  },
+  "19": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "20": {
+    "section": "6.4",
+    "pages": "51",
+    "note": "The reverse proxy sits between clients and application servers, within the course treatment of application delivery infrastructure."
+  },
+  "21": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "22": {
+    "section": "6.2",
+    "pages": "17–32",
+    "note": "These questions concern building and deploying application container images."
+  },
+  "23": {
+    "section": "7.6",
+    "pages": "95–103",
+    "note": "The pyATS workflow covers test execution, libraries and creating an isolated Python environment."
+  },
+  "24": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "25": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "26": {
+    "section": "7.3",
+    "pages": "22–30",
+    "note": "The course treats shell selection and remote scripts as basic automation scripting."
+  },
+  "27": {
+    "section": "7.5",
+    "pages": "90–94",
+    "note": "Managing configuration changes and immutable infrastructure is part of infrastructure as code."
+  },
+  "28": {
+    "section": "7.5",
+    "pages": "90–94",
+    "note": "Managing configuration changes and immutable infrastructure is part of infrastructure as code."
+  },
+  "29": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  },
+  "30": {
+    "section": "3.4",
+    "pages": "51–60",
+    "note": "Methods, classes and conventions are Python design concepts covered in coding basics."
+  },
+  "31": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "32": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "33": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "34": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "35": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  },
+  "36": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "37": {
+    "section": "8.4",
+    "pages": "50–55",
+    "note": "The code works with the NSO device datastore. Its HTTP authentication also draws on Module 4."
+  },
+  "38": {
+    "section": "8.5",
+    "pages": "62–90",
+    "note": "UCS and Intersight are Cisco platforms for managing compute infrastructure."
+  },
+  "39": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "40": {
+    "section": "8.3",
+    "pages": "7–20",
+    "note": "The assessed concepts are model-driven device management, its protocols and its programming tools."
+  },
+  "41": {
+    "section": "8.4",
+    "pages": "26–30",
+    "note": "The exercise assembles a client for DNA Center's controller API. HTTP authentication is a supporting Module 4 topic."
+  },
+  "42": {
+    "section": "8.4",
+    "pages": "26–30",
+    "note": "The exercise assembles a client for DNA Center's controller API. HTTP authentication is a supporting Module 4 topic."
+  },
+  "43": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "44": {
+    "section": "8.4",
+    "pages": "21–61",
+    "note": "These questions address network controllers and the APIs available for managing their networks."
+  },
+  "45": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "46": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "47": {
+    "section": "6.2",
+    "pages": "17–32",
+    "note": "These questions concern building and deploying application container images."
+  },
+  "48": {
+    "section": "6.1",
+    "pages": "7",
+    "note": "The question compares guest operating systems and hypervisors as deployment models."
+  },
+  "49": {
+    "section": "6.4",
+    "pages": "47–49",
+    "note": "Traffic distribution and staged deployment are load-balancer use cases in the application delivery network."
+  },
+  "50": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "51": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "52": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "53": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "54": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "55": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "56": {
+    "section": "7.1",
+    "pages": "5–8",
+    "note": "The learning objective is to distinguish inventory collection from automation that changes infrastructure."
+  },
+  "57": {
+    "section": "6.5",
+    "pages": "55",
+    "note": "The CSR1000v deployment lab tests HTTPS connectivity and certificate trust. See 7.0.3 Lab - Install the CSR1000v VM, Part 2, filed under Module 6."
+  },
+  "58": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "59": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "60": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "61": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "62": {
+    "section": "5.6",
+    "pages": "78–82",
+    "note": "The exercise asks how to trace the routing path to a host after testing reachability."
+  },
+  "63": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "64": {
+    "section": "4.4",
+    "pages": "22–23",
+    "note": "Interpreting the scheme, resource path and query parameters is part of constructing a REST request."
+  },
+  "65": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "66": {
+    "section": "4.8",
+    "pages": "50–65",
+    "note": "The central task is diagnosing an error in a REST client or transport connection."
+  },
+  "67": {
+    "section": "4.7",
+    "pages": "47–49",
+    "note": "Webhook delivery requires a compatible event source and a reachable receiving application."
+  },
+  "68": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "69": {
+    "section": "7.4",
+    "pages": "31–89",
+    "note": "The course groups Ansible configuration and stateless automation design within automation tools."
+  },
+  "70": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "71": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "72": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "73": {
+    "section": "3.4",
+    "pages": "51–60",
+    "note": "Methods, classes and conventions are Python design concepts covered in coding basics."
+  },
+  "74": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "75": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "76": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "77": {
+    "section": "5.3",
+    "pages": "24",
+    "note": "The subnet masks and address boundaries assess IPv4 internetwork addressing."
+  },
+  "78": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "79": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "80": {
+    "section": "4.5",
+    "pages": "33–38",
+    "note": "Authentication and credentials in a REST request are the concepts being tested."
+  },
+  "81": {
+    "section": "4.4",
+    "pages": "22–23",
+    "note": "Interpreting the scheme, resource path and query parameters is part of constructing a REST request."
+  },
+  "82": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "83": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The example uses a controller API to test how a Python HTTP client constructs and interprets requests."
+  },
+  "84": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "85": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "86": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "87": {
+    "section": "8.7",
+    "pages": "114–126",
+    "note": "These questions identify the capabilities and architecture of Cisco security platforms."
+  },
+  "88": {
+    "section": "7.4",
+    "pages": "38–42",
+    "note": "The Ansible exercise tests how the control node reaches managed hosts and invokes a module."
+  },
+  "89": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "90": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "91": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "92": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "93": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "94": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "95": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "96": {
+    "section": "8.4",
+    "pages": "21–61",
+    "note": "These questions address network controllers and the APIs available for managing their networks."
+  },
+  "97": {
+    "section": "7.6",
+    "pages": "95–103",
+    "note": "The pyATS workflow covers test execution, libraries and creating an isolated Python environment."
+  },
+  "98": {
+    "section": "8.4",
+    "pages": "26–30",
+    "note": "The request obtains a service ticket from a network controller. The Module 8 SDN controller lab also practices this workflow."
+  },
+  "99": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "100": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "101": {
+    "section": "5.1",
+    "pages": "3–12",
+    "note": "The question asks which protocol-model layers perform specific delivery functions."
+  },
+  "102": {
+    "section": "8.7",
+    "pages": "114–126",
+    "note": "These questions identify the capabilities and architecture of Cisco security platforms."
+  },
+  "103": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "104": {
+    "section": "8.4",
+    "pages": "21–61",
+    "note": "These questions address network controllers and the APIs available for managing their networks."
+  },
+  "105": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "106": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "107": {
+    "section": "8.3",
+    "pages": "15–16",
+    "note": "RESTCONF payload encoding is part of model-driven device programmability. The item also draws on the data formats introduced in Module 3."
+  },
+  "222": {
+    "section": "7.3",
+    "pages": "24",
+    "note": "Bash and the choice of command interpreter are covered by basic automation scripting. Module 1 supplies the Linux prerequisite."
+  },
+  "223": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "224": {
+    "section": "6.5",
+    "pages": "54–60",
+    "note": "Static code scanning belongs to the course discussion of identifying security flaws in applications."
+  },
+  "225": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "226": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "227": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "228": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "229": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "230": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "231": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "232": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "233": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  },
+  "234": {
+    "section": "3.4",
+    "pages": "52–56",
+    "note": "The Python example defines an object-oriented class, which the coding basics section develops beyond the introductory syntax review."
+  },
+  "235": {
+    "section": "3.3",
+    "pages": "31–33",
+    "note": "The working directory, staging area and repository are Git's version-control states."
+  },
+  "236": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  },
+  "237": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "238": {
+    "section": "3.1",
+    "pages": "3–19",
+    "note": "Software lifecycle phases and delivery methodologies belong to the software development section."
+  },
+  "239": {
+    "section": "1.3",
+    "pages": "13–14",
+    "note": "Starting the Python interpreter and checking the installed runtime belong to the initial Python review."
+  },
+  "240": {
+    "section": "8.7",
+    "pages": "114–126",
+    "note": "These questions identify the capabilities and architecture of Cisco security platforms."
+  },
+  "241": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "242": {
+    "section": "8.4",
+    "pages": "21–61",
+    "note": "These questions address network controllers and the APIs available for managing their networks."
+  },
+  "243": {
+    "section": "8.5",
+    "pages": "62–90",
+    "note": "UCS and Intersight are Cisco platforms for managing compute infrastructure."
+  },
+  "244": {
+    "section": "8.2",
+    "pages": "5–6",
+    "note": "Cisco SDKs package tools for developers working with platform APIs."
+  },
+  "245": {
+    "section": "8.3",
+    "pages": "8–10",
+    "note": "This item asks about the formal modeling language for network device configuration and state."
+  },
+  "246": {
+    "section": "5.1",
+    "pages": "3–12",
+    "note": "The question asks which protocol-model layers perform specific delivery functions."
+  },
+  "247": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "248": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "249": {
+    "section": "5.3",
+    "pages": "22–27",
+    "note": "The internetwork layer covers IP address representation, types and subnet boundaries."
+  },
+  "250": {
+    "section": "5.3",
+    "pages": "22–27",
+    "note": "The internetwork layer covers IP address representation, types and subnet boundaries."
+  },
+  "251": {
+    "section": "5.2",
+    "pages": "13–21",
+    "note": "These questions assess link-layer addressing and delivery on the local network."
+  },
+  "252": {
+    "section": "5.4",
+    "pages": "33–36",
+    "note": "Matching packet filtering and session tracking to protection functions tests the roles of network firewalls."
+  },
+  "253": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "254": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "255": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "256": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "257": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "258": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "259": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "260": {
+    "section": "7.4",
+    "pages": "55–56, 68–69",
+    "note": "The question compares the host agents in two configuration-management systems."
+  },
+  "261": {
+    "section": "7.3",
+    "pages": "22–30",
+    "note": "The course treats shell selection and remote scripts as basic automation scripting."
+  },
+  "262": {
+    "section": "7.2",
+    "pages": "20",
+    "note": "Service level indicators are part of site reliability engineering and its measurement of service performance."
+  },
+  "263": {
+    "section": "7.1",
+    "pages": "4–10",
+    "note": "These questions cover infrastructure automation patterns, orchestration and their effect on IT operations."
+  },
+  "264": {
+    "section": "7.4",
+    "pages": "38–42",
+    "note": "The Ansible exercise tests how the control node reaches managed hosts and invokes a module."
+  },
+  "265": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "266": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "267": {
+    "section": "4.5",
+    "pages": "33–38",
+    "note": "Authentication and credentials in a REST request are the concepts being tested."
+  },
+  "268": {
+    "section": "4.8",
+    "pages": "50–65",
+    "note": "The central task is diagnosing an error in a REST client or transport connection."
+  },
+  "269": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "270": {
+    "section": "4.6",
+    "pages": "39–46",
+    "note": "The questions assess API request quotas, limits and behavior when request rates are constrained."
+  },
+  "271": {
+    "section": "4.5",
+    "pages": "33–38",
+    "note": "Authentication and credentials in a REST request are the concepts being tested."
+  },
+  "272": {
+    "section": "4.6",
+    "pages": "39–46",
+    "note": "The questions assess API request quotas, limits and behavior when request rates are constrained."
+  },
+  "273": {
+    "section": "6.1",
+    "pages": "8–9",
+    "note": "Isolation and a shared kernel distinguish the container deployment model from a virtual machine."
+  },
+  "274": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "275": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "276": {
+    "section": "5.3",
+    "pages": "22–27",
+    "note": "The internetwork layer covers IP address representation, types and subnet boundaries."
+  },
+  "277": {
+    "section": "8.7",
+    "pages": "125–126",
+    "note": "The question asks about the protection provided by Cisco's Umbrella security platform."
+  },
+  "278": {
+    "section": "3.5",
+    "pages": "61–68",
+    "note": "Code reviews and test-driven development are methods for evaluating software before release."
+  },
+  "279": {
+    "section": "7.5",
+    "pages": "90–94",
+    "note": "Managing configuration changes and immutable infrastructure is part of infrastructure as code."
+  },
+  "280": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "281": {
+    "section": "6.1",
+    "pages": "8–9",
+    "note": "Isolation and a shared kernel distinguish the container deployment model from a virtual machine."
+  },
+  "282": {
+    "section": "6.5",
+    "pages": "52–86",
+    "note": "These questions cover protecting application data, credentials and people from common threats."
+  },
+  "283": {
+    "section": "4.3",
+    "pages": "17–19",
+    "note": "The question interprets cache directives as an implementation of the REST cacheability constraint."
+  },
+  "284": {
+    "section": "6.2",
+    "pages": "32",
+    "note": "The identical source question is part of the Module 6 quiz (original-377). This deployment section uses Bash. Module 7 section 7.3 gives the explicit shell definition."
+  },
+  "285": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "286": {
+    "section": "3.5",
+    "pages": "61–68",
+    "note": "Code reviews and test-driven development are methods for evaluating software before release."
+  },
+  "287": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  },
+  "288": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "289": {
+    "section": "5.4",
+    "pages": "31–32",
+    "note": "The scenario tests when traffic must cross a network boundary through a router."
+  },
+  "290": {
+    "section": "5.6",
+    "pages": "64–85",
+    "note": "The tested operation diagnoses network addressing or reachability from a host."
+  },
+  "291": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "292": {
+    "section": "5.4",
+    "pages": "28–40",
+    "note": "These items assess forwarding, segmentation or the role of physical and logical network devices."
+  },
+  "293": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "294": {
+    "section": "5.5",
+    "pages": "41–63",
+    "note": "Protocol behavior, addressing services and transport ports are part of the network protocols section."
+  },
+  "295": {
+    "section": "8.6",
+    "pages": "103–106",
+    "note": "The script reads Webex rooms and requires collaboration API parameters. Module 4 supplies the HTTP conventions."
+  },
+  "296": {
+    "section": "8.4",
+    "pages": "26–30",
+    "note": "The request obtains a service ticket from a network controller. The Module 8 SDN controller lab also practices this workflow."
+  },
+  "297": {
+    "section": "4.3",
+    "pages": "11–19",
+    "note": "These distinctions concern architectural constraints and behavior of REST or SOAP services."
+  },
+  "298": {
+    "section": "8.3",
+    "pages": "7–20",
+    "note": "The assessed concepts are model-driven device management, its protocols and its programming tools."
+  },
+  "299": {
+    "section": "2.2",
+    "pages": "5–13",
+    "note": "The assessment asks the learner to choose a DevNet community, exchange, support or sandbox resource."
+  },
+  "300": {
+    "section": "8.5",
+    "pages": "62–90",
+    "note": "UCS and Intersight are Cisco platforms for managing compute infrastructure."
+  },
+  "301": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "302": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "303": {
+    "section": "3.3",
+    "pages": "25–50",
+    "note": "These questions test Git operations and the structure of version control systems."
+  },
+  "304": {
+    "section": "8.4",
+    "pages": "21–61",
+    "note": "These questions address network controllers and the APIs available for managing their networks."
+  },
+  "305": {
+    "section": "7.6",
+    "pages": "95–103",
+    "note": "The pyATS workflow covers test execution, libraries and creating an isolated Python environment."
+  },
+  "306": {
+    "section": "8.4",
+    "pages": "50–54",
+    "note": "NSO's device manager, configuration database and services are components of the network management platform."
+  },
+  "307": {
+    "section": "5.6",
+    "pages": "83–84",
+    "note": "The fault being diagnosed is DNS name resolution. The API client is the context in which connectivity fails."
+  },
+  "308": {
+    "section": "6.4",
+    "pages": "47–49",
+    "note": "Placing a load balancer in front of application servers is an application delivery design decision. Module 5 introduces the device role."
+  },
+  "309": {
+    "section": "5.2",
+    "pages": "13–21",
+    "note": "These questions assess link-layer addressing and delivery on the local network."
+  },
+  "310": {
+    "section": "6.1",
+    "pages": "5–16",
+    "note": "These items ask how computing resources or application environments are deployed and provisioned."
+  },
+  "311": {
+    "section": "8.6",
+    "pages": "91–113",
+    "note": "Calling Webex, Finesse and Unified Communications APIs requires knowing the collaboration platform."
+  },
+  "312": {
+    "section": "4.7",
+    "pages": "47–49",
+    "note": "The subscription and event notification pattern is the webhook section's central topic."
+  },
+  "313": {
+    "section": "7.4",
+    "pages": "31–89",
+    "note": "The course groups Ansible configuration and stateless automation design within automation tools."
+  },
+  "314": {
+    "section": "5.6",
+    "pages": "83–84",
+    "note": "The fault being diagnosed is DNS name resolution. The API client is the context in which connectivity fails."
+  },
+  "315": {
+    "section": "6.3",
+    "pages": "33–42",
+    "note": "The objective is to understand and run continuous integration and delivery pipelines."
+  },
+  "316": {
+    "section": "8.3",
+    "pages": "7–20",
+    "note": "The assessed concepts are model-driven device management, its protocols and its programming tools."
+  },
+  "317": {
+    "section": "7.7",
+    "pages": "104–107",
+    "note": "Network simulation provides a controlled environment for testing and developing automation."
+  },
+  "318": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "319": {
+    "section": "4.4",
+    "pages": "20–32",
+    "note": "The core skill is composing or interpreting REST requests, methods and response status."
+  },
+  "320": {
+    "section": "3.6",
+    "pages": "69–83",
+    "note": "These items test the syntax, structure or parsing of structured data formats."
+  }
+}

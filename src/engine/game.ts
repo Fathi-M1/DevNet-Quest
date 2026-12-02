@@ -58,10 +58,35 @@ export function startSession(progress: Progress, questions: Question[], options:
   progress.session = session
   return session
 }
+export function matchingFeedback(q: Question, selection: string[]): {correct: boolean; expectedId: string}[] | null {
+  const key = q.correctOptionIds
+  if (q.type !== 'match' || !q.matchPrompts || !key) return null
+  const expected = key.slice()
+  const groups = new Map<string, number[]>()
+  q.matchPrompts.forEach((label, index) => {
+    if (!groups.has(label)) groups.set(label, [])
+    groups.get(label)!.push(index)
+  })
+  for (const group of groups.values()) {
+    if (group.length < 2) continue
+    // Preserve exact matches first, then allocate each remaining source answer
+    // to at most one identically labeled row. This also handles repeated values.
+    const unmatched = group.filter(i => selection[i] !== key[i])
+    const available = unmatched.map(i => key[i])
+    const missed: number[] = []
+    for (const i of unmatched) {
+      const at = available.indexOf(selection[i])
+      if (at < 0) missed.push(i)
+      else expected[i] = available.splice(at, 1)[0]
+    }
+    missed.forEach((i, j) => { expected[i] = available[j] })
+  }
+  return expected.map((expectedId, i) => ({correct: selection[i] === expectedId, expectedId}))
+}
 export function scoreAnswer(q: Question, selected: string[]): boolean | null {
   const key = q.correctOptionIds
   if (!key) return null
-  if (q.type === 'match') return key.length === selected.length && key.every((id, i) => selected[i] === id)
+  if (q.type === 'match') return key.length === selected.length && !!matchingFeedback(q, selected)?.every(row => row.correct)
   if (selected.length !== key.length || new Set(selected).size !== selected.length) return false
   return q.type === 'order' ? key.every((id, i) => selected[i] === id) : key.every(id => selected.includes(id))
 }
@@ -147,7 +172,7 @@ export function submitAnswer(progress: Progress, questions: Question[], index: n
   if (!session || session.format !== 'learning' || !item || session.finished || item.submitted) return item?.correct ?? null
   if (!item.selection.length) throw Error('Select an answer first.')
   const q = questions.find(q => q.id === item.questionId)
-  if (!q) throw Error('The question bank has changed. Reload the bank used for this session.')
+  if (!q) throw Error('This round includes a question missing from the current campaign.')
   if (q.type === 'match' && item.selection.some(value => !value)) throw Error('Choose an answer for each matching prompt.')
   if (q.type === 'order' && item.selection.length !== item.optionOrder.length) throw Error('Select every option in the intended order.')
   applyAnswer(progress, session, item, q, new Date())
@@ -158,7 +183,7 @@ export function submitExam(progress: Progress, questions: Question[]): void {
   const session = progress.session
   if (!session || session.finished || session.format !== 'exam') return
   const byId = new Map(questions.map(q => [q.id, q]))
-  if (!session.items.every(item => byId.has(item.questionId))) throw Error('Load the bank used for this exam.')
+  if (!session.items.every(item => byId.has(item.questionId))) throw Error('This exam includes a question missing from the current campaign.')
   const now = new Date()
   session.items.forEach(item => applyAnswer(progress, session, item, byId.get(item.questionId)!, now))
   session.finished = true

@@ -1,6 +1,6 @@
 export type Bank = 'original' | 'bonus'
 export type QuestionType = 'single' | 'multiple' | 'true-false' | 'order' | 'match'
-export interface Option { id: string; text: string; asset?: string }
+export interface Option { id: string; text: string; asset?: string; rationale?: string; rationaleSource?: string }
 export interface AssessmentSource { source: string; number: string | number; assessment: string }
 export interface Question {
   id: string
@@ -18,6 +18,7 @@ export interface Question {
   answerAssetNote?: string
   sourceModule?: string
   mappingBasis?: string
+  mappingNote?: string
   sourceKeyNotes?: string[]
   sources?: AssessmentSource[]
   options: Option[]

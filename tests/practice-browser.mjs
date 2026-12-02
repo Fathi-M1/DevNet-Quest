@@ -4,7 +4,10 @@ import assert from 'node:assert/strict'
 function fixture(id, prompt, extra = {}) {
   return {
     id, sourceId: id, bank: 'original', module: 'UI test module', topic: 'UI test topics',
-    type: 'single', prompt, options: [{ id: 'a', text: 'Choice A' }, { id: 'b', text: 'Choice B' }],
+    type: 'single', prompt, options: [
+      { id: 'a', text: 'Choice A', rationale: 'Fixture explanation for A.', rationaleSource: 'Authored test fixture' },
+      { id: 'b', text: 'Choice B', rationale: 'Fixture explanation for B.', rationaleSource: 'Authored test fixture' },
+    ],
     correctOptionIds: ['a'], assets: [], explanation: 'Fixture feedback ' + id,
     explanationSource: 'Browser test fixture', sourcePath: 'tests/practice-browser.mjs',
     duplicateGroup: null, disputed: false, disputeNote: null, shuffleSafe: false, ...extra,
@@ -24,12 +27,10 @@ const fixtures = [
 ]
 
 export async function runPracticeChecks(page, baseURL) {
-  await page.goto(baseURL + '#settings')
-  await page.locator('#import-bank').setInputFiles({
-    name: 'practice-browser-fixture.json', mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify({ questions: fixtures })),
-  })
-  await page.waitForFunction(() => localStorage.getItem('devnet-quest.bank.v1')?.includes('ui-pairs'))
+  await page.addInitScript(questions => {
+    const key = 'devnet-quest.bank.v1'
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ questions }))
+  }, fixtures)
   await page.goto(baseURL + '#practice')
   const click = name => page.getByRole('button', { name, exact: true }).click()
   const showing = async text => {
@@ -48,6 +49,7 @@ export async function runPracticeChecks(page, baseURL) {
   await page.getByLabel('Topic', { exact: true }).selectOption('Keyboard fixture only')
   await click('Start practice')
   await card('Keyboard fixture').waitFor()
+  assert.equal(await page.getByText('Fixture explanation for A.', { exact: true }).count(), 0)
   await page.keyboard.press('1')
   const first = page.getByRole('button', { name: 'Choice A', exact: true })
   assert.equal(await first.getAttribute('aria-pressed'), 'true')
@@ -61,6 +63,9 @@ export async function runPracticeChecks(page, baseURL) {
   assert.equal(await first.getAttribute('aria-pressed'), 'true')
   await page.keyboard.press('Enter')
   await showing('Fixture feedback ui-key')
+  await showing('Fixture explanation for A.')
+  await showing('Fixture explanation for B.')
+  await showing('Current mastery · 1 of 3 distinct rounds')
   await page.keyboard.press('Enter')
   await page.getByRole('heading', { name: 'Round complete' }).waitFor()
   await click('Choose practice')
@@ -74,6 +79,8 @@ export async function runPracticeChecks(page, baseURL) {
   await page.locator('.pr-card').first().waitFor()
   assert.equal(await page.locator('.pr-card').count(), fixtures.length)
   assert.equal(await page.getByText('Fixture feedback ui-key', { exact: true }).count(), 0)
+  assert.equal(await page.getByText('Fixture explanation for A.', { exact: true }).count(), 0)
+  assert.equal(await page.getByText(/Current mastery ·/).count(), 0)
   assert.equal(await page.getByText('Private dispute detail', { exact: true }).count(), 0)
   assert.equal(await page.getByText('Secondary source key note', { exact: true }).count(), 0)
   assert.equal(await page.getByText('Second answer diagram unavailable', { exact: true }).count(), 0)
@@ -109,4 +116,39 @@ export async function runPracticeChecks(page, baseURL) {
   await showing('Second answer diagram unavailable')
   await dispute.getByAltText('Source answer diagram 1', { exact: true }).waitFor()
   assert.equal(await dispute.getByText('Fixture feedback ui-flag', { exact: true }).count(), 1)
+  await dispute.getByText('Excluded from verified mastery.', { exact: true }).waitFor()
+  const matchReview = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Matching fixture' }) })
+  await matchReview.locator('summary').click()
+  await matchReview.getByText('Fixture explanation for B.', { exact: true }).waitFor()
+
+  const moreQuestions = Array.from({ length: 105 }, (_, i) =>
+    fixture('ui-mixed-' + i, 'Mixed round fixture ' + i, { module: 'UI module ' + (i % 5) }))
+  const all = [...fixtures, ...moreQuestions, fixture('ui-bonus', 'Bonus-only fixture', { bank: 'bonus' })]
+  await page.evaluate(questions => {
+    localStorage.setItem('devnet-quest.bank.v1', JSON.stringify({ questions }))
+  }, all)
+  await page.goto(baseURL + '#practice')
+  await page.reload()
+  await page.getByLabel('Mixed-module exam length').selectOption('100')
+  await click('Start mixed exam')
+  await page.getByRole('heading', { name: 'Mixed-module boss exam', exact: true }).waitFor()
+  async function checkMixed(count, mode) {
+    const session = await page.evaluate(() => JSON.parse(localStorage.getItem('devnet-quest.progress.v1')).session)
+    assert.equal(session.format, 'exam')
+    assert.equal(session.mode, mode)
+    assert.equal(session.items.length, count)
+    const byId = new Map(all.map(q => [q.id, q]))
+    const ids = session.items.map(item => item.questionId)
+    assert.equal(new Set(ids).size, count)
+    assert(ids.every(id => byId.get(id).bank === 'original'))
+    assert.equal(new Set(ids.map(id => byId.get(id).module)).size, 6)
+    assert.equal(await page.locator('.pr-option-note, .pr-feedback').count(), 0)
+  }
+  await checkMixed(100, 'boss')
+  await click('Pause round')
+  await page.getByLabel('Mixed-module exam length').selectOption('10')
+  await click('Start mixed exam')
+  await click('Replace round')
+  await page.getByRole('heading', { name: 'Mixed-module exam', exact: true, level: 1 }).waitFor()
+  await checkMixed(10, 'randomized')
 }

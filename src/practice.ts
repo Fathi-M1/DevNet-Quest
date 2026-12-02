@@ -1,8 +1,8 @@
 import './practice.css'
 import {
-  advance, finishSession, getPool, selectAnswer, selectMatch, startSession, submitAnswer, submitExam, toggleBookmark,
+  advance, finishSession, getPool, matchingFeedback, selectAnswer, selectMatch, startSession, submitAnswer, submitExam, toggleBookmark,
 } from './engine/index'
-import type { Bank, Format, Item, Mode, Progress, Question, Session, SessionOptions } from './engine/model'
+import type { Bank, Format, Item, Mode, Option, Progress, Question, Session, SessionOptions } from './engine/model'
 
 export interface PracticeContext {
   questions: Question[]
@@ -37,6 +37,7 @@ const setup: { mode: Activity; bank: Bank; format: Format; count: number | null;
   mode: 'set', bank: 'original', format: 'learning', count: 10, topic: '', list: false,
 }
 let keys: AbortController | undefined
+let mixedExamCount = 25
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', content?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag)
@@ -107,6 +108,30 @@ function notice(text: string) {
   return node
 }
 function questionCount(count: number) { return count + (count === 1 ? ' question' : ' questions') }
+// Draw once per module each pass. The session engine shuffles the resulting question order.
+function mixedModuleIds(pool: Question[], count: number) {
+  const modules = new Map<string, string[]>()
+  for (const q of pool) {
+    const group = modules.get(q.module) ?? []
+    group.push(q.id)
+    modules.set(q.module, group)
+  }
+  const groups = [...modules.values()]
+  for (let i = groups.length - 1; i > 0; i--) {
+    const other = Math.floor(Math.random() * (i + 1))
+    ;[groups[i], groups[other]] = [groups[other], groups[i]]
+  }
+  const ids: string[] = []
+  while (ids.length < count && groups.length) {
+    for (const group of groups) {
+      const random = Math.floor(Math.random() * group.length)
+      ids.push(group.splice(random, 1)[0])
+      if (ids.length === count) break
+    }
+    for (let i = groups.length - 1; i >= 0; i--) if (!groups[i].length) groups.splice(i, 1)
+  }
+  return ids
+}
 function returnFocus(host: HTMLElement, label: string) {
   Array.from(host.querySelectorAll<HTMLElement>('button, select')).find(node =>
     node.textContent === label || node.getAttribute('aria-label') === label,
@@ -120,6 +145,8 @@ export function renderPractice(host: HTMLElement, ctx: PracticeContext) {
     returnFocus(host, label)
   }
   const { questions, progress } = ctx
+  const banks = (['original', 'bonus'] as const).filter(bank => questions.some(q => q.bank === bank))
+  if (banks.length && !banks.includes(setup.bank)) setup.bank = banks[0]
   const topicNames = [...new Set(questions.filter(q => q.bank === setup.bank).map(q => q.topic))].sort()
   if (!topicNames.includes(setup.topic)) setup.topic = topicNames[0] || ''
   const activity = activities[setup.mode]
@@ -143,6 +170,40 @@ export function renderPractice(host: HTMLElement, ctx: PracticeContext) {
   } else if (progress.session?.finished) {
     head.append(button('Review last round', () => ctx.go('session')))
   }
+  const mixed = el('section', 'pr-panel pr-mixed')
+  const mixedIntro = el('div', 'pr-mixed-intro')
+  const mixedText = el('div')
+  mixedText.append(el('h2', '', 'Mixed-module exam'), info('Practice across the original campaign modules. See your score and explanations when you submit.'))
+  mixedIntro.append(emblem('crown', 'pr-emblem'), mixedText)
+  const originalPool = questions.filter(q => q.bank === 'original')
+  const mixedSize = el('select', 'pr-select')
+  mixedSize.setAttribute('aria-label', 'Mixed-module exam length')
+  for (const size of [10, 25, 50, 100]) {
+    const entry = el('option', '', questionCount(size) + (size === 100 ? ' · Boss exam' : ''))
+    entry.value = String(size)
+    mixedSize.append(entry)
+  }
+  mixedSize.value = String(mixedExamCount)
+  const mixedActions = el('div', 'pr-actions')
+  const mixedNotice = el('div')
+  const startMixed = button('Start mixed exam', () => {
+    const options: SessionOptions = {
+      mode: mixedExamCount === 100 ? 'boss' : 'randomized', format: 'exam', bank: 'original',
+      title: mixedExamCount === 100 ? 'Mixed-module boss exam' : 'Mixed-module exam',
+      ids: mixedModuleIds(originalPool, mixedExamCount), count: mixedExamCount,
+    }
+    tryStart(options, mixedNotice)
+  }, 'pr-button pr-primary')
+  function updateMixed() {
+    startMixed.disabled = originalPool.length < mixedExamCount
+    mixedNotice.replaceChildren()
+    if (startMixed.disabled) mixedNotice.append(notice(questionCount(mixedExamCount) + ' requested. The original campaign has ' + questionCount(originalPool.length) + '.'))
+  }
+  mixedSize.onchange = () => { mixedExamCount = Number(mixedSize.value); updateMixed() }
+  updateMixed()
+  mixedActions.append(mixedSize, startMixed)
+  mixed.append(mixedIntro, mixedActions, mixedNotice)
+  screen.append(mixed)
   const grid = el('div', 'pr-grid')
   const config = el('div', 'pr-panel pr-config')
   const modes = field('Activity')
@@ -159,7 +220,7 @@ export function renderPractice(host: HTMLElement, ctx: PracticeContext) {
   }
   modes.append(buttons)
   config.append(modes)
-  config.append(choose('Question bank', ['original', 'bonus'] as const, v => bankNames[v], setup.bank, v => {
+  if (banks.length > 1) config.append(choose('Question bank', banks, v => bankNames[v], setup.bank, v => {
     setup.bank = v
     redraw(bankNames[v])
   }))
@@ -206,27 +267,24 @@ export function renderPractice(host: HTMLElement, ctx: PracticeContext) {
       ['Round', count === null ? (setup.mode === 'endless' ? 'Endless' : 'Full pool') : questionCount(count)],
       ['Feedback', exam ? 'After submission' : 'After each answer']]))
   const message = el('div')
-  function launch(size?: number) {
+  function launch(round: SessionOptions, target: HTMLElement) {
     try {
-      startSession(progress, questions, size === undefined ? options : { ...options, count: size })
+      startSession(progress, questions, round)
       ctx.save()
       ctx.play('click')
       ctx.go('session')
-    } catch (error) { message.replaceChildren(notice((error as Error).message)) }
+    } catch (error) { target.replaceChildren(notice((error as Error).message)) }
   }
-  function tryStart(size?: number) {
-    if (!progress.session || progress.session.finished) { launch(size); return }
+  function tryStart(round = options, target = message) {
+    if (!progress.session || progress.session.finished) { launch(round, target); return }
     const confirm = el('div', 'pr-side')
     confirm.append(notice('Replace your current round? Submitted answers will stay in your progress.'),
-      button('Replace round', () => launch(size), 'pr-button pr-primary'),
-      button('Keep current round', () => message.replaceChildren()))
-    message.replaceChildren(confirm)
+      button('Replace round', () => launch(round, target), 'pr-button pr-primary'),
+      button('Keep current round', () => target.replaceChildren()))
+    target.replaceChildren(confirm)
     confirm.querySelector('button')?.focus()
   }
-  if (!questions.some(q => q.bank === setup.bank)) {
-    side.append(notice('There are no imported questions in this bank.'),
-      button('Import question bank', () => ctx.go('settings'), 'pr-button pr-primary'))
-  } else if (!pool.length) {
+  if (!pool.length) {
     const empty: Partial<Record<Activity, string>> = {
       bookmarked: 'Bookmark a question during a round to practice it here.',
       redemption: 'Questions you miss become available for redemption.',
@@ -235,7 +293,7 @@ export function renderPractice(host: HTMLElement, ctx: PracticeContext) {
     side.append(notice(empty[setup.mode] || 'No questions match this pool.'))
   } else if (short) {
     side.append(notice('This round requests ' + questionCount(count!) + '. The selected pool contains ' + pool.length + '.'))
-    if (setup.mode !== 'boss') side.append(button('Practice all ' + pool.length, () => tryStart(pool.length), 'pr-button pr-primary'))
+    if (setup.mode !== 'boss') side.append(button('Practice all ' + pool.length, () => tryStart({ ...options, count: pool.length }), 'pr-button pr-primary'))
   } else {
     side.append(button(exam ? 'Start exam' : 'Start practice', () => tryStart(), 'pr-button pr-primary'))
   }
@@ -282,16 +340,48 @@ function bookmarkButton(q: Question, ctx: PracticeContext) {
   update(control)
   return control
 }
-function feedback(q: Question, item: Item) {
+function optionRationale(option: Option) {
+  const wrap = el('span', 'pr-option-note')
+  wrap.append(el('span', 'pr-source-text', option.rationale || 'An explanation for this choice is unavailable.'))
+  if (option.rationale) wrap.append(el('small', 'pr-meta', option.rationaleSource || 'Rationale source unspecified'))
+  return wrap
+}
+function feedback(q: Question, item: Item, ctx: PracticeContext) {
   const block = el('div', 'pr-feedback' + resultClass(item))
   block.setAttribute('role', 'status')
   block.append(el('strong', '', item.correct === null ? 'Unscored · source key unavailable' : verdict(item)))
+  if(q.disputed || q.correctOptionIds === null)block.append(info('Excluded from verified mastery.','pr-meta'))
+  else {
+    const credits=ctx.progress.records[q.id]?.distinctCorrect ?? 0
+    const bar=el('progress','pr-question-mastery')
+    bar.value=credits
+    bar.max=3
+    bar.setAttribute('aria-label','Verified mastery credits for this question')
+    block.append(info('Current mastery · '+credits+' of 3 distinct rounds','pr-meta'),bar)
+  }
   if (q.type === 'order' && q.correctOptionIds) {
     const key = el('ol', 'pr-source-text')
     q.correctOptionIds.forEach(id => key.append(el('li', '', optionName(q, id))))
     block.append(el('strong', '', 'Correct order'), key)
   }
   for (const [i, path] of (q.answerAssets ?? []).entries()) block.append(diagram(path, 'Source answer diagram ' + (i + 1)))
+  if (q.type === 'match') {
+    if (item.correct === false && matchingFeedback(q, item.selection)?.every(row => row.correct)) {
+      block.append(info('This saved result used the earlier row-order rule. Matching answers can now be exchanged between identical labels.', 'pr-meta'))
+    }
+    block.append(el('strong', '', 'Matching choice explanations'))
+    for (const id of item.optionOrder) {
+      const option = q.options.find(o => o.id === id)!
+      const choice = el('div', 'pr-match-note')
+      choice.append(el('strong', 'pr-source-text', option.text || optionName(q, id)))
+      if (q.correctOptionIds) {
+        const labels = [...new Set(q.matchPrompts?.filter((_, left) => q.correctOptionIds![left] === id))]
+        choice.append(info(labels.length ? 'Source match · ' + labels.join(' / ') : 'Unused choice in this matching set', 'pr-meta'))
+      }
+      choice.append(optionRationale(option))
+      block.append(choice)
+    }
+  }
   if (q.answerAssetNote) block.append(info(q.answerAssetNote, 'pr-alert'))
   if (q.disputed && q.disputeNote) block.append(info(q.disputeNote, 'pr-alert pr-source-text'))
   for (const note of q.sourceKeyNotes ?? []) {
@@ -303,6 +393,7 @@ function feedback(q: Question, item: Item) {
     block.append(info('Explanation unavailable in the source.', 'pr-meta'))
   }
   if (q.courseCitation) block.append(el('small', 'pr-meta', 'Course reading · ' + q.courseCitation))
+  if (q.mappingNote) block.append(el('small', 'pr-meta', q.mappingNote))
   block.append(el('small', 'pr-meta', 'Source · ' + q.sourcePath + ' · ' + q.sourceId))
   if (q.sources?.length) {
     const sources = el('details', 'pr-sources')
@@ -340,6 +431,7 @@ function questionCard(q: Question, item: Item, index: number, graded: boolean, c
   const choices = el('div', 'pr-choices')
   if (q.type === 'match') {
     card.append(info('Choose a match for each entry.'))
+    const results = graded ? matchingFeedback(q, item.selection) : null
     for (const [left, label] of (q.matchPrompts ?? []).entries()) {
       const row = el('label', 'pr-match')
       row.append(el('span', 'pr-source-text', label))
@@ -357,8 +449,8 @@ function questionCard(q: Question, item: Item, index: number, graded: boolean, c
       select.dataset.prFocus = 'match' + left
       select.addEventListener('change', () => controls?.match(left, select.value))
       row.append(select)
-      if (graded && q.correctOptionIds) row.append(el('span', 'pr-meta pr-source-text',
-        item.selection[left] === q.correctOptionIds[left] ? 'Correct match' : 'Source match · ' + optionName(q, q.correctOptionIds[left])))
+      if (results) row.append(el('span', 'pr-meta pr-source-text',
+        results[left].correct ? 'Correct match' : 'Source match · ' + optionName(q, results[left].expectedId)))
       choices.append(row)
     }
   } else {
@@ -381,16 +473,20 @@ function questionCard(q: Question, item: Item, index: number, graded: boolean, c
       const body = el('span', 'pr-choice-content')
       if (option.text) body.append(el('span', 'pr-source-text', option.text))
       if (option.asset) body.append(diagram(option.asset, 'Option ' + (position + 1) + ' diagram'))
+      if (graded) body.append(optionRationale(option))
       choice.append(key, body)
-      const marker = q.type === 'order' && selected ? 'Position ' + (item.selection.indexOf(id) + 1)
+      const marker = graded && q.type === 'order' && q.correctOptionIds
+        ? (selected ? 'Your position ' + (item.selection.indexOf(id) + 1) : 'Unselected') + ' · Source position ' + (q.correctOptionIds.indexOf(id) + 1)
+        : q.type === 'order' && selected ? 'Position ' + (item.selection.indexOf(id) + 1)
         : graded && inKey && selected ? 'Your answer · Key'
-        : graded && inKey ? 'Source key' : graded && selected ? 'Your answer' : ''
+        : graded && inKey ? 'Source key' : graded && selected && q.correctOptionIds ? 'Your answer · Incorrect'
+        : graded && selected ? 'Your answer' : graded && q.correctOptionIds ? 'Incorrect choice' : ''
       if (marker) choice.append(el('span', 'pr-status', marker))
       choices.append(choice)
     }
   }
   card.append(choices)
-  if (graded) card.append(feedback(q, item))
+  if (graded) card.append(feedback(q, item, ctx))
   else if (controls?.check) {
     const actions = el('div', 'pr-actions')
     const check = button('Check answer', controls.check, 'pr-button pr-primary')
@@ -448,7 +544,7 @@ export function renderSession(host: HTMLElement, ctx: PracticeContext) {
   const session: Session = current
   const byId = new Map(questions.map(q => [q.id, q]))
   if (session.items.some(item => !byId.has(item.questionId))) {
-    screen.append(notice('This round needs its original question bank to resume.'), button('Import question bank', () => ctx.go('settings')))
+    screen.append(notice('This round contains questions that are no longer available.'), button('Choose practice', () => ctx.go('practice')))
     return
   }
   if (session.finished) { renderResults(screen, ctx, session, byId); return }

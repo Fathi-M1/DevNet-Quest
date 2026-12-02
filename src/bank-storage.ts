@@ -27,7 +27,7 @@ export async function readImportedBank():Promise<unknown> {
   if(!raw) return null
   if(!raw.startsWith('indexeddb:')) return JSON.parse(raw)
   const bank=await storedBank('readonly',undefined,raw.slice(10))
-  if(!bank) throw Error('This browser is missing its saved question bank. Import the bank again in Settings.')
+  if(!bank) throw Error('This browser is missing its cached question bank.')
   return bank
 }
 export async function persistBank(bank:BankDocument) {

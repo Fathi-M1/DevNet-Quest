@@ -8,7 +8,6 @@ export interface AccountContext {
   save: () => void
   go: (view: 'practice' | 'campaign' | 'settings') => void
   play: (cue: 'click' | 'reward') => void
-  importBank: (raw: unknown) => void | Promise<void>
   importProgress: (raw: unknown) => void | Promise<void>
   reset: () => void
 }
@@ -167,30 +166,24 @@ export function renderSettings(host: HTMLElement, ctx: AccountContext) {
 
   const bank = section('Question bank')
   const originalCount = ctx.questions.filter(q => q.bank === 'original').length
-  bank.append(el('p','account-copy', ctx.questions.length
-    ? `${number(originalCount)} original questions and ${number(ctx.questions.length - originalCount)} bonus questions loaded.`
-    : 'Import a local question bank to open campaign missions and practice rounds.'))
-  bank.append(upload(host, 'import-bank', 'Import question bank', ctx.importBank, 'Question bank imported.'))
-  const details = el('details', 'account-details')
-  const cli = el('code', 'account-schema', 'python -B scripts/import_bank.py path/to/devnet-finals-reviewer')
-  details.append(el('summary','','Bank format and import instructions'),
-    el('p','account-copy','From the project folder, run the importer against a local checkout of the source repository.'),
-    cli, el('p','account-copy','Choose the resulting local-data/questions.json file above. The portable file can include diagram images as embedded raster data.'),
-    el('p','account-copy','A bank contains a questions array or is an array itself. Each question uses these fields.'))
-  const fields = el('dl','account-definitions')
-  fields.append(
-    row('Identity', 'id, sourceId and sourcePath preserve the source occurrence.'),
-    row('Campaign', 'bank is original or bonus. module and topic group the question.'),
-    row('Question', 'type, prompt, options and correctOptionIds. Each option has a stable id and text. Use null for an unknown key.'),
-    row('Formats', 'single, multiple, true-false, order or match. Match questions include matchPrompts and one correct option ID per prompt.'),
-    row('Diagrams & code', 'assets, answerAssets, option.asset and exhibit. Images use local relative paths or embedded raster data URLs.'),
-    row('Source notes', 'explanation, explanationSource, courseCitation, duplicateGroup, disputed, disputeNote and sourceKeyNotes. The portable bank also preserves its source occurrence ledger.')
-  )
-  details.append(fields)
-  bank.append(details)
+  bank.append(el('p','account-copy', `${number(originalCount)} original questions and ${number(ctx.questions.length - originalCount)} bonus questions available.`))
+  const sources = el('ul','account-sources')
+  const repository = 'https://github.com/itsriffchan/devnet-finals-reviewer'
+  const revision = '254d3202eff7bb7cf8b4ba0fba59ace304d9cee5'
+  for (const [label, href] of [
+    ['DevNet Finals Reviewer by itsriffchan', repository + '/tree/' + revision],
+    ['Assessment source records', repository + '/blob/' + revision + '/question-banks/import-report.json'],
+  ]) {
+    const item = el('li')
+    const link = el('a','',label)
+    link.href = href
+    item.append(link)
+    sources.append(item)
+  }
+  bank.append(sources)
 
   const backups = section('Progress backup')
-  backups.append(el('p','account-copy','Export your answers, bookmarks, settings and current session. To restore on another device, load the same question bank first. Importing a backup replaces your current progress.'))
+  backups.append(el('p','account-copy','Export your answers, bookmarks, settings and current session. Restoring a backup replaces the progress on this device.'))
   const actions = el('div','account-actions')
   actions.append(action('Export progress', () => { exportFile(ctx.progress); message(host, 'Progress exported.') }),
     upload(host, 'import-progress', 'Import progress', ctx.importProgress, 'Progress restored.'))
@@ -228,7 +221,7 @@ export function renderSettings(host: HTMLElement, ctx: AccountContext) {
   host.replaceChildren(main)
 }
 
-export function renderJournal(host: HTMLElement, ctx: AccountContext) {
+export function renderJournal(host: HTMLElement, ctx: AccountContext & {modules: {title: string}[]}) {
   const p = ctx.progress, questions = ctx.questions, s = stats(p, questions)
   const main = el('div', 'account-view')
   main.append(title('Quest journal'))
@@ -242,6 +235,30 @@ export function renderJournal(host: HTMLElement, ctx: AccountContext) {
   const streak = el('div','journal-streak')
   streak.append(emblem('flame'), el('span','',`${s.dailyStreak}-day streak`))
   hero.append(streak)
+  const campaign = section('Original campaign mastery')
+  const originals = questions.filter(q => q.bank === 'original')
+  const groupProgress = (name: string, group: Question[], cls: string) => {
+    const eligible = group.filter(q => !q.disputed && q.correctOptionIds !== null)
+    const credits = eligible.reduce((n, q) => n + (p.records[q.id]?.distinctCorrect ?? 0), 0)
+    const mastered = eligible.filter(q => p.records[q.id]?.mastered).length
+    const max = eligible.length * 3
+    const line = el('div', 'journal-module ' + cls)
+    const score = el('p', 'journal-module-score')
+    score.append(el('strong','',`${mastered} / ${eligible.length}`), document.createTextNode(' verified mastered'))
+    line.append(el('h3','',name), score, el('small','',`${group.length} total questions · ${credits} / ${max} round credits`),
+      meter(credits, max, name + ' round credits'))
+    return line
+  }
+  campaign.append(groupProgress('All original questions', originals, 'journal-overall'),
+    el('p','account-copy','Each bar counts correct answers earned in separate rounds, up to three per verified question. An incorrect answer resets that question’s credits.'))
+  const groups = new Map(ctx.modules.map(module => [module.title, [] as Question[]]))
+  for (const q of originals) {
+    if (!groups.has(q.module)) groups.set(q.module, [])
+    groups.get(q.module)!.push(q)
+  }
+  const moduleList = el('div', 'journal-module-grid')
+  for (const [name, group] of groups) moduleList.append(groupProgress(name, group, ''))
+  campaign.append(moduleList)
   const grid = el('div','account-grid')
   const mastery = section('Mastery')
   const score = el('p','journal-number', number(s.mastered))
@@ -318,6 +335,6 @@ export function renderJournal(host: HTMLElement, ctx: AccountContext) {
     shelf.append(li)
   }
   treasures.append(shelf)
-  main.append(hero,grid,badges,treasures)
+  main.append(hero,campaign,grid,badges,treasures)
   host.replaceChildren(main)
 }

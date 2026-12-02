@@ -29,9 +29,16 @@ function parseRecord(raw: unknown, q: Question): QuestionRecord {
     lastWrongRound: r.lastWrongRound === null ? null : id(r.lastWrongRound, 'lastWrongRound')
   }
   if (record.correct + record.incorrect > record.attempts || record.distinctCorrect > Math.min(3, record.correct) ||
-    record.mastered !== (record.distinctCorrect === 3) || (record.mastered && (!record.everMastered || !verified(q))) ||
+    record.mastered !== (record.distinctCorrect === 3) || (record.mastered && !record.everMastered) ||
     !!record.lastAnswered !== !!record.attempts || (record.recovered && (!record.correct || !record.incorrect))) {
     throw Error(`Inconsistent answer history for ${q.id}.`)
+  }
+  // A source review can withdraw a question from the verified denominator.
+  // Its historical scores, earned XP and first-mastery reward must survive.
+  if (!verified(q) && record.distinctCorrect > 0) {
+    record.distinctCorrect = 0
+    record.mastered = false
+    record.lastCreditedRound = null
   }
   return record
 }
@@ -41,7 +48,7 @@ function parseSession(raw: unknown, questions: Map<string,Question>): Session | 
   const mode = choice(s.mode, ['campaign','endless','randomized','topic','bookmarked','unanswered','redemption','set','boss'] as const, 'mode')
   const format = choice(s.format, ['learning','exam'] as const, 'format')
   const poolIds = ids(s.poolIds, 'session pool IDs')
-  if (poolIds.some(id => !questions.has(id))) throw Error('The session uses a different question bank. Import its bank first.')
+  if (poolIds.some(id => !questions.has(id))) throw Error('The session references questions missing from the current campaign.')
   const pool = new Set(poolIds)
   const finished = flag(s.finished, 'finished')
   const items: Item[] = list(s.items, 'session items').map(rawItem => {
@@ -57,7 +64,11 @@ function parseSession(raw: unknown, questions: Map<string,Question>): Session | 
       (q.type === 'match' && selection.length !== q.matchPrompts!.length) ||
       (['single', 'true-false'].includes(q.type) && selection.length > 1)) throw Error('Invalid saved selection.')
     const submitted = flag(item.submitted, 'submitted'), correct = result(item.correct, 'correct')
-    if ((format === 'exam' && submitted !== finished) || correct !== (submitted ? scoreAnswer(q, selection) : null)) {
+    const grade = submitted ? scoreAnswer(q, selection) : null
+    // Earlier saves graded repeated matching labels by absolute row position.
+    // Keep the recorded historical result when an equivalent permutation now passes.
+    const historicalMatch = q.type === 'match' && correct === false && grade === true && q.correctOptionIds!.some((key, i) => selection[i] !== key)
+    if ((format === 'exam' && submitted !== finished) || (correct !== grade && !historicalMatch)) {
       throw Error('The saved feedback differs from the session state or source key.')
     }
     return {questionId, optionOrder, selection, submitted, correct, retry: flag(item.retry, 'retry')}
@@ -88,7 +99,7 @@ export function parseProgress(raw: unknown, questions: Question[]): Progress {
   const byId = new Map(questions.map(q => [q.id, q]))
   for (const [questionId, row] of Object.entries(object(data.records, 'records'))) {
     const q = byId.get(questionId)
-    if (!q) throw Error(`Question ${questionId} is missing. Import the question bank for this progress file first.`)
+    if (!q) throw Error(`Question ${questionId} is missing from the current campaign. This progress file belongs to a different question bank.`)
     progress.records[questionId] = parseRecord(row, q)
   }
   progress.mockScores = list(data.mockScores, 'mock scores').map((raw): MockScore => {

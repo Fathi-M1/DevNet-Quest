@@ -1,0 +1,695 @@
+{
+  "original-101": [
+    "The TCP/IP suite has no separate session layer. Session handling falls within its application layer.",
+    "IP supplies network addressing and routing. Ports belong to the transport header.",
+    "TCP adds the client's source port so the server can direct its reply to the correct client process.",
+    "The physical layer transmits signals for a link after the higher layers have built the request.",
+    "The client’s application protocol formats the HTTP request that asks the web server for data."
+  ],
+  "original-102": [
+    "ISE evaluates identity and access rules for users and devices and can change endpoint authorization in response to security events.",
+    "Umbrella filters destinations and cloud traffic. The policy decision in the question concerns endpoint access to the network.",
+    "Threat Grid analyzes suspicious files and their behavior. It does not govern endpoint admission.",
+    "Advanced Malware Protection focuses on detecting and responding to malware on endpoints."
+  ],
+  "original-103": [
+    "DISCOVER initiates address acquisition by looking for available DHCP servers.",
+    "OFFER proposes an address and lease terms to the client.",
+    "REQUEST identifies which server's offer the client accepts during initial address allocation.",
+    "ACK confirms the address assignment and lease parameters.",
+    "A server rejecting a requested configuration sends a DHCPNAK. The four labels here cover successful allocation."
+  ],
+  "original-104": [
+    "Component 1 imports the module whose get() method is used for each HTTP request.",
+    "Component 2 supplies the stored API key as the value of the authentication header.",
+    "Component 3 updates the URL variable used by the next GET request to address the current organization's networks.",
+    "Component 4 binds one entry from networks to the variable used in network['id'].",
+    "Component 5 binds one entry from devices so the final loop can read device['serial'].",
+    "Serial is a field of an individual device record. The loop variable needs to hold the entire record."
+  ],
+  "original-105": [
+    "The path after the hostname selects the route endpoint of the v2 directions service.",
+    "The key query parameter supplies the caller's API credential. Query parameter order here follows the example.",
+    "The from parameter specifies the departure city. The plus signs and %2C encode spaces and a comma.",
+    "The to parameter specifies the arrival city and state in the example URL.",
+    "This endpoint identifies the destination with the parameter named to.",
+    "This endpoint identifies the departure point with the parameter named from."
+  ],
+  "original-106": [
+    "STP helps select active Layer 2 paths. Forwarding frames on those paths is data-plane work.",
+    "Hardware switching handles transit packets on the data plane.",
+    "The management plane carries the operator's monitoring and configuration exchanges with the device.",
+    "Protocols used by neighboring routers to learn routes usually belong to the control plane."
+  ],
+  "original-107": [
+    "RESTCONF supports an XML encoding of YANG-modeled data.",
+    "YANG defines the data model. A client selects a serialization for exchanging instances of that model.",
+    "RESTCONF can serialize the modeled data as JSON in requests and responses.",
+    "YAML is common in automation files but is outside RESTCONF's standard XML and JSON media types.",
+    "HTML represents web documents and is outside the modeled data encodings used here."
+  ],
+  "original-108": [
+    "The key describes upgrading installed packages to newer available repository versions. Packages can be held back, so “every” is broader than the actual guarantee.",
+    "Some upgraded packages may belong to the operating system. The operation also covers other installed packages and is not simply a staged OS download.",
+    "Repository package indexes are refreshed by update. Upgrade uses the available index to act on installed packages.",
+    "Upgrade is the package manager operation here. Installing a particular package uses the install operation."
+  ],
+  "original-109": [
+    "The pattern contains no digit range in square brackets and no beginning-of-line anchor.",
+    "This range finds a digit anywhere in a passwd entry, including numeric user and group ID fields.",
+    "This requires an underscore immediately before a digit, which does not test the first username character.",
+    "Each passwd line begins with the username. The caret anchors the digit range to that position."
+  ],
+  "original-110": [
+    "List addition keeps the order of both operands. It does not numerically sort their elements.",
+    "The operands are lists, so their contents are concatenated rather than added up separately.",
+    "Summing the numbers would require an explicit numeric reduction.",
+    "Concatenation appends 3 and 6 after all four elements of the left-hand list."
+  ],
+  "original-111": [
+    "The call passes the variable addition to a valid Python print function.",
+    "Both operands are integers. Square brackets would be needed to construct lists.",
+    "Whitespace around an arithmetic operator is optional in this expression.",
+    "Integer addition evaluates 22 plus 10 before print displays the result."
+  ],
+  "original-112": [
+    "The error identifies insufficient privileges. Selecting a different interface does not grant configuration rights.",
+    "An account switch is unnecessary when the current user is authorized to elevate this operation.",
+    "An authorized user's sudo invocation runs the network configuration command with the required privileges.",
+    "Changing a file's permission bits does not grant the kernel privilege needed to configure a live interface."
+  ],
+  "original-113": [
+    "Routes describe paths to destinations. This command enumerates interfaces and their status.",
+    "Without the all-interfaces flag the listing can omit down interfaces. The flag in the question includes them.",
+    "The -a flag includes configured interfaces even when they are down.",
+    "An ARP cache maps IPv4 neighbors to link-layer addresses. This command displays interface configuration."
+  ],
+  "original-114": [
+    "A process listing can include per-process memory columns in some formats. Plain ps is not a system RAM summary.",
+    "Network interface state is obtained from network tools rather than a process snapshot.",
+    "ps lists processes selected by its options and shows information such as accumulated CPU time. Listed processes may also be sleeping.",
+    "Filesystem capacity and disk utilization are separate from process enumeration."
+  ],
+  "original-115": [
+    "The group field is test. The group permission triplet r-x gives group members read and execute access.",
+    "The owner is self, and the owner permission triplet rwx includes write.",
+    "The shell prompt identifies the current user as devasc. The displayed mode grants write only to the owner, self.",
+    "The final permission triplet r-- grants other users read access only.",
+    "The group field names test and its r-x permissions include execution."
+  ],
+  "original-116": [
+    "def introduces a function definition in Python.",
+    "delay is not a Python conditional keyword.",
+    "from participates in import statements.",
+    "if evaluates a condition and executes its block when that condition is true."
+  ],
+  "original-117": [
+    "A successful mv relocates the file. It does not leave a second copy in Documents.",
+    "The excerpt does not establish that the destination already exists. The requested operation moves the source file.",
+    "The ../Desktop component places the destination outside the current Documents directory.",
+    "From Documents, .. reaches /home/devasc. The destination names both the Desktop folder and the new filename."
+  ],
+  "original-118": [
+    "A list is an ordered sequence of elements, normally constructed with square brackets.",
+    "The literal uses named keys and associated values rather than indexed array elements.",
+    "A tuple is an ordered sequence and does not use colon-separated key/value entries.",
+    "Each router name is a key mapped to its IP address in the brace-delimited dictionary."
+  ],
+  "original-119": [
+    "Two parent steps from backups fall short of the filesystem root.",
+    "Reaching /home would require ascending past both labs and devasc as well.",
+    "Reaching the user's home directory would require a third parent step.",
+    "The first .. reaches ansible and the second reaches labs.",
+    "This is the directory reached by just the first parent step."
+  ],
+  "original-120": [
+    "Multiplication uses the integer as a repetition count rather than appending its printed digits.",
+    "The earlier expression displayed 6 without assigning it to y. It also did not append that number to a string.",
+    "Python supports multiplying a string by an integer to repeat the sequence.",
+    "y still holds 2, so the interpreter displays two consecutive copies of Test.",
+    "Six repetitions would require y to hold 6. Evaluating y*3 left y unchanged."
+  ],
+  "original-121": [
+    "Text representing a fractional input would fail conversion by int before the branch tests.",
+    "An exception in print would interrupt execution of the chosen branch. It is not a trigger for elif.",
+    "input supplies text for every entry, which the program converts before testing the numeric range.",
+    "Python tests elif only after the earlier if condition evaluated false."
+  ],
+  "original-122": [
+    "The all-files flag includes dot-prefixed names. The exhibit instead shows permissions, owners, sizes and dates.",
+    "Long format produces the permission and ownership columns and the total line shown in the exhibit.",
+    "The default listing omits the detailed columns shown here.",
+    "The r flag reverses the sort order. Desktop through Videos are shown in ordinary ascending name order."
+  ],
+  "original-123": [
+    "Monitoring alone covers the observation part of programmability and leaves configuration and automated reaction out.",
+    "Repeated manual CLI entry does not expose the device to programmatic control.",
+    "Software can observe network state, change configuration and respond to events using programmatic interfaces.",
+    "Network programmability also applies to physical devices and operations beyond deploying virtual services."
+  ],
+  "original-124": [
+    "DevNet centers on developers and APIs. Its scope is narrower than all Cisco networking information.",
+    "The retained reviewer key describes API learning for developers across experience levels, matching the introductory course description.",
+    "Specific courses form part of DevNet. Its resources also include sandboxes, sample code and a developer community.",
+    "Another assessment chose this answer. Limiting the audience to advanced developers conflicts with the introductory learning resources."
+  ],
+  "original-125": [
+    "Compatibility testing may accompany an integration, but it is not the core interaction that the API establishes.",
+    "Docker and Hyper-V concern virtualization and containers. Application integration does not require either one.",
+    "Operating-system portability depends on the application's implementation and runtime.",
+    "An event subscription or callback can deliver a notification from one application to another.",
+    "An API call lets one application ask another to perform an exposed operation."
+  ],
+  "original-126": [
+    "The course's case-support commitment is shorter than a week and concerns an initial response.",
+    "Five business days exceeds the initial response interval specified in the course.",
+    "The course does not promise a reply within one hour for this case-based service.",
+    "The reviewed course specifies an initial reply within one business day. It does not give a one-day resolution guarantee."
+  ],
+  "original-127": [
+    "A case-based ticket routes a partner's issue to individualized developer support in the course description.",
+    "Forums support public, community-oriented discussion rather than the partner's individual case.",
+    "A knowledge base provides existing written guidance without creating a support case.",
+    "The chat channel is distinct from the partner's contracted case-based support service."
+  ],
+  "original-128": [
+    "Faster processors improve computation but do not define how applications request network actions.",
+    "Programmatic interfaces allow applications to retrieve state and trigger operations across systems.",
+    "Additional memory and storage increase capacity without supplying an integration interface.",
+    "Bandwidth can carry more traffic but does not specify callable automation operations."
+  ],
+  "original-129": [
+    "Guided tutorials are Learning Labs resources.",
+    "Forums and chat are developer support channels.",
+    "Shared project examples belong in Code Exchange.",
+    "Sandboxes provide access to development environments where programmers can exercise APIs and test integrations."
+  ],
+  "original-130": [
+    "In the course's catalog hierarchy, a section is not the broadest collection of labs.",
+    "Modules group related labs. Tracks collect a broader learning sequence.",
+    "Bookends is not the course's term for a collection in the Learning Labs catalog.",
+    "The course presents tracks as collections of modules, making them the broadest grouping here."
+  ],
+  "original-131": [
+    "Automation Exchange organizes network-automation use cases such as collecting data, activating policy and orchestrating domains.",
+    "Learning Labs organize guided exercises for learning particular technologies.",
+    "A Sandbox supplies a test environment in which a developer can try a use case.",
+    "Code Exchange is a general sample-code catalog. The named automation use-case categories point to Automation Exchange."
+  ],
+  "original-132": [
+    "The course describes using an authenticated DevNet account to participate in the labs.",
+    "The associate exam is not an entry prerequisite for introductory lab learners.",
+    "The hosted learning resources require a connection to access the lab service.",
+    "The course does not require purchasing an activation license for these Learning Labs.",
+    "Some exercises may use local tools. A full local developer environment is not a universal participation prerequisite."
+  ],
+  "original-133": [
+    "DevNet is Cisco's developer program. A general multi-vendor training site does not describe the area in the course.",
+    "A developer community lets participants collaborate, share projects and learn from one another.",
+    "Forums provide organized discussion and access to community knowledge within DevNet.",
+    "Publishing automation standards is a different function from supporting developers who use Cisco technology.",
+    "General website creation and upkeep are outside the developer-program areas named in the course.",
+    "Developer tools, documentation and test environments support building integrations with Cisco platforms."
+  ],
+  "original-134": [
+    "Code Exchange is a catalog through which developers share and discover sample projects.",
+    "A running test environment is the role of a DevNet Sandbox.",
+    "Forums and chat are support resources for questions and discussion.",
+    "Self-paced exercises are organized in the Learning Labs catalog."
+  ],
+  "original-135": [
+    "freeze reports the installed packages and their versions for the active Python environment, useful for reproducing dependencies.",
+    "The command prints a snapshot. It does not prevent later package changes.",
+    "Installing or initializing packages is a separate operation from reporting the installed versions.",
+    "Deactivation changes the shell's active environment. freeze leaves that environment active."
+  ],
+  "original-136": [
+    "Git can operate locally, but the classification asked for concerns how repositories and their histories are distributed.",
+    "A central remote is a workflow choice. Each ordinary clone can contain a repository history of its own.",
+    "Developers can commit locally and exchange history between repositories.",
+    "Microsoft's ownership of GitHub does not make the Git version-control system proprietary.",
+    "Cisco uses and documents Git but does not own it as a proprietary VCS.",
+    "Git's implementation is distributed under an open-source license."
+  ],
+  "original-137": [
+    "A user story expresses a user's need and the reason for it in a short description.",
+    "The Scrum team coordinates work using events that include a daily progress discussion.",
+    "A sprint is a fixed-length iteration for producing a usable increment.",
+    "The product backlog orders work under consideration for the product. It can include more than feature requests."
+  ],
+  "original-138": [
+    "An automatic review notification describes a tooling trigger. It does not establish a formal review procedure.",
+    "The course's formal-review example uses planned meetings and systematic examination. Real formal inspections may cover a selected change or component.",
+    "A peer review tool can assist a range of review methods. Identifying retest needs is not unique to a formal inspection.",
+    "Author-reviewer interaction also occurs in informal walkthroughs, so this feature alone does not identify the formal method."
+  ],
+  "original-139": [
+    "Building integrity into a product is a Lean practice for quality and coherence. The source asks for the overarching principle.",
+    "The course treats eliminating work that brings no customer value as the starting point for its Lean principles.",
+    "Fast delivery helps shorten feedback loops but is a supporting Lean principle in this classification.",
+    "Amplifying learning supports improvement through feedback and experimentation. Waste elimination is the foundation identified by the course."
+  ],
+  "original-140": [
+    "/dev/null in a file header can represent a file that did not previously exist or has been removed. It does not prefix individual added lines.",
+    "A pair of @@ markers identifies a hunk header and its line ranges.",
+    "Within a unified diff hunk, a plus prefix marks a line present in the new version."
+  ],
+  "original-141": [
+    "A slash can occur inside a string but does not delimit a JSON object.",
+    "Square brackets enclose an ordered JSON array.",
+    "Curly braces surround an object's member names and values.",
+    "Parentheses are not JSON container delimiters."
+  ],
+  "original-142": [
+    "A formal inspection typically assigns roles and includes multiple participants. A single reviewer is not the defining feature.",
+    "A developer talking a reviewer through code line by line describes a walkthrough, which can be informal.",
+    "A scheduled inspection gives reviewers a forum to compare findings and discuss defects.",
+    "Formal inspection usually records findings for rework rather than making edits during the inspection.",
+    "The course describes systematic review through planned meetings across the codebase. Individual inspections can focus on smaller portions."
+  ],
+  "original-143": [
+    "Time-boxed sprints characterize Scrum and other iterative approaches.",
+    "The classic Waterfall model moves through ordered phases, with the result of one phase feeding the next.",
+    "Maximizing value by removing waste is a Lean principle.",
+    "Starting several phases concurrently conflicts with the sequential model described in the question."
+  ],
+  "original-144": [
+    "The absence of review comments tells little about whether a reader can follow the implementation.",
+    "Passing behavioral tests alone does not establish clarity or maintainability.",
+    "Clear names, structure and control flow help another developer understand and maintain the code.",
+    "A function can perform one task and still be difficult to read."
+  ],
+  "original-145": [
+    "The view presents model data to the user in a visual or other output format.",
+    "Handling an input event and deciding what should change involves the controller and potentially the model.",
+    "Input-handling decisions and changes to model state belong to the controller's side of the interaction.",
+    "Application data and domain rules belong to the model."
+  ],
+  "original-146": [
+    "Defining a function creates a function object and binds its name.",
+    "Calling a function executes its body. The call does not change its type.",
+    "A Python source file can be imported as a module. Strictly, the file is the module and the functions it defines remain functions.",
+    "The first use of a function has no effect on whether its containing file is a module."
+  ],
+  "original-147": [
+    "This form supplies three arguments to an initializer expecting host and protocol, and URL lacks a definition in the exhibit.",
+    "The separator is already concatenated inside the initializer. Passing it separately creates an extra argument.",
+    "The intended argument order supplies the hostname followed by http, producing http://www.cisco.com. The displayed class/constructor spelling is inconsistent, so the literal example needs correction to run.",
+    "Reversing host and protocol would place the hostname before :// and http after it, even with the intended constructor."
+  ],
+  "original-148": [
+    "GET reads the selected resource's representation without requesting a state change.",
+    "POST commonly creates a resource within a collection when the server assigns its identifier.",
+    "DELETE asks the server to remove the resource identified by the request target.",
+    "PUT can replace the target representation and PATCH can apply partial changes, so both can implement updates."
+  ],
+  "original-149": [
+    "The verify setting controls validation of the HTTPS server certificate. Disabling validation removes assurance that the peer is the intended server.",
+    "The line performs an actual GET operation. It is not a library self-test.",
+    "The flag changes TLS certificate verification and has no role in editing URLs in a response.",
+    "The URL still identifies the resource requested. The setting concerns server identity during TLS."
+  ],
+  "original-150": [
+    "The wildcard signals that any available content coding is acceptable, subject to any more specific preferences.",
+    "xz is a compression format, but the course lists other HTTP content-coding choices in this example.",
+    "br identifies Brotli, a content coding clients can advertise for HTTP responses.",
+    "gzip identifies a content coding for compressing an HTTP response representation.",
+    "tar is an archive container and does not itself compress the response.",
+    "A ZIP archive is a downloadable file format. The course's negotiated HTTP coding for this case is gzip, br or the wildcard."
+  ],
+  "original-151": [
+    "Token-bucket counting is a rate-limiting technique. Its tokens are unrelated to OAuth access tokens.",
+    "Sending credentials on a request is only one possible step. It does not describe the authorization exchange as a whole.",
+    "An OAuth flow defines how participants obtain authorization and how the client receives an access token.",
+    "An ordinary request/response exchange can occur without involving OAuth or issuing a token."
+  ],
+  "original-152": [
+    "HTTP-based REST APIs use standard methods to work with resources identified by URLs.",
+    "REST describes an architectural style. A REST API can face users, applications or devices in different directions.",
+    "Controller-to-device configuration is a particular deployment use case and does not define REST.",
+    "A secure remote network connection is typically a VPN function. REST by itself does not supply a tunnel or guarantee encryption."
+  ],
+  "original-153": [
+    "The course uses independence for the ability of different application implementations to communicate using SOAP messages.",
+    "A uniform interface is commonly discussed as a REST constraint. SOAP defines an envelope and processing rules.",
+    "In this terminology, neutrality concerns operation across underlying transport protocols.",
+    "Extensibility permits additional features such as security or addressing through SOAP extensions."
+  ],
+  "original-154": [
+    "The query follows the question mark and contains the id and email parameters.",
+    "The path is /update/person in this example.",
+    "The scheme is http, before the colon.",
+    "The authority follows // and identifies the host here. It can also include a port."
+  ],
+  "original-155": [
+    "An HTML meta element does not identify a SOAP message.",
+    "Body is a child of the outer envelope and contains the message payload.",
+    "The namespace-qualified Envelope is the root element identifying a SOAP document.",
+    "Header is an optional child carrying supplementary processing information."
+  ],
+  "original-156": [
+    "A username/password pair is a different credential form. Bearer authentication presents a token.",
+    "Base64 changes representation and does not by itself create a bearer token.",
+    "A client-calculated digest is not the ordinary bearer credential described here.",
+    "The API accepts possession of a valid access-token string issued by the authorization service."
+  ],
+  "original-157": [
+    "Limiting request volume per client or interval helps prevent resource exhaustion.",
+    "Rate limits govern request volume over time. The number of authorization steps inside one call is a different concern.",
+    "Bounding consumption helps preserve capacity and response time for other callers.",
+    "MFA requirements are identity policy rather than request-volume rules.",
+    "Password counts concern credential management and are independent of API throughput."
+  ],
+  "original-158": [
+    "201 indicates successful resource creation.",
+    "400 indicates that the server found a problem with the request, such as malformed syntax.",
+    "401 indicates that the request lacks valid authentication credentials for the target.",
+    "403 means the server refuses the action, commonly because the caller lacks permission even when identified.",
+    "404 indicates that the requested resource was not found or its existence is being concealed."
+  ],
+  "original-159": [
+    "SOAP defines an XML messaging envelope and processing model for application communication, matching the retained key.",
+    "REST does not prescribe XML and can carry representations in many media types.",
+    "NFS is a network file-access protocol.",
+    "XML-RPC also uses XML to invoke remote procedures. The wording fits aspects of both protocols. The course's general XML messaging description points to SOAP."
+  ],
+  "original-160": [
+    "curl transfers data in the format supplied by the server. JSON is possible, not guaranteed.",
+    "In the API explorer interpretation, the displayed curl command is an executable representation of the request that produced the shown body.",
+    "Running curl can display the response body. This explains the alternate assessment key. The displayed command itself is different from that body.",
+    "The generated command includes the URL but can also encode the method, headers and request body."
+  ],
+  "original-161": [
+    "Synchronous describes whether the caller waits for a result. A client can wait for a server response.",
+    "A delayed result that arrives separately often calls for an asynchronous workflow.",
+    "A caller that needs query results before proceeding can wait synchronously for the database-backed API to return.",
+    "The defining issue is the caller's need to wait, not whether the client has a later action to take."
+  ],
+  "original-162": [
+    "ipconfig displays Windows IP configuration and, with options, DNS client details. It is not an explicit lookup test.",
+    "net share manages shared network resources.",
+    "nslookup sends a DNS query and shows whether the chosen resolver returns an answer.",
+    "net use connects or manages network resource mappings."
+  ],
+  "original-163": [
+    "TCP/IP's link or network-access layer includes functions from the OSI physical layer and data-link layer.",
+    "The TCP/IP network-access layer combines link framing with lower-level media functions.",
+    "The OSI network layer and TCP/IP internet layer both provide logical addressing and routing.",
+    "Both models have a transport layer responsible for end-to-end communication between application endpoints.",
+    "TCP/IP includes OSI session functions in its broader application layer."
+  ],
+  "original-164": [
+    "The key distinction is when forwarding begins. Support for links at different speeds depends on switch design and buffering.",
+    "Cut-through forwarding can start once enough header bytes have arrived, reducing delay compared with waiting for a complete frame.",
+    "Unicast forwarding looks up the destination MAC address. Source addresses primarily support address learning.",
+    "A cut-through switch can begin forwarding before receiving the frame check sequence. Store-and-forward is better placed to reject damaged frames."
+  ],
+  "original-165": [
+    "Memcaching reuses frequently accessed data in memory to reduce backend work.",
+    "Distributed databases spread data services across nodes but do not by themselves distribute web and DNS requests.",
+    "Sharding partitions a dataset among storage nodes.",
+    "Load balancing directs requests across multiple serving instances so one instance does not handle the entire workload."
+  ],
+  "original-166": [
+    "An ordinary Ethernet host does not remove frames from shared media on behalf of other hosts.",
+    "An end host does not normally bridge an unrelated unicast frame onward.",
+    "The network interface normally filters a nonmatching unicast destination before passing a packet up to IP.",
+    "In ordinary receive mode, the host ignores a unicast frame addressed to another interface."
+  ],
+  "original-167": [
+    "Auditing is an activity or record-keeping purpose rather than an SNMP notification message type.",
+    "A warning describes event severity rather than the SNMP message sent to a manager.",
+    "Acknowledgments confirm receipt in exchanges that require one. A trap is an unsolicited notification.",
+    "An SNMP trap is an asynchronous event message that an agent sends to a manager."
+  ],
+  "original-168": [
+    "DHCP renewal obtains or refreshes address configuration. nslookup communicates with DNS instead.",
+    "Displaying the local resolver cache is different from querying a name server.",
+    "Network configuration tools show addresses, gateways and interface settings.",
+    "nslookup submits a DNS question, such as a hostname-to-address lookup, to a name server."
+  ],
+  "original-169": [
+    "Ethernet does not use this address for a network-wide broadcast. The leading bytes identify IPv4 multicast mapping.",
+    "The all-ones Ethernet address is used for a local broadcast.",
+    "The 01-00-5E prefix maps IPv4 multicast groups onto Ethernet group addresses.",
+    "The low-order group bit in the first octet identifies a group destination rather than one interface."
+  ],
+  "original-170": [
+    "The remote server's address, 203.0.113.5, represents the outside host in the external network.",
+    "R1's translated public-facing address, 192.0.2.1, represents the inside PC on the outside under NAT overload.",
+    "10.130.5.76 is the PC's address on its own internal LAN before translation."
+  ],
+  "original-171": [
+    "Layer 1 signals raw bits over the physical medium.",
+    "Layer 2 handles frames and link-local addressing for delivery over a link.",
+    "Layer 3 handles logical addressing and routing between networks.",
+    "Layer 4 provides process-to-process transport, including port addressing in TCP and UDP.",
+    "Layer 5 manages sessions between communicating applications in the OSI model.",
+    "Layer 6 handles representation issues such as encoding and data format conversion.",
+    "Layer 7 provides the network services directly used by applications."
+  ],
+  "original-172": [
+    "IPv4 link-local addresses use 169.254.0.0/16.",
+    "192.168.25.10 is within the RFC 1918 private block 192.168.0.0/16 and lacks a globally routed destination without a suitable gateway mapping or private path.",
+    "The two addresses differ. The exhibit supplies no evidence of duplicate assignment.",
+    "IPv4 loopback addresses use 127.0.0.0/8."
+  ],
+  "original-173": [
+    "The exhibit identifies this public-side NAT address as Host A's representation toward the ISP.",
+    "203.0.113.2 belongs to the remote HQ path, outside Host A's translated identity.",
+    "This is a private transit address on the path toward the NAT device.",
+    "192.168.1.1 is the inside LAN gateway, distinct from Host A's mapped address.",
+    "192.168.1.10 is Host A’s private inside-local address before translation."
+  ],
+  "original-174": [
+    "A route entry on R1 names its own forwarding interface. It does not identify an interface on the final router.",
+    "EIGRP may have learned the route over that link, but the interface field here specifies the forwarding path for destination traffic.",
+    "The adjacent router is identified by next-hop IP 209.165.200.226. Its interface name is not supplied.",
+    "Serial0/0/0 is the local outgoing interface for traffic matching 10.1.1.0/24."
+  ],
+  "original-175": [
+    "These three leading hextets are part of the prefix and are only 48 bits long.",
+    "The final hextet is just the last 16 bits of the identifier.",
+    "Under the conventional /64 split assumed by this question, the four trailing hextets make up the 64-bit interface identifier.",
+    "These two leading hextets belong to the beginning of the IPv6 prefix."
+  ],
+  "original-176": [
+    "TCP offers reliable ordered byte-stream delivery, including handling retransmissions and duplicate segments.",
+    "UDP has no transport connection setup or automatic retransmission, which can suit delay-sensitive traffic. It cannot guarantee a particular delivery time.",
+    "When overhead is immaterial, its reduction is not a reason to prefer UDP.",
+    "Applications that tolerate loss or provide their own recovery can use UDP without TCP's built-in reliability mechanisms.",
+    "Both UDP and TCP use port numbers, including dynamically assigned ports."
+  ],
+  "original-177": [
+    "A /27 mask places .150 in the .128–.159 block. The gateway at .161 belongs to the next block and cannot serve as the ordinary on-link gateway.",
+    "The local network address is 192.168.44.128. Address .150 is a usable host address.",
+    "Validation status alone does not explain the visible mismatch between the host subnet and gateway.",
+    "The broadcast address of the .128/27 block is .159, not .150."
+  ],
+  "original-178": [
+    "The alternating preamble bits allow receiver synchronization before the frame begins.",
+    "The start frame delimiter follows the preamble and marks the transition to the MAC frame.",
+    "The destination MAC address comes first among the MAC header addresses, supporting an early forwarding lookup.",
+    "The sending interface's MAC address follows the destination address.",
+    "The EtherType field follows the addresses in the Ethernet II layout and identifies the payload protocol.",
+    "The payload follows the type field and precedes the error-check trailer.",
+    "The frame check sequence appears at the end and helps detect transmission errors."
+  ],
+  "original-179": [
+    "AAAA records return IPv6 addresses for a name.",
+    "NS records identify the authoritative name servers for a zone.",
+    "An A record maps the URL's host name to an IPv4 address.",
+    "MX records identify the hosts responsible for mail delivery for a domain."
+  ],
+  "original-180": [
+    "Using an owner account grants the application more database access than routine requests require.",
+    "Restricting the application to necessary columns or views limits the impact of an injection flaw. Parameterized queries address unsafe query construction itself.",
+    "Stored procedures do not justify granting broad owner privileges to the application's database identity.",
+    "Giving the application administrative rights increases the possible impact of an application defect."
+  ],
+  "original-181": [
+    "A stateful firewall tracks connections to decide which packets to allow.",
+    "A forward proxy represents clients when they make outbound requests.",
+    "A reverse proxy accepts client requests on behalf of backend servers and returns their responses through a common front end.",
+    "A jump box is a controlled administrative entry point to internal systems."
+  ],
+  "original-182": [
+    "A guest generally sees a virtual network adapter. The host can share its physical connectivity among guests.",
+    "A virtual machine runs a guest operating system on virtual hardware supplied by a hypervisor.",
+    "Capacity is constrained by physical host resources such as memory and CPU as well as software limits.",
+    "Virtualization provides isolation, but the guest still needs appropriate updates and security controls."
+  ],
+  "original-183": [
+    "Blue-green deployment keeps two environments available, switches traffic to the new one and retains the previous environment for rollback.",
+    "Replacing instances over time describes a rolling deployment. Keeping parallel environments is the distinctive feature here.",
+    "Overwriting the old environment first would remove the readily available rollback target.",
+    "Exposing a new version to a small audience first describes a canary deployment."
+  ],
+  "original-184": [
+    "Edge computing places workloads close to the user or data source to reduce the distance data must travel.",
+    "A hybrid deployment connects distinct cloud environments while allowing each to retain its identity.",
+    "A private cloud is dedicated to one organization and can operate on its private infrastructure.",
+    "A public cloud offers provider resources to a broader customer population. None of the three descriptions supplies this definition."
+  ],
+  "original-185": [
+    "MFA strengthens identity verification. It does not make untrusted page content safe to render.",
+    "System hardening is valuable but does not directly address unsafe insertion of untrusted content in a web page.",
+    "Context-appropriate output encoding and sanitizing permitted rich content keep untrusted input from being interpreted as active script.",
+    "Verifying packages helps protect the software supply chain. A trusted package can still render user input unsafely."
+  ],
+  "original-186": [
+    "Production is the environment delivering the released software to users. Extensive testing reduces risk but cannot guarantee error-free code.",
+    "The testing environment runs automated checks, commonly triggered by commits through a CI system.",
+    "Development is where programmers create and iterate on the code.",
+    "Staging mirrors production closely enough for final validation before release."
+  ],
+  "original-187": [
+    "SQL injection is the category in which unsafe query construction lets untrusted input change a database command's meaning.",
+    "Cross-site scripting concerns untrusted content executing in a browser page.",
+    "Brute force concerns repeated attempts to guess a value, often a credential.",
+    "Local file inclusion concerns unintended server-side inclusion of a local file."
+  ],
+  "original-188": [
+    "A jump box centralizes authorized administrative access to protected systems through a hardened host.",
+    "Source NAT or a forward proxy can consolidate outward identities for many clients.",
+    "Filtering by network addresses and transport fields is a firewall function.",
+    "A reverse proxy or load balancer distributes incoming requests to backend servers."
+  ],
+  "original-189": [
+    "Many SQL clients and dialects use a semicolon to terminate one statement before another begins.",
+    "A colon can appear in dialect-specific syntax such as parameter notation. It is not the ordinary statement terminator.",
+    "Parentheses group expressions, arguments or subqueries inside a statement.",
+    "A hash mark can begin a comment in some dialects. It does not generally terminate a SQL statement."
+  ],
+  "original-190": [
+    "OWASP provides application-security resources and projects.",
+    "DevNet is Cisco's developer program and platform ecosystem.",
+    "SOAP is an XML messaging protocol for exchanging structured information.",
+    "Continuous integration and continuous delivery or deployment automate the path from source changes through testing to releasable software."
+  ],
+  "original-191": [
+    "Changing serialized data or objects describes a deserialization or integrity issue unless a separate authorization check also fails.",
+    "Injection of executable page content points to cross-site scripting.",
+    "The key refers to bypassing intended access restrictions. More precisely, broken access control is a failure to enforce authorization, including for already authenticated users.",
+    "Sensitive data theft is a possible impact of many vulnerabilities. It does not specifically identify which access-control check failed."
+  ],
+  "original-192": [
+    "Docker packages an application with its dependencies in a container image that can run on a compatible container runtime.",
+    "GitHub hosts Git repositories and related collaboration services.",
+    "VirtualBox runs virtual machines with guest operating systems.",
+    "Cisco DNA refers to network architecture and management technology."
+  ],
+  "original-193": [
+    "OWASP Cheat Sheets give developers practical defensive guidance on common application-security issues.",
+    "Dependency-Check identifies dependencies associated with known published vulnerabilities. It does not find every flaw in application source.",
+    "DefectDojo helps import, organize and track security test findings, streamlining the management of testing results.",
+    "The Core Rule Set supplies reusable detection rules for compatible web application firewalls."
+  ],
+  "original-194": [
+    "Wrappers are a broad programming technique rather than the Linux kernel isolation primitive described.",
+    "Namespaces provide isolated views of resources such as process IDs, mounts and networking for container processes.",
+    "Control groups account for and limit resource use, including memory and CPU.",
+    "Union or layered filesystems combine image layers to form a filesystem view."
+  ],
+  "original-195": [
+    "An unopinionated component leaves compatible architectural and tooling choices to the integrator unless a dependency is genuinely required.",
+    "Open-source licensing and vendor independence do not determine how strongly a component prescribes its integration stack.",
+    "Reduced functionality with a particular companion product is a compatibility issue rather than a definition of unopinionated design.",
+    "Requiring a specific surrounding stack is characteristic of a more prescriptive component."
+  ],
+  "original-196": [
+    "Abstraction does not require bundling the database and web server into one container. They can be deployed separately.",
+    "Re-engineering may help an application scale, but it does not define the platform abstraction itself.",
+    "The runtime presents a consistent deployment interface on compatible hosts, reducing host-specific configuration for the app.",
+    "Hardware-specific customization increases coupling to a platform and runs counter to the portability described here."
+  ],
+  "original-197": [
+    "A ping checks reachability of the guessed address and cannot reveal a different address assigned by DHCP.",
+    "On the router console, the interface summary shows current addresses, including those learned dynamically.",
+    "Running configuration can show that an interface uses DHCP without giving its current leased address.",
+    "ifconfig is a Unix-style command. The simulated CSR router uses its IOS XE interface commands."
+  ],
+  "original-198": [
+    "The traditional division placed application creation with development and operation of the live service with IT operations.",
+    "Operations usually ran and maintained the service, rather than serving as the primary application design team.",
+    "Application testing can span teams. Production deployment and operation traditionally fell heavily to operations.",
+    "This omits development's defining responsibility for writing the application and reduces its role to testing."
+  ],
+  "original-199": [
+    "Target minus observed performance compares an objective with current results. It does not define the total error allowance for a period.",
+    "For an availability target, the allowed unavailable fraction is 100% minus the SLO. A 99.9% target allows 0.1% unavailability over its window.",
+    "The difference between an internal objective and a contractual commitment measures their margin, not the error budget.",
+    "One minus the measured SLI expresses observed failure or unavailability. The budget uses the target SLO."
+  ],
+  "original-200": [
+    "Slowing releases after excess failures is part of an error-budget policy.",
+    "A customer-facing contract specifying commitments and consequences is an SLA.",
+    "A service-level indicator is a measured quantity, such as the fraction of successful requests. An SLO sets a target for that indicator.",
+    "A permitted failure rate is a target or allowance. An SLI measures the observed service behavior."
+  ],
+  "original-201": [
+    "Stateful describes retaining information between actions. It does not by itself imply a fixed sequence that assumes a particular starting configuration.",
+    "Stateless describes the absence of retained context between interactions, independent of the change method.",
+    "A declarative controller compares actual state with desired state to determine needed changes.",
+    "A procedural script executes specified steps. If its initial assumptions are false, those steps can produce unintended changes."
+  ],
+  "original-202": [
+    "Imperative automation explicitly specifies what to do and in what order to reach a result.",
+    "Privilege level and whether commands run locally are separate from the imperative style.",
+    "Remote delivery of commands describes an execution mechanism rather than a programming style.",
+    "Comparing observed state with a desired target and choosing needed actions describes declarative reconciliation."
+  ],
+  "original-203": [
+    "A declarative configuration expresses a target. The controller determines and applies the changes needed to converge on it.",
+    "Sequential task-driven logic expresses a procedure rather than a declarative target.",
+    "Prescribing the order of individual steps is characteristic of imperative automation.",
+    "Top-down organization and conditional handlers describe implementation structure, not the defining desired-state model."
+  ],
+  "original-204": [
+    "diff compares text files and displays changed lines, which can reveal edits between simulation definitions.",
+    "pyATS is a testing and validation framework. A plain file comparison does not require a test framework.",
+    "knife is a command-line tool associated with Chef configuration management.",
+    "The shell's source command executes statements from a file in the current shell.",
+    "A listing enumerates entries and does not show line-by-line differences."
+  ],
+  "original-205": [
+    "A .virl file represents a network simulation topology.",
+    "Ansible playbooks commonly use YAML files and present each play's task list in its declared order.",
+    "Python files can implement modules and plugins. The ordinary playbook task sequence is written in YAML.",
+    "A generic text extension does not identify an Ansible playbook's structured task list."
+  ],
+  "original-206": [
+    "This installs the pip package manager for the system Python using the operating system package manager.",
+    "pip install adds Python packages to an environment that already exists.",
+    "Invoking Python's venv module creates a new environment at the specified path.",
+    "Sourcing an activation script selects an existing environment in the current shell."
+  ],
+  "original-207": [
+    "A DNS-layer policy can act when the resolver looks up a blocked destination name, before a connection to that host is made.",
+    "HTTP and HTTPS carry web traffic. The course example concerns the earlier name-resolution step.",
+    "A firewall can enforce separate traffic policies. The DNS-based blocking described here does not require a Cisco Firewall appliance.",
+    "DHCP supplies client network configuration and may advertise a resolver address, but it does not evaluate each queried domain."
+  ],
+  "original-208": [
+    "NETCONF represents protocol operations, replies and configuration payloads using XML.",
+    "YAML is a common automation configuration format but is not NETCONF's protocol encoding.",
+    "HTML structures web documents rather than NETCONF operation messages.",
+    "JSON is supported in other management interfaces such as RESTCONF. NETCONF messages themselves use XML."
+  ],
+  "original-209": [
+    "Annihilation is not a capability category used by the course for Advanced Malware Protection.",
+    "Detection identifies suspicious or malicious activity and files.",
+    "Response and automation help contain and remediate detected threats.",
+    "Traffic redirection may be useful in a network, but the course does not name it as an AMP capability category.",
+    "Relaying transfers traffic or messages and is not one of the named malware-protection functions.",
+    "Prevention aims to block malicious activity before it compromises an endpoint."
+  ],
+  "original-210": [
+    "Finesse APIs expose contact-center agent and call-control functions that can be integrated into other applications.",
+    "Termination call detail is historical reporting data. Reporting services are distinct from Finesse's real-time agent desktop API.",
+    "The APIs expose current agent and dialogue state. A historical call-reporting query belongs to a separate reporting function.",
+    "An application can combine agent state, dialogue and notification operations to implement an agent desktop.",
+    "A gadget can consume Finesse APIs, but its user-interface framework and packaging are separate from the REST operations themselves.",
+    "Scripts can issue authorized API operations to automate supported contact-center tasks."
+  ]
+}

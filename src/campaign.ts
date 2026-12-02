@@ -1,7 +1,7 @@
 import { achievements, missionStars, startSession, stats } from './engine/index'
 import type { Bank } from './engine/model'
 import { chapters, missions } from './campaign-model'
-import type { Mission, Module } from './campaign-model'
+import type { Module } from './campaign-model'
 import type { PracticeContext } from './practice'
 import { TREASURES } from './account'
 import { button, el, icon, image, meter } from './ui'
@@ -35,8 +35,11 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
   const {questions,progress,modules}=ctx
   if(!questions.some(q=>q.bank===bank) && questions.length) bank=questions[0].bank
   const bankQuestions=questions.filter(q=>q.bank===bank)
-  const preview=!bankQuestions.length
-  const nodes:Mission[]=preview?modules.map(module=>({title:module.title,module,part:1,parts:1,questions:[]})):missions(questions,modules,bank)
+  const nodes=missions(questions,modules,bank)
+  if(!nodes.length) {
+    host.replaceChildren(el('p','app-notice','No missions are available in this campaign.'))
+    return
+  }
   const pages=chapters(nodes)
   selected=Math.min(selected,Math.max(0,nodes.length-1))
   page=Math.min(page,Math.max(0,pages.length-1))
@@ -50,8 +53,7 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
   const titleBlock=el('div')
   const eyebrow=el('div','eyebrow section-overline')
   eyebrow.append(icon('spark'),document.createTextNode('DEVNET ASSOCIATE'))
-  const introduction=preview?'Explore the course map and import your question bank to begin.':
-    bankQuestions.length+(bank==='original'?' original questions':' bonus questions')+' across '+nodes.length+' missions. Select a waypoint to begin.'
+  const introduction=bankQuestions.length+(bank==='original'?' original questions':' bonus questions')+' across '+nodes.length+' missions. Select a waypoint to begin.'
   titleBlock.append(eyebrow,el('h1','','Campaign atlas'),el('p','subhead',introduction))
   const rank=el('div','rank-card')
   const seal=el('span','rank-seal');seal.append(icon('gem'))
@@ -70,7 +72,7 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
   chart.setAttribute('aria-label','Campaign map')
   const bar=el('div','map-titlebar')
   const realmTag=el('span','eyebrow')
-  realmTag.append(icon('map'),document.createTextNode(preview?'COURSE MAP':'CHAPTER '+roman(page+1)))
+  realmTag.append(icon('map'),document.createTextNode('CHAPTER '+roman(page+1)))
   const realmName=el('h2','realm-name',realms[page%realms.length])
   const mapName=el('div');mapName.append(realmTag,realmName);bar.append(mapName)
   const compass=el('span','north-mark')
@@ -79,7 +81,7 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
   bar.append(compass);chart.append(bar)
   const mapArea=el('div','orbital-field')
   const orbit=el('div','orbit')
-  orbit.setAttribute('aria-label',preview?'Official course modules':'Missions')
+  orbit.setAttribute('aria-label','Missions')
   orbit.append(el('div','trail'))
   const center=el('div','mastery-dial')
   const dialIcon=el('div','dial-star');dialIcon.append(icon('spark'))
@@ -92,7 +94,7 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
     node.type='button'
     node.style.left=(50+50*Math.cos(theta))+'%'
     node.style.top=(50+50*Math.sin(theta))+'%'
-    node.setAttribute('aria-label',(preview?'Module ':'Mission ')+(global+1)+' · '+m.title)
+    node.setAttribute('aria-label','Mission '+(global+1)+' · '+m.title)
     node.setAttribute('aria-pressed',String(focus))
     node.title=m.title+(m.parts>1?' · Part '+m.part:'')
     node.append(el('span','waypoint-stone',ordinal(global+1)),starRow(stars))
@@ -121,30 +123,24 @@ export function renderCampaign(host:HTMLElement,ctx:CampaignContext) {
   const sidebar=el('aside','mission-side')
   const mission=el('section','mission-card')
   const cardTop=el('div','card-kicker')
-  cardTop.append(icon('flag'),document.createTextNode(preview?'COURSE PREVIEW':'SELECTED MISSION'))
+  cardTop.append(icon('flag'),document.createTextNode('SELECTED MISSION'))
   mission.append(cardTop)
   const intro=el('div','mission-intro')
   const info=el('div','mission-info')
-  info.append(el('span','mission-number',(preview?'Module ':'Mission ')+ordinal(selected+1)),el('h2','',current?.title??'Import your question bank'))
+  info.append(el('span','mission-number','Mission '+ordinal(selected+1)),el('h2','',current.title))
   intro.append(info,image(crystals,'crystal-art'));mission.append(intro)
   const desc=el('div','mission-meta')
-  if(preview) {
-    const topics=current?.module?.topics.filter(t=>!t.title.toLowerCase().includes('summary')).slice(0,3).map(t=>t.title)
-    desc.append(icon('book'),el('span','',topics?.join(' · ')||'Official course modules'))
-  } else {
-    desc.append(icon('stacked'),el('span','',currentStats.total+' questions'),el('i','bullet','·'),el('span','',current&&current.parts>1?'Part '+current.part+' of '+current.parts:'Learning mode'))
-  }
+  desc.append(icon('stacked'),el('span','',currentStats.total+' questions'),el('i','bullet','·'),el('span','',current.parts>1?'Part '+current.part+' of '+current.parts:'Learning mode'))
   mission.append(desc)
   const line=el('div','mission-mastery');line.append(el('span','','Mission mastery'),el('strong','',currentStats.mastered+' / '+currentStats.verifiedTotal))
   mission.append(line,meter(currentStats.mastered,currentStats.verifiedTotal))
-  if(!preview && currentStats.total>currentStats.verifiedTotal) mission.append(el('small','dispute-count',(currentStats.total-currentStats.verifiedTotal)+' unresolved · excluded from mastery'))
+  if(currentStats.total>currentStats.verifiedTotal) mission.append(el('small','dispute-count',(currentStats.total-currentStats.verifiedTotal)+' unresolved · excluded from mastery'))
   const start=()=>{
-    if(preview||!current?.questions.length){ctx.go('settings');return}
     if(active&&!active.finished && !window.confirm('Start this mission and replace the active round? Your completed answers stay in your journal.')) return
     startSession(progress,questions,{mode:'campaign',bank,ids:current.questions.map(q=>q.id),title:current.title+(current.parts>1?' · Part '+current.part:''),format:'learning'})
     ctx.save();ctx.play('click');ctx.go('session')
   }
-  mission.append(button(preview?'Import question bank':'Start mission',start,'mission-start',preview?'upload':'practice'))
+  mission.append(button('Start mission',start,'mission-start','practice'))
   const treasure=el('section','treasure-card')
   treasure.append(image(vault,'vault-art'))
   const reward=el('div','treasure-copy')

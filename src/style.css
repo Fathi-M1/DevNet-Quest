@@ -139,4 +139,7 @@ button svg,a svg{pointer-events:none}
 @media(max-width:370px){.main-wrap{padding-inline:13px}.topbar-inner{padding-inline:14px}.map-titlebar{left:13px}.orbital-field{inset-inline:22px}.map-legend{gap:6px;font-size:.61rem}.pager{gap:2px}.brand-word small{font-size:.56rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.source-status{max-width:39rem;margin:clamp(24px,8vh,88px) auto;padding:clamp(24px,4vw,44px);border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.source-status h1{margin-top:1rem;font:500 clamp(2rem,5vw,3rem)/1.12 var(--serif);letter-spacing:-.04em}
+.source-status .mission-start{padding:0 18px}
 @media(max-width:650px){.map-card:before{background-size:auto 100%;background-position:61% center}}

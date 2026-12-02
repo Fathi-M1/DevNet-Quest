@@ -27,6 +27,14 @@
   margin: 0 0 .5rem;
 }
 .pr-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(15rem, .88fr); gap: 1.1rem; align-items: start; }
+.pr-mixed { display: grid; gap: 1rem; }
+.pr-mixed-intro { display: flex; align-items: center; gap: 1rem; }
+.pr-mixed-intro img { width: 3rem; height: 3rem; flex: none; }
+.pr-mixed-intro h2 { margin-bottom: .3rem; }
+.pr-mixed .pr-select { width: auto; }
+.pr-mixed > :empty { display: none; }
+.pr-option-note { display: grid; gap: .3rem; font-weight: 400; padding-top: .45rem; color: #e6ddeb; }
+.pr-match-note { padding: .45rem 0; border-top: 1px solid var(--pr-border); }
 .pr-panel {
   background: linear-gradient(138deg, #2b2147, #1b1830 87%);
   border: 1px solid var(--pr-border);
@@ -146,3 +154,4 @@
 @media (prefers-reduced-motion: reduce) {
   .pr-screen * { transition: none !important; }
 }
+.pr-question-mastery { display:block; width:min(13rem,100%); height:.35rem; accent-color:#c7a3e4; margin:.15rem 0 .4rem; }

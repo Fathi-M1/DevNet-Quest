@@ -6,7 +6,7 @@ Upstream revision `254d3202eff7bb7cf8b4ba0fba59ace304d9cee5`. [Repository](https
 
 The importer reads four data arrays in `index.html`, the maintained bonus bank in `question-banks/assessments.json`, and its `question-banks/import-report.json` ledger. The upstream UI embeds a second copy of the bonus bank for offline play. This copy has the same role as its JSON file and is counted once.
 
-The inspected repository root and README provide no redistribution license. The private local bank lives in `local-data/questions.json`. The static build contains the course index and accepts a personal bank import. The supplied course ZIPs and the reviewer stay out of the deployable directory.
+The inspected repository root and README provide no redistribution license. The private local bank lives in `local-data/questions.json`. On first use, the static application retrieves the pinned upstream files and stores the decoded bank in the learner's browser. Study continues from that local copy. The build ships an authored course classification index with the game. A personal JSON import is also supported.
 
 ## Source integrity
 
@@ -33,24 +33,27 @@ Public raw-source views recovered all four question arrays, both assessment file
 
 | Official module or review group | Original | Bonus |
 |---|---:|---:|
-| Application Deployment and Security | 52 | 20 |
-| Cisco Platforms and Development | 51 | 44 |
-| Course Introduction | 28 | 9 |
-| Cross-module review | 20 | 18 |
-| Infrastructure and Automation | 47 | 4 |
-| Network Fundamentals | 71 | 4 |
+| Application Deployment and Security | 59 | 20 |
+| Cisco Platforms and Development | 60 | 44 |
+| Course Introduction | 29 | 9 |
+| Cross-module review | 0 | 18 |
+| Infrastructure and Automation | 52 | 4 |
+| Network Fundamentals | 74 | 4 |
 | Software Development and Design | 56 | 17 |
-| The DevNet Developer Environment | 35 | 11 |
-| Understanding and Using APIs | 61 | 30 |
+| The DevNet Developer Environment | 34 | 11 |
+| Understanding and Using APIs | 57 | 30 |
 
-Numbered source banks, Linux Review and Python Review map directly to the course module. Mixed final and assessment items use shared, rarity-weighted vocabulary from the prompt, options and slide text. A low score or small lead over another module places the item in Cross-module review. Topic and related-reading suggestions use the closest slide in the selected module. Each record retains its original bank label and mapping basis.
+Numbered source banks, Linux Review and Python Review map directly to the course module. All 206 mixed finals questions have a reviewed primary module and section citation. The rationale identifies supporting topics where a question spans modules. [Reviewed original placements](scripts/original-module-review.json)
+
+Remaining mixed bonus items use shared, rarity-weighted vocabulary from the prompt, options and slide text. A low score or small lead over another module places the item in Cross-module review. Topic and related-reading suggestions use the closest slide in the selected module. Each record retains its original bank label and mapping basis.
 
 | Mapping evidence | Questions |
 |---|---:|
-| suggested by slide vocabulary | 309 |
-| unmapped | 38 |
+| reviewed primary module | 206 |
 | source module; topic by slide vocabulary | 208 |
 | source module | 7 |
+| suggested by slide vocabulary | 123 |
+| unmapped | 18 |
 | reviewed course citation | 16 |
 
 The two supplied ZIPs contain 91 and 35 files. The eight numbered DEVASC slide decks provide 616 physical PDF pages. The module catalog records each deck path and section opening page. Physical PDF page numbers can differ from the printed slide numbers. [Course catalog](public/data/modules.json)
@@ -109,17 +112,17 @@ The bank contains 0 playable records with unknown keys. The separate incomplete 
 
 The four upstream disagreements concern original IDs 124, 160, 336, 352. Each preserves the reviewer key and the conflicting source answer. The review also identifies an inconsistent matching exhibit in original-37. The game warns before scoring disputed source keys.
 
-Independent reviews cover 21 source IDs. Supported estimates retain their provenance in the file. Unresolved estimates and missing required exhibits are excluded from verified mastery. The eligible denominator means a usable key with no known unresolved flag. Most keys retain the upstream explanation without independent verification. [Reviewed keys and citations](scripts/reviewed-keys.json)
+Independent reviews cover 30 source IDs. Supported estimates retain their provenance in the file. Unresolved estimates and missing required exhibits are excluded from verified mastery. The eligible denominator means a usable key with no known unresolved flag. Most keys retain the upstream explanation without independent verification. [Reviewed keys and citations](scripts/reviewed-keys.json)
 
-Verified mastery includes 415 original and 146 bonus questions.
+Verified mastery includes 406 original and 146 bonus questions.
 
-The flagged IDs are original-37, original-124, original-160, original-318, original-336, original-352, bonus-438, bonus-440, bonus-442, bonus-446, bonus-448, bonus-451, bonus-511, bonus-533, bonus-534, bonus-543, bonus-549.
+The flagged IDs are original-26, original-37, original-83, original-124, original-160, original-262, original-288, original-302, original-318, original-336, original-352, original-353, original-359, original-385, original-418, bonus-438, bonus-440, bonus-442, bonus-446, bonus-448, bonus-451, bonus-511, bonus-533, bonus-534, bonus-543, bonus-549.
 
 ## Exhibits and validation
 
 The local recovery preserves 57 preformatted text or code exhibits and 0 local raster image references. Prompt and answer assets have separate fields.
 
-The raw HTML reader omitted the oversized inline image dictionary. The full raster count is unknown. Items referring to exhibits carry a visible notice where the original image could not be checked. Original-318 also references a separate JPEG. A complete source checkout allows the importer to preserve inline images and retry the source JPEG. The application reads exhibits locally.
+The raw HTML reader omitted the oversized inline image dictionary. The full raster count is unknown. Items referring to exhibits carry a visible notice where the original image could not be checked. Original-318 also references a separate JPEG. The browser's pinned import and the local-checkout importer read the full source dictionary when it is available, then store supported images with the bank. The application displays exhibits from the local copy.
 
 - original-318 (exhibit) · <urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>
 

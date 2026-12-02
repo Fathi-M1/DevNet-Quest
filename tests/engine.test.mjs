@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  achievements, advance, getPool, loadProgress, localDate, missionStars, newProgress, parseBank, parseBankDocument,
+  achievements, advance, getPool, loadProgress, localDate, matchingFeedback, missionStars, newProgress, parseBank, parseBankDocument,
   parseProgress, saveProgress, scoreAnswer, selectAnswer, selectMatch, startSession, stats,
   submitAnswer, submitExam, toggleBookmark
 } from '../src/engine/index.ts'
@@ -122,6 +122,51 @@ test('mastery needs three distinct unassisted rounds, wrong resets mastery and c
   for (let i=0;i<3;i++) round(p,q)
   assert.equal(p.xp,40)
   assert.equal(p.records.q0.mastered,true)
+})
+
+test('identical matching prompts accept distinct equivalent permutations but enforce source answer multiplicities', () => {
+  const q = bank(1, {type:'match', matchPrompts:['Category A','Category A','Category B'], correctOptionIds:['a','b','c']})[0]
+  assert.equal(scoreAnswer(q,['b','a','c']),true)
+  assert.equal(scoreAnswer(q,['a','a','c']),false)
+  assert.equal(scoreAnswer(q,['c','a','b']),false)
+  assert.deepEqual(matchingFeedback(q,['a','a','c']),[
+    {correct:true,expectedId:'a'},{correct:false,expectedId:'b'},{correct:true,expectedId:'c'}
+  ])
+  const repeated = {...q, matchPrompts:['Group','Group','Group'], correctOptionIds:['a','b','b']}
+  assert.equal(scoreAnswer(repeated,['b','b','a']),true)
+  assert.equal(scoreAnswer(repeated,['b','a','a']),false)
+})
+
+test('old row-position matching grades survive reload without re-awarding XP or rewriting answer history', () => {
+  const questions = bank(1, {type:'match', matchPrompts:['Group','Group','Other'], correctOptionIds:['a','b','c']})
+  const p = newProgress()
+  startSession(p,questions,{mode:'set',format:'exam'})
+  for (const [i, choice] of ['b','b','c'].entries()) selectMatch(p,questions,0,i,choice)
+  submitExam(p,questions)
+  // Reproduce the old recorded result of a correct within-group swap.
+  p.session.items[0].selection = ['b','a','c']
+  assert.equal(scoreAnswer(questions[0], p.session.items[0].selection), true)
+  const loaded = parseProgress(JSON.stringify(p),questions)
+  assert.deepEqual(loaded,p)
+  assert.equal(loaded.session.items[0].correct,false)
+  assert.equal(loaded.records.q0.incorrect,1)
+  assert.equal(loaded.xp,0)
+})
+
+test('newly disputed mastered questions leave verified totals while historical attempts and XP remain', () => {
+  const original = bank(1), p = newProgress()
+  for (let i=0;i<3;i++) round(p,original)
+  assert.equal(p.records.q0.mastered,true)
+  const revised = [{...original[0],disputed:true,disputeNote:'New course evidence'}]
+  const imported = parseProgress(JSON.stringify(p),revised)
+  assert.equal(imported.records.q0.mastered,false)
+  assert.equal(imported.records.q0.distinctCorrect,0)
+  assert.equal(imported.records.q0.everMastered,true)
+  assert.equal(imported.records.q0.attempts,3)
+  assert.equal(imported.records.q0.correct,3)
+  assert.equal(imported.xp,p.xp)
+  assert.equal(imported.session.items[0].correct,true)
+  assert.equal(stats(imported,revised).verifiedTotal,0)
 })
 
 test('endless repeats stay in one round; streak bonuses trigger once at 5, 10 and 20 then reset', () => {

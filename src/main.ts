@@ -4,10 +4,12 @@ import { el, icon, type Icon } from './ui'
 import { renderCampaign, resetMap } from './campaign'
 import { renderSettings, renderJournal } from './account'
 import { renderPractice, renderSession } from './practice'
-import { parseBank, parseBankDocument, parseProgress, newProgress, loadProgress, saveProgress, PROGRESS_KEY } from './engine/index'
+import { parseBankDocument, parseProgress, newProgress, loadProgress, saveProgress, PROGRESS_KEY } from './engine/index'
 import type { Progress, Question } from './engine/model'
 import type { Module } from './campaign-model'
 import { readImportedBank, persistBank, BANK_KEY } from './bank-storage'
+import { fetchReviewer } from './reviewer-source'
+import { withStudyGuide, type ReviewerIndex } from './study-guide'
 
 const app=document.querySelector<HTMLElement>('#app')!
 const host=el('main','main-wrap')
@@ -37,7 +39,7 @@ function navigation(cls:string, mobile=false) {
 }
 shell.append(navigation('desktop-nav'))
 const tools=el('div','nav-tools')
-const mute=el('button','icon-button');mute.type='button';mute.id='quick-mute'
+const mute=el('button','icon-button');mute.type='button';mute.id='quick-mute';mute.disabled=true
 const preferences=el('a','icon-button');preferences.href='#settings';preferences.dataset.view='settings'
 preferences.setAttribute('aria-label','Settings');preferences.title='Settings';preferences.append(icon('settings'))
 tools.append(mute,preferences);shell.append(tools);top.append(shell)
@@ -85,17 +87,6 @@ function go(route:View) {
   navigate()
 }
 function reason(error:unknown){return error instanceof Error?error.message:String(error)}
-async function importBank(raw:unknown) {
-  const document=parseBankDocument(raw)
-  const next=document.questions
-  if(!next.length)throw Error('The file contains no questions.')
-  const existing=localStorage.getItem(PROGRESS_KEY)
-  let nextProgress:Progress
-  try {nextProgress=existing?parseProgress(existing,next):progress}
-  catch(error){throw Error('This bank is incompatible with saved progress. Export your progress and reset it before switching banks. '+reason(error))}
-  await persistBank(document)
-  questions=next;progress=nextProgress;blockedSave=false;lastSaved=existing;resetMap();notice('');render()
-}
 function importProgress(raw:unknown) {
   const next=parseProgress(raw,questions)
   saveProgress(next);progress=next;lastSaved=localStorage.getItem(PROGRESS_KEY);blockedSave=false;notice('');render()
@@ -109,7 +100,7 @@ function render() {
     const active=n.dataset.view===(route==='session'?'practice':route)
     n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')
   })
-  const ctx={questions,modules,progress,go,play,save,importBank,importProgress,reset,journal:()=>go('journal')}
+  const ctx={questions,modules,progress,go,play,save,importProgress,reset,journal:()=>go('journal')}
   host.dataset.route=route
   if(route==='settings')renderSettings(host,ctx)
   else if(route==='journal')renderJournal(host,ctx)
@@ -127,22 +118,61 @@ window.addEventListener('storage',event=>{
   try {progress=loadProgress(questions);lastSaved=localStorage.getItem(PROGRESS_KEY);render()}
   catch(error){blockedSave=true;notice(reason(error))}
 })
-async function init(){
-  host.append(el('p','subhead','Opening campaign atlas…'))
+function opening(title:string, message:string) {
+  const section=el('section','source-status')
+  section.setAttribute('role','status')
+  const symbol=el('span','rank-seal')
+  symbol.append(icon('gem'))
+  section.append(symbol,el('h1','',title),el('p','subhead',message))
+  host.replaceChildren(section)
+  return section
+}
+async function campaignQuestions(index:ReviewerIndex):Promise<Question[]> {
+  // Honor saved banks from earlier releases so existing sessions keep their IDs.
   try {
-    const response=await fetch('./data/modules.json')
-    if(!response.ok) throw Error('The course map could not be loaded.')
-    modules=await response.json()
-  } catch(error){notice(reason(error))}
-  try {
-    let raw=await readImportedBank()
-    if(!raw&&import.meta.env.DEV) {
-      const response=await fetch('./local-data/questions.json',{cache:'no-store'})
-      if(response.ok&&response.headers.get('content-type')?.includes('json'))raw=await response.json()
+    const saved=await readImportedBank()
+    if(saved) {
+      const cached=parseBankDocument(saved)
+      if(cached.questions.length) return withStudyGuide(cached,index)
     }
-    if(raw)questions=parseBank(raw)
+  } catch { /* A missing or damaged cache is replaced after a successful fetch. */ }
+  if(import.meta.env.DEV) {
+    try {
+      const local=await fetch('./local-data/questions.json',{cache:'no-store'})
+      if(local.ok&&local.headers.get('content-type')?.includes('application/json')) {
+        const bank=parseBankDocument(await local.json())
+        if(bank.questions.length)return withStudyGuide(bank,index)
+      }
+    } catch { /* A fresh checkout can always use the official source. */ }
+  }
+  opening('Preparing your campaign','Loading the original missions and bonus assessments from the DevNet reviewer…')
+  const bank=await fetchReviewer(index)
+  try {await persistBank(bank)}
+  catch {notice('Your campaign is ready. This browser could not cache the questions and will download them again next time.')}
+  return withStudyGuide(bank,index)
+}
+async function init() {
+  notice('')
+  opening('Opening campaign atlas','Checking this device for your saved campaign…')
+  try {
+    const [catalog,index]=await Promise.all(['modules','reviewer-index'].map(async name=>{
+      const response=await fetch('./data/'+name+'.json')
+      if(!response.ok)throw Error('The course map could not be loaded ('+response.status+').')
+      return response.json()
+    }))
+    modules=catalog
+    questions=await campaignQuestions(index)
+  } catch(error) {
+    const panel=opening('Campaign unavailable',reason(error)+' Check your connection and retry.')
+    const retry=el('button','mission-start','Retry connection')
+    retry.type='button'
+    retry.onclick=()=>{retry.disabled=true;void init()}
+    panel.append(retry)
+    return
+  }
+  try {
     progress=loadProgress(questions);lastSaved=localStorage.getItem(PROGRESS_KEY)
-  } catch(error){blockedSave=true;notice(reason(error)+' Open Settings to import a matching bank or restore progress.')}
-  ready=true;render()
+  } catch(error){blockedSave=true;notice(reason(error)+' You can restore a progress backup or reset progress in Settings.')}
+  ready=true;mute.disabled=false;render()
 }
 void init()

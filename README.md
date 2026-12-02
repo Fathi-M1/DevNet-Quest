@@ -1,6 +1,6 @@
 ﻿# DevNet Quest · Road to 421
 
-DevNet Quest is a static Vite and TypeScript study game for CS0016. The original campaign has 421 question occurrences across eight course modules and a cross-module review group. The bonus campaign has 157 playable assessment questions. The local bank also preserves the upstream ledger of 392 assessment appearances.
+DevNet Quest is a static Vite and TypeScript study game for CS0016. It loads all 421 original questions across the eight official course modules and a separate bank of 157 bonus questions. It preserves the upstream ledger of 392 assessment appearances.
 
 ## Play locally
 
@@ -12,13 +12,15 @@ npm.cmd run dev -- --open
 
 For a fresh checkout, use Node.js 22.18 or newer and run `npm ci` first. Vite prints the local URL, normally `http://127.0.0.1:5173/`. Stop the server with Ctrl+C. On macOS or Linux use `npm` in place of `npm.cmd`.
 
-The development server reads `local-data/questions.json` when present. The deployed application shows the eight official modules and a bank import button until the learner imports a personal copy. In **Settings → Question bank**, choose `local-data/questions.json`. Imports stay in that browser profile. A previously imported bank takes precedence over the development file.
+On a new browser profile the deployed site automatically downloads the three audited source files from GitHub, combines them with the course index, then opens the playable atlas. The first visit needs a connection to GitHub. Later visits reuse the browser’s saved bank. The development server can also read the supplied private `local-data/questions.json` directly. [Original reviewer](https://itsriffchan.github.io/devnet-finals-reviewer/) · [Audited upstream revision](https://github.com/itsriffchan/devnet-finals-reviewer/tree/254d3202eff7bb7cf8b4ba0fba59ace304d9cee5)
 
 ## Campaign and practice
 
 Select a gemstone on the atlas to see its mission. Use the chapter controls to move around the realm and the campaign selector to switch to bonus assessments. The supplied campaigns divide into missions of 10–20 occurrences. A personal bank with fewer than ten questions forms a single smaller mission. Every mission is available from the start.
 
-The Practice hall offers topic, bookmarked, unanswered, redemption, randomized, endless, 10/25/50-question sets and the 100-question boss exam. The pool size is visible before starting. List view shows the questions together. Use 1–9 to select a choice or a focused matching response, and Enter to check or advance. In exam mode, submit the round to see keys, explanations, disputes and answer diagrams.
+Choose **Practice → Mixed-module exam** for a shuffled 10-, 25-, 50- or 100-question exam from the original campaign. It samples across all eight modules and shuffles the resulting question order. Submit to see your score and review why each choice fits or misses the question. Each original choice has a separately authored study note alongside the available upstream explanation. The 100-question version records a boss score.
+
+The Practice hall also offers topic, bookmarked, unanswered, redemption, randomized and endless rounds. The pool size is visible before starting. List view shows questions together. Use 1–9 to select a choice or focused matching response, and Enter to check or advance. The Journal shows progress toward three mastery credits per eligible question for the full campaign and each module. The total question counts include disputed items.
 
 - A correct first-ever attempt earns 10 XP. The first time you master a question earns another 30 XP. Three correct answers in distinct rounds since the last mistake establish mastery.
 - A wrong answer resets the combo and that question’s mastery. Replaying a question in the same round cannot advance mastery. XP already earned stays on your record.
@@ -27,13 +29,13 @@ The Practice hall offers topic, bookmarked, unanswered, redemption, randomized, 
 
 ## Save or transfer progress
 
-The game saves answers, selections, option order, session position and preferences in versioned browser storage. Reopen the same origin to resume. The journal distinguishes unique questions from lifetime attempts. Use Settings to export a progress JSON. On another device, import the same bank first, then import the progress JSON. Settings has a two-step reset. Larger imported banks use IndexedDB to preserve exhibits and the occurrence ledger.
+The game saves answers, selections, option order, session position and preferences in versioned browser storage. Reopen the same origin to resume. Use Settings to export a progress JSON. On another device, open the campaign and restore the progress JSON in Settings. Settings has a two-step reset. Larger banks use IndexedDB to preserve exhibits and the occurrence ledger.
 
 ## Recover or update the source bank
 
-The upstream repository has no redistribution license in its inspected root or README. The private question bank, supplied course archives and design reference are excluded from Git. The public build contains the app, its original graphics and sounds, and the course index. Keep a personal copy of `local-data/questions.json` when transferring the project.
+The public build contains the app, graphics, audio, module assignments and authored answer notes. Browsers acquire the original question wording, options and keys directly from the pinned upstream repository. The private question bank, course archives and design reference are excluded from Git. The source loader tries the raw GitHub file URL first, then the GitHub Contents API for the same revision. An interrupted download offers a retry and leaves existing progress in place.
 
-The supplied recovery includes the source keys, matching pairs and 57 preformatted text or code exhibits. The web reader omitted the inline raster dictionary, and the source host blocked retrieval of a separate JPEG. Notices identify exhibit-dependent questions in the recovered copy. A full upstream checkout lets the importer read the original image dictionary and attempt linked image downloads. The importer embeds available diagrams directly in the resulting private JSON. Details of the source revision, integrity checks, disputed keys, module mapping and retrieval limits are in the [data audit](DATA-AUDIT.md).
+The browser decodes the reviewer’s embedded diagrams alongside its question records. It also attempts to cache the separate JPEG linked from original question 318. If the image host refuses the request, the question displays an exhibit notice. The private development recovery has 57 preformatted exhibits and lacks the upstream raster dictionary. [Data audit](DATA-AUDIT.md)
 
 To rebuild the private bank, keep the two original `CS0016_DevNet_Part*of2.zip` archives under `sources/`. Use Python 3.10 or newer with PyMuPDF. The commands below use an adjacent, new reviewer checkout and pin the audited revision.
 
@@ -44,9 +46,7 @@ python -m pip install PyMuPDF
 python -B scripts/import_bank.py ../devnet-reviewer-source
 ```
 
-The importer reads upstream data without executing its scripts. It writes the private bank and regenerates the audit reports. Run `python -B scripts/course_catalog.py` to regenerate the public module index from the official PDFs. To use an existing reviewer checkout, pass its directory to the bank importer. In a deployed browser, reimport the generated JSON in Settings.
-
-For a custom bank, Settings accepts a question array or an object containing a `questions` array. IDs must be unique and stable. Supply `sourceId`, `sourcePath`, `bank` (`original` or `bonus`), `module`, `topic`, `type`, `prompt`, `options` with stable IDs and text, and `correctOptionIds` or explicit `null`. Supported types are `single`, `multiple`, `true-false`, `match` and `order`. For matching, provide `matchPrompts` and a key ordered by left-hand prompt. Set `shuffleSafe` only when reordering preserves meaning. Use local relative paths hosted with the site or embedded raster data for exhibits. See [the normalized types](src/engine/model.ts) and [the data contract](DATA-CONTRACT.md).
+The maintainer importer reads the source literals as data. It writes the private bank, regenerates the review index for browsers and updates the audit reports. Run `python -B scripts/course_catalog.py` to regenerate the module catalog from the official PDFs.
 
 ## Production build and verification
 
@@ -63,7 +63,7 @@ The browser suite serves `dist/` under a repository-style subdirectory. It check
 
 ## Deploy the static build
 
-Any static host can serve the contents of `dist/`. Relative asset URLs and hash navigation support repository subpaths. Use HTTPS or loopback HTTP. The app needs no backend, credentials or external runtime assets.
+Any static host can serve the contents of `dist/`. Relative application asset URLs and hash navigation support repository subpaths. Use HTTPS or loopback HTTP. The app uses public GitHub access on the first download and requires no backend or credentials.
 
 For GitHub Pages, commit the current production `dist/` with the project. From your committed project on your own machine, publish the static directory to a Pages branch.
 

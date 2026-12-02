@@ -1,0 +1,627 @@
+{
+  "original-321": [
+    "pwd prints the path of the working directory.",
+    "cat writes the contents of named files to standard output.",
+    "ln creates a hard or symbolic link to a file.",
+    "With no path argument, ls lists entries in the working directory."
+  ],
+  "original-322": [
+    "Moving a file to a different name in the same directory renames it.",
+    "dd copies and converts blocks of data.",
+    "cp creates another copy and leaves the original name in place.",
+    "rm unlinks the file's directory entry."
+  ],
+  "original-323": [
+    "Long format explains the permission and owner columns, but the displayed names run in reverse order.",
+    "The -a flag includes hidden entries. It does not request the long-format columns or reverse sorting.",
+    "The -l flag adds the metadata columns and -r reverses the sort order, explaining why Videos precedes Templates.",
+    "ln creates links and normally prints no directory listing."
+  ],
+  "original-324": [
+    "A plain pattern can match taylor anywhere in a line, including fields after the username.",
+    "A dot matches one arbitrary character before taylor and leaves the match unanchored.",
+    "The caret anchors the prefix taylor at the start of the line. Adding a colon after the name would require that exact passwd username.",
+    "Square brackets describe a character class: any one of those letters can match."
+  ],
+  "original-325": [
+    "allow is not the privilege-elevation command in the Ubuntu packaging workflow.",
+    "sudo grants the necessary privilege, but install selects a different operation and this invocation names no package.",
+    "The install subcommand and an allow flag do not elevate the process or perform the requested upgrade.",
+    "sudo runs the requested upgrade with administrative privileges for an authorized user."
+  ],
+  "original-326": [
+    "Appending items preserves encounter order. Nothing in the loop reverses the list.",
+    "SW4 is appended to devices before the loop runs, so it also reaches the switches list.",
+    "SW4 occurs at the end of devices and append places it after the earlier switch names.",
+    "Reassigning devices to the concatenated list retains the three original switch names.",
+    "The else branch appends each name without R, in the order SW1 through SW4 appear in devices."
+  ],
+  "original-327": [
+    "A single integer index returns one item. A slice would be needed to produce several.",
+    "SW1 is the second-to-last item and would be selected by index -2.",
+    "RT1 is the first item, at index 0.",
+    "Negative indices count back from the end, so -1 retrieves the final string SW2.",
+    "Negative indexing is supported and the list is nonempty."
+  ],
+  "original-328": [
+    "The -i flag enters interactive mode after executing a script or command.",
+    "The -q flag suppresses the interpreter's startup banner.",
+    "The documented long option is --version, not --v.",
+    "The uppercase -V flag prints the Python interpreter version and exits."
+  ],
+  "original-329": [
+    "True is a literal instance of the bool type, which the option calls Boolean.",
+    "Although bool subclasses int, type(True) reports the more specific bool type.",
+    "Quotation marks would make 'True' a string. The exhibit uses the unquoted literal.",
+    "A float represents a floating-point number such as 1.0."
+  ],
+  "original-330": [
+    "if conditionally executes a branch and has no output operation of its own.",
+    "for iterates over items and needs an operation inside its body to display anything.",
+    "The built-in print function writes a textual representation of its arguments to output.",
+    "while repeats a body conditionally and does not itself display a value."
+  ],
+  "original-331": [
+    "A preference for working alone is not an admission or subject-matter criterion in the course.",
+    "The course brings network operations and software development together for learners interested in programmability.",
+    "Network engineers are one audience, but the material also applies to developers and other learners.",
+    "Developers are one audience, but a networking background is also relevant."
+  ],
+  "original-332": [
+    "Self-paced tutorials describe Learning Labs. A sandbox supplies the system to practice on.",
+    "Instructional videos are teaching materials and do not provide a running test environment.",
+    "API documentation describes interfaces. A sandbox lets the learner exercise them.",
+    "The sandbox makes configured Cisco systems available for development and testing."
+  ],
+  "original-333": [
+    "The course identifies Code Exchange as the code-sharing resource, including for Python projects.",
+    "Tokens are credentials used with services, rather than the name of a resource exchange.",
+    "The course treats DevNet Zone as an event experience and lists the exchanges as these online resources.",
+    "Automation Exchange provides examples and use cases for network automation.",
+    "Code Exchange helps developers discover and share software projects."
+  ],
+  "original-334": [
+    "DevNet Support addresses specific integration questions such as interpreting an API error.",
+    "Learning Labs teach through guided exercises but are not the dedicated support channel for a particular failure.",
+    "Code Exchange catalogs reusable projects and examples.",
+    "A sandbox can reproduce a request, but it is the testing environment rather than the support service."
+  ],
+  "original-335": [
+    "DevNet provides resources to developers and is not a virtual network implementation.",
+    "Programmatic network management is one subject it covers, not the definition of the organization.",
+    "Cisco DevNet is Cisco's developer program for working with its technologies and APIs.",
+    "Vendor-neutral network virtualization names a technology category, while DevNet is a Cisco program."
+  ],
+  "original-336": [
+    "A client application can run entirely locally and does not by itself provide a route to another system.",
+    "The retained key identifies the network as the communication path between hosts. The course's network fundamentals material supports this reading.",
+    "The alternate source keys API. An API defines how software interacts, but communication with a remote host also requires network connectivity.",
+    "A script can initiate a request only if an underlying transport path is available."
+  ],
+  "original-337": [
+    "Learning Labs are guided resources for participants. Public contribution of arbitrary labs is not their defining purpose.",
+    "Python is used in some tutorials, but submitting Python labs is not the purpose asked about.",
+    "Learning Labs offer guided, self-paced activities that include hands-on coding.",
+    "The learning material addresses Cisco development and networking rather than a dedicated game-development space."
+  ],
+  "original-338": [
+    "Sharing an original project is associated with voluntary code collaboration, not the registration step.",
+    "The course describes registration for these learning resources without a purchased license requirement.",
+    "The program includes developers outside Cisco and does not require a Cisco employee address.",
+    "The course's sign-in workflow uses an existing supported identity or registration for a Cisco account."
+  ],
+  "original-339": [
+    "The course identifies DevNet Express as the partner- and Cisco-office-delivered workshop program.",
+    "This label does not identify the partner-delivered DevNet Express workshops described in the course.",
+    "A hackathon centers on building projects during an event. The question names the broader Express workshop program.",
+    "The course calls this partner-led event DevNet Express, rather than Codearama."
+  ],
+  "original-340": [
+    "This domain is not the Cisco Developer portal named in the course.",
+    "Cisco's main corporate domain is broader than the dedicated developer entry point.",
+    "The developer subdomain is the entry point used for Cisco developer documentation, resources and labs.",
+    "Talos Intelligence focuses on threat research rather than the developer program."
+  ],
+  "original-341": [
+    "Waterfall organizes work into sequential phases, with progression after the preceding phase is complete.",
+    "Agile expects iterative delivery and feedback rather than one strict pass through the lifecycle.",
+    "Lean emphasizes customer value, flow and waste reduction rather than a rigid phase sequence.",
+    "Scrum organizes iterative work into sprints with a repeatedly refined backlog."
+  ],
+  "original-342": [
+    "Extreme Programming uses short iterations, but sprint is usually associated with Scrum within the broader Agile family.",
+    "Waterfall follows largely sequential phases rather than repeated short delivery cycles.",
+    "Lean emphasizes flow and removing waste, without prescribing named sprints.",
+    "Agile is the keyed umbrella for iterative delivery. Scrum is the Agile framework that specifically names its iterations sprints."
+  ],
+  "original-343": [
+    "A function is a named callable block that performs a task.",
+    "A method is callable behavior associated with an object or class.",
+    "A parameter is a name in a callable's definition that receives input.",
+    "An object can hold data and expose methods, but is not itself the name for a block of task-performing code.",
+    "An argument is an actual value supplied when a callable is invoked."
+  ],
+  "original-344": [
+    "locate searches an index of filenames and can list unrelated or stale matches instead of the executable selected by PATH.",
+    "where is a search command on Windows and some shells. It is not the course's portable Linux shell command here.",
+    "which searches PATH and reports the executable selected for python3 in the shell environment.",
+    "In this form find treats python3 as a starting path. It does not resolve the command through PATH."
+  ],
+  "original-345": [
+    "Maintenance covers changes made after release.",
+    "Testing evaluates the implemented code against expected behavior and requirements.",
+    "Deployment installs or releases the software into its target environment.",
+    "Implementation turns the design into working code that can pass to testing."
+  ],
+  "original-346": [
+    "Secured describes a protection setting, outside Git's three-state content model.",
+    "Staging copies the selected file content to the index for the next commit.",
+    "A commit records a snapshot of the staged content in the repository.",
+    "A lock can restrict access to a resource, but it is not a state in Git's working-tree/index/history model.",
+    "A modified tracked file differs from its previously recorded content.",
+    "A deletion can be staged and committed. Deleted describes the change being made rather than a fourth stage in the model."
+  ],
+  "original-347": [
+    "Preamble is an informal description. The XML structural term in the course is prologue.",
+    "Opening could describe a root element's start tag, which follows any XML declaration.",
+    "An optional XML declaration begins the prologue. The prologue can contain more than one line, and an XML document can omit the declaration.",
+    "Introduction is ordinary prose terminology rather than an XML document construct."
+  ],
+  "original-348": [
+    "Naming or calling an unbound module does not load it. A callable function is accessed after the module is available.",
+    "include is used in other languages. Python uses import statements.",
+    "Simple assignment binds a value to a name but does not by itself load a module.",
+    "import loads the module and binds a name through which its contents can be used."
+  ],
+  "original-349": [
+    "Presenting selected data to the user describes the view.",
+    "Formatting data for display is the view's responsibility.",
+    "The controller interprets user actions and invokes the appropriate model operation in the course's MVC flow.",
+    "A controller can select a view in some frameworks. Treating presentation formatting as its job blurs the view's role in this question."
+  ],
+  "original-350": [
+    "Email review exchanges changes asynchronously, without a shared live editing session.",
+    "Formal review uses a defined procedure, roles and documented findings.",
+    "Change-based review examines a diff, often in a review tool, and does not require a live walkthrough.",
+    "The author and reviewer inspect the code together and can discuss and apply changes immediately."
+  ],
+  "original-351": [
+    "Managing devices by protocol describes a management protocol such as SNMP. REST specifies architectural constraints.",
+    "A serialization format such as JSON or XML provides structured interchange.",
+    "A human-readable representation can be used by a REST service, but the representation itself does not define the architecture.",
+    "REST defines constraints for resource-oriented service interactions, including a uniform interface and stateless requests."
+  ],
+  "original-352": [
+    "403 reports that the server refuses the requested operation.",
+    "200 can signal a successful update. The alternate source uses 200, and the prompt never states a new resource was created.",
+    "201 means Created. The reviewer keeps this key, although an ordinary update without creation does not justify 201.",
+    "401 indicates that valid authentication credentials are required.",
+    "404 indicates that the resource was not found or was not disclosed.",
+    "400 indicates a bad request, not successful completion."
+  ],
+  "original-353": [
+    "The course lists four named SOAP structures and does not add an independent fifth one.",
+    "Counting envelope, header and body alone overlooks the fault structure covered by the course.",
+    "Envelope and body are required, but the question counts the named structures including optional ones.",
+    "The course names Envelope, Header, Body and Fault. Headers are optional and a fault appears inside the body only when needed."
+  ],
+  "original-354": [
+    "An HTTP URI can omit the query string and still address a resource.",
+    "The client reports MissingSchema before it can try to resolve or contact the host.",
+    "The URL starts with the hostname and omits a scheme such as https://, causing the reported MissingSchema exception.",
+    "The exhibit already includes the resource path. The exception concerns the missing scheme prefix."
+  ],
+  "original-355": [
+    "Basic authentication sends a Base64 representation of the username and password separated by a colon. TLS protects the credentials in transit.",
+    "UTF-16 is a character encoding and is not the Basic authorization header's transfer encoding.",
+    "Base32 uses a different alphabet from the Base64 scheme specified for Basic authentication.",
+    "UTF-8 can represent credential text in some deployments, but the header still uses Base64 for the encoded credential value."
+  ],
+  "original-356": [
+    "REST does not prescribe XML. JSON and other resource representations can be used.",
+    "HTTPS is an important security choice, but encryption is not itself a REST architectural constraint.",
+    "REST services can run locally, on premises or in a cloud.",
+    "The client/server constraint separates client responsibilities from service and resource management."
+  ],
+  "original-357": [
+    "An API provides a programmatic interface for repeated configuration changes and collection of operational data.",
+    "Security depends on design and controls. Using an API alone does not establish a stronger architecture.",
+    "An API can expose device features, but the item's core use case is programmatic control rather than spanning protocol layers.",
+    "Reporting to management can use collected data. The API performs the collection or control step rather than defining the audience."
+  ],
+  "original-358": [
+    "A redirect tells the requester to use another URL. It is a response to an existing request.",
+    "PUT normally updates or replaces a resource at its target URI. It does not define event-driven callbacks.",
+    "UPDATE is not the standard HTTP method for delivering a webhook.",
+    "A provider calls a registered endpoint when an event occurs, commonly with an HTTP POST carrying event details."
+  ],
+  "original-359": [
+    "Importing would use import or from. The exhibit instead shows names connected to values by equals signs.",
+    "A JSON request needs an HTTP client action; the displayed lines only prepare named values.",
+    "Defining a Python function requires def and a function body.",
+    "The intended step is variable assignment. The unquoted IP, interface and hostname make parts of the printed exhibit invalid Python as written."
+  ],
+  "original-360": [
+    "A token bucket spends accumulated tokens and can allow bursts up to its capacity.",
+    "A fixed window counter counts calls in discrete time windows. It need not queue them for constant-rate processing.",
+    "A sliding window estimates or counts recent requests over a moving interval.",
+    "A leaky bucket drains queued work at a controlled rate, smoothing uneven arrivals."
+  ],
+  "original-361": [
+    "Syslog handles log messages and does not supply the webhook HTTP callback endpoint.",
+    "Webhook notifications in this course arrive as POST requests, not through an HTTP UPDATE method.",
+    "A certificate authority issues certificates. A recipient needs a reachable endpoint, not a domain registered with that authority.",
+    "The receiving endpoint must be available when the provider delivers its HTTP POST. Retry policies vary by provider."
+  ],
+  "original-362": [
+    "Updating an existing resource generally uses PUT or PATCH.",
+    "PATCH requests partial changes to a resource rather than retrieval.",
+    "GET retrieves a resource representation and corresponds to Read in CRUD.",
+    "POST submits data, commonly creating a resource, rather than naming the CRUD operation corresponding to GET."
+  ],
+  "original-363": [
+    "Tracert uses progressively larger hop limits to reveal responding routers. Ordinary ping tests reachability to the destination.",
+    "Both commands use IP packets and can resolve a hostname to an address.",
+    "Graphical wrappers exist, but the command-line tools differ by the network information they collect.",
+    "Tracert can reach and report the destination too, as well as showing intermediate responding hops."
+  ],
+  "original-364": [
+    "IPv6 permits a single double colon to compress a sequence of zero fields. A triple colon has no such syntax.",
+    "Dropping the final zero from FE80 changes the first field's value. Only leading zeros inside a field may be removed.",
+    "This can denote the same address but leaves one zero field explicit, so it is not the shortest form.",
+    "A single double colon replaces all three consecutive all-zero fields and leaves every nonzero field intact."
+  ],
+  "original-365": [
+    "networksetup is a macOS utility, and its getinfo operation also expects a network service name.",
+    "ipconfig in this sense is associated with Windows and is not the shared Linux/macOS command asked for.",
+    "ip address is the modern Linux iproute2 form and is not the standard macOS command.",
+    "ifconfig displays interface addresses on macOS and Linux systems that provide the legacy net-tools command."
+  ],
+  "original-366": [
+    "Global unicast addresses are routable beyond the local link. FE80::1 is in the link-local prefix.",
+    "IPv6 loopback is ::1, without an FE80 prefix.",
+    "FE80::1 lies in FE80::/10, reserved for link-local unicast addressing.",
+    "IPv6 multicast addresses use the FF00::/8 prefix."
+  ],
+  "original-367": [
+    "Multiple NTP servers can provide redundancy and alternative clock sources.",
+    "Clock synchronization improves timestamps and does not set hardware failure rates.",
+    "In NTP terminology, a stratum-1 server is directly connected to a reference clock such as a GPS clock.",
+    "Lower-priority strata can obtain time through intermediate NTP servers.",
+    "Synchronized clocks make log and debugging timestamps comparable across devices."
+  ],
+  "original-368": [
+    "One-to-one static mappings are useful for externally reachable servers but consume a public address for each mapping. They do not let all 30 clients share the small remaining pool.",
+    "Dynamic one-to-one mappings exhaust the small pool as more clients need simultaneous access.",
+    "DHCP assigns host configuration and does not translate private traffic to public addresses.",
+    "PAT distinguishes sessions by ports so many workstations can share a public IPv4 address while the servers retain reachable mappings."
+  ],
+  "original-369": [
+    "Connection tracking lets the firewall associate packets with phases and state of an existing flow.",
+    "Translating and masking internal addresses describes NAT.",
+    "Inspection across this collection of layers can occur in an application-aware firewall. The defining stateful feature is retaining flow state.",
+    "A filter limited to independent Layer 3/4 header checks is the basic stateless model."
+  ],
+  "original-370": [
+    "Adding a switch does not inherently cause more drops; drops depend on capacity, errors and traffic.",
+    "Extending the same VLAN with another switch adds hosts reachable by a Layer 2 broadcast.",
+    "Each switched port isolates its own collision domain. The switch does not merge them.",
+    "Switched full-duplex links eliminate normal Ethernet collisions on those links."
+  ],
+  "original-371": [
+    "A reply reverses the endpoints, so the original source port helps the client deliver returning data to the right socket.",
+    "The destination port selects the UDP service on the receiving host.",
+    "IP carries the UDP datagram as its payload across networks.",
+    "UDP has the smaller transport header and lacks TCP's connection setup and reliability mechanisms.",
+    "The IP source address identifies the host. TCP ports distinguish application endpoints on it.",
+    "The client normally chooses an ephemeral source port and targets the destination port of the desired service."
+  ],
+  "original-372": [
+    "SNMP messages carry queries and replies. The MIB defines the managed information those messages reference.",
+    "An SNMP SET operation can request a change to a writable managed object. The MIB is the object model.",
+    "The MIB organizes device-management information as named objects that an agent exposes. Calling it a store is the course's shorthand.",
+    "A management station polls or receives reports from agents. The MIB describes the information available."
+  ],
+  "original-373": [
+    "A multilayer switch can route between VLAN interfaces when Layer 3 routing is configured.",
+    "A hub repeats physical signals and cannot route between IP subnets.",
+    "A Layer 2 switch keeps forwarding within each VLAN unless a separate routing function connects them.",
+    "A repeater regenerates signals and does not inspect network-layer addresses.",
+    "A router can connect VLANs through separate interfaces or tagged subinterfaces."
+  ],
+  "original-374": [
+    "A /18 advances by 64 in the third octet, so 32 is not a /18 boundary.",
+    "The /18 mask is 255.255.192.0. Applying it to third octet 65 yields 64 and clears the last octet.",
+    "The .0/18 block covers third-octet values 0–63. The address has 65.",
+    "16 is not a third-octet network boundary under a /18 mask."
+  ],
+  "original-375": [
+    "Extensibility means capabilities can be added, rather than capacity automatically tracking demand.",
+    "Scalability describes the ability to handle a larger workload. The question emphasizes adjusting capacity as demand changes.",
+    "Elasticity allows allocation to grow or shrink as the workload changes.",
+    "Flexibility is a general design quality. Elasticity specifically names capacity adjustment."
+  ],
+  "original-376": [
+    "Docker supplies tooling and a runtime for building and running containers.",
+    "Hyper-V is Microsoft's virtualization platform for virtual machines.",
+    "KVM supplies Linux kernel virtualization for virtual machines rather than this container-management workflow.",
+    "Bash interprets shell commands and can invoke container tools but is not a container platform."
+  ],
+  "original-377": [
+    "Bash is a Unix shell that interprets interactive commands and shell scripts.",
+    "Database injection is a security issue, unrelated to Bash's role as a command interpreter.",
+    "A Python web framework provides web application components. Bash interprets shell commands.",
+    "CI/CD is a DevOps delivery practice, while Bash is an executable shell."
+  ],
+  "original-378": [
+    "Least connections selects the server with the fewest active connections, using that count as a load proxy.",
+    "IP hash maps addresses to servers using a hash, without selecting by current connection count.",
+    "A canary sends a subset of traffic to a new release to assess it.",
+    "Blue-green deployment switches traffic between two complete environments."
+  ],
+  "original-379": [
+    "Broken authentication concerns failures in verifying identity or managing sessions.",
+    "Unsafe handling of serialized objects lets untrusted data affect the state reconstructed by the application.",
+    "Misconfiguration concerns unsafe settings. The distinctive clue here is reconstruction of serialized objects.",
+    "Cross-site scripting concerns untrusted content executed in a user's browser."
+  ],
+  "original-380": [
+    "Phishing uses deceptive messages to solicit action. The scenario specifically depicts a false physical identity.",
+    "The uniform helps the person pose as a trusted delivery worker, which is impersonation.",
+    "Vishing uses a voice call as the deception channel.",
+    "Smishing uses text messages as the deception channel."
+  ],
+  "original-381": [
+    "SSL names an obsolete secure-channel protocol. The scenario asks for remote access to a network as a whole.",
+    "SSH is suited to a remote login or a selected tunnel. It does not describe the broad remote-access service here.",
+    "A remote-access VPN gives employees an authenticated, protected path into the corporate network for multiple services.",
+    "TLS secures individual protocol connections and can underlie a VPN, but alone does not define remote network membership."
+  ],
+  "original-382": [
+    "Port scanning identifies reachable services and does not require a vulnerable application input field.",
+    "SQL injection arises when untrusted input can alter the structure of a database query.",
+    "Trust exploitation refers broadly to misuse of an established trust relationship.",
+    "Cross-site scripting arises when a web application includes untrusted content in a browser-executable context.",
+    "Port redirection forwards traffic to another endpoint. It does not describe an application-input validation flaw."
+  ],
+  "original-383": [
+    "VMs have guest operating systems and can run different software. A container is not a group of VMs.",
+    "A grouping that contains VMs describes organization of virtual infrastructure rather than a container.",
+    "Tenant administration boundaries can exist with multiple forms of hosting and do not identify OS-level containers.",
+    "Containers isolate application processes while using a shared host kernel and underlying hardware."
+  ],
+  "original-384": [
+    "Misconfiguration is a broader category. The distinctive detail is user input altering database command behavior.",
+    "Broken authentication would concern identity verification or session handling.",
+    "SQL injection is the vulnerability class in which untrusted input changes a query's meaning and can expose unauthorized data.",
+    "Cross-site scripting targets browser execution and does not itself describe a database interpreting altered queries."
+  ],
+  "original-385": [
+    "A VM boots its own guest operating system on virtual hardware.",
+    "A shared host kernel and fast process startup are characteristic of OS-level containers.",
+    "A VM presents a machine-like execution environment with virtual CPU, memory and devices.",
+    "VMs can share physical host hardware, but the course contrast here concerns sharing the host OS kernel, as containers do.",
+    "VMs also provide isolation. This broad option is ambiguous; the keyed set uses features that distinguish VMs from containers.",
+    "A hypervisor mediates access to virtualized hardware for the guest."
+  ],
+  "original-386": [
+    "The development tier is where engineers write and change the application.",
+    "A close production replica is characteristic of staging.",
+    "Live end-user interaction ordinarily belongs to production.",
+    "Testing occurs in later stages too, and no environment guarantees that code is error-free."
+  ],
+  "original-387": [
+    "Injection is a vulnerability category. CI/CD describes practices used to integrate and deliver software.",
+    "CI/CD spans languages and frameworks and is not itself a Python framework.",
+    "Command-line scripts can be pipeline steps. They are executed by a shell or other runner.",
+    "CI/CD combines frequent integration with automated testing and delivery or deployment."
+  ],
+  "original-388": [
+    "This is higher than the historical figure used by the reviewer. Real outage costs vary widely by organization and event.",
+    "This is also above the reviewer's cited estimate; a universal current hourly average cannot be inferred from the question.",
+    "The source expects $300,000 per hour as its historical teaching estimate. Treat it as source recall rather than a present-day benchmark.",
+    "This is below the historical estimate keyed for the largest enterprises."
+  ],
+  "original-389": [
+    "The intended quality is precise: rerunning the operation leaves the target in the same desired state. The offered wording alone is too broad to define idempotency.",
+    "Reusing a command can still change the system on every execution, so repetition alone is insufficient.",
+    "Idempotency concerns effects of repeated execution, independently of access or security level.",
+    "A shell script can be idempotent or non-idempotent depending on what repeated runs do."
+  ],
+  "original-390": [
+    "The running configuration shows configured statements but is not the compact overview of interface and protocol status asked for.",
+    "The IOS summary lists interface names, assigned addresses, interface status and line-protocol status.",
+    "The routing table lists reachable networks and next hops rather than the status summary for all interfaces.",
+    "On IOS, ip address is an interface configuration operation. This question asks for a read-only summary command."
+  ],
+  "original-391": [
+    "DevOps treats failure as an expected possibility and designs feedback and recovery mechanisms around it.",
+    "Repair alone misses learning, prevention and improvement of the system.",
+    "Failures can arise throughout development and operations, so they are a shared concern.",
+    "Observed failures can inform design changes, testing and operational safeguards."
+  ],
+  "original-392": [
+    "A canary exposes a limited population to the new release before a broader rollout.",
+    "Injecting faults into a controlled portion of a system describes a chaos experiment.",
+    "Updating hosts sequentially describes a rolling deployment. A canary defines the limited initial exposure.",
+    "Keeping two deployment environments ready and switching traffic between them describes blue-green deployment."
+  ],
+  "original-393": [
+    "Generic hosts can simplify repeatable provisioning and are not one of the source's two highlighted challenges.",
+    "Cloud permissions and identities must still be governed across changing resources and users.",
+    "Configuration drift can be a real cloud challenge too. The source instead prioritizes access control and spend in this two-choice item.",
+    "Usage-based billing and rapidly changing capacity make cost monitoring and control important.",
+    "On-demand provisioning normally makes requesting additional capacity easier."
+  ],
+  "original-394": [
+    "Git manages source and configuration history. It does not emulate network devices.",
+    "Cisco VIRL is the network simulation platform named in this course edition.",
+    "Puppet applies desired configuration to systems rather than simulating Cisco topologies.",
+    "Ansible automates tasks against hosts and devices. It is not the network simulation environment."
+  ],
+  "original-395": [
+    "Roles organize reusable tasks, variables, templates and other automation files.",
+    "A variables file supplies values used by playbooks and roles, rather than defining the full managed host list.",
+    "Inventory defines managed hosts and groups, often with connection information.",
+    "A playbook selects inventory targets and specifies tasks to run against them."
+  ],
+  "original-396": [
+    "Refunds or service credits are terms of a service-level agreement. An error budget measures tolerable unreliability.",
+    "There is no fixed six-minute error budget. Its size depends on the chosen service objective and measurement window.",
+    "Actual measured performance is an indicator. The budget is the allowed shortfall from the objective.",
+    "The budget expresses the unreliability allowed by the SLO. Teams can slow releases when too much of it has been consumed."
+  ],
+  "original-397": [
+    "Recipes can launch shell commands, but Bash is not the language in which Chef's recipe DSL is defined.",
+    "Python is widely used in automation, but Chef recipes use a Ruby-based language.",
+    "Chef recipes use a Ruby DSL to declare resources and the state the client should enforce.",
+    "JavaScript is not the language underlying Chef's recipe DSL."
+  ],
+  "original-398": [
+    "venv builds an isolated Python environment. It does not install a DevNet-specific tool collection.",
+    "Activation is a later shell operation using the created environment's activation script.",
+    "The environment name in this command is devenv; invoking venv does not enter it.",
+    "The -m flag runs the standard venv module and devenv supplies the new environment directory."
+  ],
+  "original-399": [
+    "MIB terminology belongs to SNMP managed objects. YANG defines its own schema constructs.",
+    "YANG organizes nodes such as containers, lists and leaves hierarchically in a schema tree.",
+    "YANG-modeled data can be encoded in JSON, but JSON is not the model's defining structure.",
+    "A list is one kind of node within a YANG hierarchy, not the shape of the entire model."
+  ],
+  "original-400": [
+    "This label combines two encoding suffixes. A representation uses a specific encoding.",
+    "The yang-data+xml media type identifies XML-encoded YANG-modeled data.",
+    "The yang-data+json media type identifies JSON-encoded YANG-modeled data.",
+    "This label omits the data portion of the RESTCONF media type shown in the course.",
+    "The RESTCONF JSON representation here uses yang-data+json, including the data component."
+  ],
+  "original-401": [
+    "vEdge is the edge router component in the course's SD-WAN architecture.",
+    "vManage is the centralized management and dashboard component named in this course edition.",
+    "vBond performs orchestration and helps components establish initial connections.",
+    "vSmart supplies control-plane functions rather than the operator dashboard."
+  ],
+  "original-402": [
+    "This describes a general collaboration service such as Webex Teams.",
+    "This describes a network controller and analytics platform such as DNA Center.",
+    "Finesse provides the browser desktop used by contact center agents and supervisors.",
+    "Phone registration, directory numbers and call control describe Unified Communications Manager's role."
+  ],
+  "original-403": [
+    "YANG Explorer is a tool for working with YANG models and device data.",
+    "A management information tree is a hierarchical model, not a hosted management service.",
+    "Intersight is Cisco's SaaS management platform and supports API credentials for programmatic access.",
+    "APIC is the controller for ACI fabrics rather than the SaaS compute-management platform identified here."
+  ],
+  "original-404": [
+    "The distinguishing clue is the embeddable guest-call iframe. The course attributes that widget to the Jabber Guest SDK for Web.",
+    "The iOS Guest SDK integrates calling into a native iOS app rather than a web-page iframe.",
+    "The Android Guest SDK targets native Android applications.",
+    "The question specifically describes the guest calling widget, which distinguishes the Guest SDK for Web from the broader Jabber Web SDK."
+  ],
+  "original-405": [
+    "The course gives 100 as the default page limit for this source item. A client follows pagination to obtain further results.",
+    "150 exceeds the default page size given for this question.",
+    "25 would retrieve fewer items than the course's stated default maximum.",
+    "50 is also below the course's stated default. An explicitly requested page size is a different question."
+  ],
+  "original-406": [
+    "A server sends the headers with a response, but the limit measures calls allowed from the client.",
+    "The limit counts allowed requests in the period, and remaining counts how many requests are still available.",
+    "No payload sizes appear in these request-quota counters.",
+    "Seconds apply to the reset interval; the limit and remaining counters count calls."
+  ],
+  "original-407": [
+    "Port 22 is the ordinary SSH service port. NETCONF over SSH has its own assigned default port.",
+    "1080 is commonly associated with SOCKS proxies.",
+    "443 is the usual HTTPS port, including many HTTPS-based APIs.",
+    "TCP 830 is assigned to NETCONF over SSH."
+  ],
+  "original-408": [
+    "The FTD device serves its API Explorer, so the explorer is accessed at the device's own address.",
+    "The company's general domain is not necessarily the address of the FTD instance or its explorer.",
+    "The developer's browser runs locally, but it requests the explorer from the managed device.",
+    "DevNet provides documentation and learning resources. This item asks where the device-specific explorer is hosted."
+  ],
+  "original-409": [
+    "Without -a, a traditional ifconfig listing generally shows active interfaces. The flag expands the listing.",
+    "The ARP or neighbor table maps local network addresses to link-layer addresses; ifconfig lists interface configurations.",
+    "The -a option includes configured interfaces even when they are down.",
+    "A routing table contains destination routes and gateways, rather than per-interface status output."
+  ],
+  "original-410": [
+    "Curly braces immediately after a variable are not Python dictionary-subscription syntax.",
+    "Square brackets perform a key lookup. The quoted string R2 exactly matches the key shown in the dictionary.",
+    "Unquoted R2 is treated as a variable name. The exhibit defines a string key and no variable named R2.",
+    "Changing the quote style does not make braces a valid subscription operator."
+  ],
+  "original-411": [
+    "Concatenation keeps SW1 in place and deletion targets index 3. This option also prints a malformed string literal.",
+    "This list removes SW1 at index 2 instead of the item at index 3.",
+    "Concatenation adds RT3 and SW3. With zero-based indexing, del hostnames[3] removes SW2 and keeps the other items in order.",
+    "This list removes RT3, which was at index 4, and incorrectly retains SW2."
+  ],
+  "original-412": [
+    "git pull fetches remote commits and integrates the selected remote branch into the local branch.",
+    "git init creates the repository metadata for a new directory or one that already contains files.",
+    "git push sends local commits and requests an update to references on the remote repository."
+  ],
+  "original-413": [
+    "Activation requires a shell activation step after the environment exists.",
+    "This command neither changes shells nor enters an environment named veny.",
+    "It creates an environment directory and does not install DevNet packages.",
+    "python3 runs the standard venv module with devenv as the target directory."
+  ],
+  "original-414": [
+    "The displayed URL already includes an HTTPS scheme. A connection failure alone does not establish a wrong protocol.",
+    "The shown resource can be addressed without a query string. An absent query does not explain inability to connect.",
+    "A wrong or unreachable hostname is a plausible cause of this ConnectionError. The abbreviated traceback does not prove the cause uniquely.",
+    "The example disables certificate verification, and the shown error is a connection failure rather than an explicit certificate-validation exception."
+  ],
+  "original-415": [
+    "Each REST request carries the context needed to process it, without requiring the server to retain a client's session state between requests.",
+    "HTTPS protects transport and is recommended, but encryption is not one of REST's architectural constraints.",
+    "Names can be resolved through DNS, but REST does not require DNS as part of the architecture.",
+    "A RESTful service can be hosted on premises or in a local environment."
+  ],
+  "original-416": [
+    "Ordered, reliable delivery with duplicate handling is a reason to choose TCP or implement comparable guarantees at another layer.",
+    "UDP avoids TCP's connection setup and retransmission behavior, which can favor low latency. It does not guarantee that every datagram arrives faster.",
+    "If overhead is unconstrained, this fact alone provides no preference for UDP over TCP.",
+    "UDP fits applications that can tolerate loss or implement their own recovery rules.",
+    "Both TCP and UDP have ports. Dynamic port assignment alone does not choose a transport protocol."
+  ],
+  "original-417": [
+    "Attacks can cause outages, but the course identifies manual configuration mistakes as the recurring cause in this comparison.",
+    "Automation can propagate mistakes, but repeatable operations aim to reduce the manual-change risk highlighted here.",
+    "The course attributes the common outage pattern to human error during manual configuration changes.",
+    "A product's open-source license does not itself explain service outages."
+  ],
+  "original-418": [
+    "Bash is the historical course key and remains common on Linux. Modern macOS uses zsh by default for newly created accounts, so the wording depends on platform version.",
+    "csh is a C-style Unix shell. It is not the Bash shell named in the course.",
+    "tcsh is a C-shell derivative and was used by some older systems, outside this item's intended Bash-era comparison.",
+    "The original Bourne shell is sh. Bash, the Bourne Again Shell, is a distinct shell."
+  ],
+  "original-419": [
+    "Bad credentials normally cause an authentication rejection after SSH connects. The exhibit fails earlier at the TCP connection.",
+    "A wrong address could reach another host that refuses SSH. The message does not by itself establish that the address is wrong.",
+    "Lowercase -m is the valid flag selecting the ping module. The displayed error occurred trying to connect.",
+    "The error comes from an attempted SSH connection, rather than a missing client executable.",
+    "Ansible resolved the inventory target to an IP address. The returned error concerns the connection to that address.",
+    "With no SSH service listening on port 22, the host can refuse the connection exactly as shown."
+  ],
+  "original-420": [
+    "EasyPy is the pyATS runtime that groups test scripts into jobs and executes them.",
+    "AEtest organizes test sections, setup and cleanup within test scripts.",
+    "Genie provides network test libraries, models and parsers used by the tooling.",
+    "Clover is not the pyATS job orchestration component identified in the course."
+  ],
+  "original-421": [
+    "The double-at sign marks a hunk header and its source line ranges.",
+    "The /dev/null path in a diff header represents the absent side when creating or deleting a file.",
+    "A leading plus on a hunk's content line marks added text. A triple-plus file header has a separate role.",
+    "A leading minus on a hunk's content line marks removed text."
+  ]
+}

@@ -1,6 +1,7 @@
 node_modules/
 local-data/
 .qa/
+/debug.log
 sources/*.zip
 reference/
 __pycache__/

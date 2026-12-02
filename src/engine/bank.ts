@@ -70,7 +70,9 @@ function parseQuestion(raw: unknown, index: number): Question {
   const options: Option[] = list(q.options, field('options')).map(rawOption => {
     const o = object(rawOption, field('option'))
     const optionAsset = o.asset == null ? undefined : asset(o.asset, field('option asset'))
-    return { id: id(o.id, field('option ID')), text: text(o.text, field('option text'), !!optionAsset), asset: optionAsset }
+    return { id: id(o.id, field('option ID')), text: text(o.text, field('option text'), !!optionAsset), asset: optionAsset,
+      rationale: optionalText(o.rationale, field('option rationale')) ?? undefined,
+      rationaleSource: optionalText(o.rationaleSource, field('option rationale source')) ?? undefined }
   })
   const optionIds = unique(options.map(o => o.id), field('option ID'))
   if (options.length < 2) throw Error(`${label} needs at least two options.`)
@@ -101,6 +103,7 @@ function parseQuestion(raw: unknown, index: number): Question {
     answerAssetNote: optionalText(q.answerAssetNote, field('answer asset note')) ?? oldAnswerNote,
     sourceModule: optionalText(q.sourceModule, field('source module')) ?? undefined,
     mappingBasis: optionalText(q.mappingBasis, field('mapping basis')) ?? undefined,
+    mappingNote: optionalText(q.mappingNote, field('mapping note')) ?? undefined,
     sourceKeyNotes: q.sourceKeyNotes == null ? undefined : list(q.sourceKeyNotes, field('source key notes')).map(v => text(v, field('source key note'))),
     sources: q.sources == null ? undefined : list(q.sources, field('sources')).map(v => assessmentSource(v, field('assessment source'))),
     explanation: optionalText(q.explanation, field('explanation')),

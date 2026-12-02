@@ -1,4 +1,29 @@
 {
+  "83": {
+    "note": "The reviewer pairs verify=False with disabling the SSL handshake. Requests still negotiates TLS for an HTTPS connection. This setting disables verification of the server certificate, including certificate trust and hostname checks.",
+    "citation": "Requests advanced usage, SSL Cert Verification, https://requests.readthedocs.io/en/latest/user/advanced/#ssl-cert-verification",
+    "disputed": true
+  },
+  "353": {
+    "note": "The slide says that SOAP may contain four named structures. A particular message requires an envelope and body, while its header and fault are optional. The prompt does not distinguish the catalogue of structures from the required elements.",
+    "citation": "DEVASC_Module_4.pdf, PDF p. 14",
+    "disputed": true
+  },
+  "385": {
+    "note": "The source keys the VM's guest OS, virtual hardware and hypervisor. Its unkeyed isolation option can also describe a VM. The course explicitly identifies workload isolation as a benefit shared by VMs and containers.",
+    "citation": "DEVASC_Module_6.pdf, PDF pp. 7–8",
+    "disputed": true
+  },
+  "418": {
+    "note": "This occurrence repeats original-26. Bash is the course-era key, while newer macOS accounts use zsh by default and Linux account defaults vary.",
+    "citation": "DEVASC_Module_7.pdf, PDF p. 24. Apple Support, https://support.apple.com/en-us/102360",
+    "disputed": true
+  },
+  "26": {
+    "note": "The reviewer keys Bash. Apple identifies zsh as the default login shell on current macOS, and Linux defaults depend on the distribution and account. The assessment ledger flags this wording.",
+    "citation": "SA4-NETCOMMS.html, question 14, upstream occurrence ledger. Apple Support, https://support.apple.com/en-us/102360",
+    "disputed": true
+  },
   "37": {
     "note": "The exhibit places the device path in component 3 and the HTTP method in component 4. The source explanation names component 4 for the path. The password placeholder also appends punctuation already present in its keyed match.",
     "citation": "Original reviewer, question 37, exhibit, matching pairs and explanation",
@@ -14,6 +39,21 @@
     "citation": "Lab 4 - Explore REST APIs with API Simulator and Postman.docx, Part 2, GET /books exercise",
     "disputed": true
   },
+  "262": {
+    "note": "The measured proportion of requests served within 75 milliseconds can be a service level indicator. The keyed sentence sets a 95% target for that measurement, which is a service level objective.",
+    "citation": "DEVASC_Module_7.pdf, PDF p. 20",
+    "disputed": true
+  },
+  "288": {
+    "note": "A merge incorporates the source branch's changes into the checked-out target. The keyed option describes the target as a mirror, although a merge normally retains changes unique to the target.",
+    "citation": "DEVASC_Module_3.pdf, PDF p. 48",
+    "disputed": true
+  },
+  "302": {
+    "note": "The source branch is merged into the current target branch. Describing the result as a mirror overlooks the target's own changes and the combined development history.",
+    "citation": "DEVASC_Module_3.pdf, PDF p. 48",
+    "disputed": true
+  },
   "336": {
     "note": "The course explains that devices communicate through a network and follows application data as it moves between hosts. This supports the original reviewer's network answer.",
     "citation": "DEVASC_Module_5.pdf, PDF pp. 5, 9",
@@ -22,6 +62,11 @@
   "352": {
     "note": "The course reserves 201 for creation of a resource. The prompt only specifies an update. Its wording provides no evidence that the operation created a resource, while 200 is consistent with a successful update.",
     "citation": "DEVASC_Module_4.pdf, PDF pp. 24, 29",
+    "disputed": true
+  },
+  "359": {
+    "note": "The example intends to assign network settings to variables, but its IP address is unquoted and fails to parse as a Python expression. The interface and hostname also need string literals to represent the intended text.",
+    "citation": "Original reviewer, question 359, Python exhibit. Parsing the original text with Python 3.12 reports a SyntaxError on line 1.",
     "disputed": true
   },
   "488": {
