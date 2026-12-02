@@ -1,0 +1,7 @@
+node_modules/
+local-data/
+.qa/
+sources/*.zip
+reference/
+__pycache__/
+*.pyc

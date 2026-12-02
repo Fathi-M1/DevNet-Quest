@@ -1,0 +1,334 @@
+[
+  {
+    "id": "m1",
+    "title": "Course Introduction",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "03 Module 1- Course Introduction/files/DEVASC_Module_1.pdf",
+    "pages": 18,
+    "topics": [
+      {
+        "section": "1.1",
+        "title": "Your Lab Environment",
+        "page": 4
+      },
+      {
+        "section": "1.2",
+        "title": "Linux",
+        "page": 7
+      },
+      {
+        "section": "1.3",
+        "title": "Python",
+        "page": 11
+      },
+      {
+        "section": "1.4",
+        "title": "Course Introduction Summary",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "The DevNet Developer Environment",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "06 Module 2- The DevNet Developer Environment/files/DEVASC_Module_2.pdf",
+    "pages": 16,
+    "topics": [
+      {
+        "section": "2.1",
+        "title": "DevNet Overview",
+        "page": 3
+      },
+      {
+        "section": "2.2",
+        "title": "Exploring DevNet Online Resources",
+        "page": 5
+      },
+      {
+        "section": "2.3",
+        "title": "DevNet Developer Environment Summary",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "Software Development and Design",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "11 Module 3- Software Development and Design/files/DEVASC_Module_3.pdf",
+    "pages": 87,
+    "topics": [
+      {
+        "section": "3.1",
+        "title": "Software Development",
+        "page": 3
+      },
+      {
+        "section": "3.2",
+        "title": "Software Design Patterns",
+        "page": 20
+      },
+      {
+        "section": "3.3",
+        "title": "Version Control Systems",
+        "page": 25
+      },
+      {
+        "section": "3.4",
+        "title": "Coding Basics",
+        "page": 51
+      },
+      {
+        "section": "3.5",
+        "title": "Code Review and Testing",
+        "page": 61
+      },
+      {
+        "section": "3.6",
+        "title": "Understanding Data Formats",
+        "page": 69
+      },
+      {
+        "section": "3.7",
+        "title": "Software Development and Design Summary",
+        "page": 84
+      }
+    ]
+  },
+  {
+    "id": "m4",
+    "title": "Understanding and Using APIs",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "14 Module 4- Understanding and Using APIs/files/DEVASC_Module_4.pdf",
+    "pages": 70,
+    "topics": [
+      {
+        "section": "4.1",
+        "title": "Introducing APIs",
+        "page": 3
+      },
+      {
+        "section": "4.2",
+        "title": "API Design Styles",
+        "page": 7
+      },
+      {
+        "section": "4.3",
+        "title": "API Architectural Styles",
+        "page": 11
+      },
+      {
+        "section": "4.4",
+        "title": "Introduction to REST APIs",
+        "page": 20
+      },
+      {
+        "section": "4.5",
+        "title": "Authenticating to a REST API",
+        "page": 33
+      },
+      {
+        "section": "4.6",
+        "title": "API Rate Limits",
+        "page": 39
+      },
+      {
+        "section": "4.7",
+        "title": "Working with Webhooks",
+        "page": 47
+      },
+      {
+        "section": "4.8",
+        "title": "Troubleshooting API Calls",
+        "page": 50
+      },
+      {
+        "section": "4.9",
+        "title": "Understanding and Using APIs Summary",
+        "page": 66
+      }
+    ]
+  },
+  {
+    "id": "m5",
+    "title": "Network Fundamentals",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "20 Module 5- Network Fundamentals/files/DEVASC_Module_5.pdf",
+    "pages": 89,
+    "topics": [
+      {
+        "section": "5.1",
+        "title": "Introduction to Network Fundamentals",
+        "page": 3
+      },
+      {
+        "section": "5.2",
+        "title": "Network Interface Layer",
+        "page": 13
+      },
+      {
+        "section": "5.3",
+        "title": "Internetwork Layer",
+        "page": 22
+      },
+      {
+        "section": "5.4",
+        "title": "Network Devices",
+        "page": 28
+      },
+      {
+        "section": "5.5",
+        "title": "Networking Protocols",
+        "page": 41
+      },
+      {
+        "section": "5.6",
+        "title": "Troubleshooting Application Connectivity Issues",
+        "page": 64
+      },
+      {
+        "section": "5.7",
+        "title": "Networking Fundamentals Summary",
+        "page": 86
+      }
+    ]
+  },
+  {
+    "id": "m6",
+    "title": "Application Deployment and Security",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "23 Module 6- Application Deployment and Security/files/DEVASC_Module_6.pdf",
+    "pages": 92,
+    "topics": [
+      {
+        "section": "6.1",
+        "title": "Understanding Deployment Choices with Different Models",
+        "page": 3
+      },
+      {
+        "section": "6.2",
+        "title": "Creating and Deploying a Sample Application",
+        "page": 17
+      },
+      {
+        "section": "6.3",
+        "title": "Continuous Integration/Continuous Deployment (CI/CD)",
+        "page": 33
+      },
+      {
+        "section": "6.4",
+        "title": "Networks for Application Development and Security",
+        "page": 43
+      },
+      {
+        "section": "6.5",
+        "title": "Securing Applications",
+        "page": 52
+      },
+      {
+        "section": "6.6",
+        "title": "Summary: Application Deployment and Security",
+        "page": 87
+      }
+    ]
+  },
+  {
+    "id": "m7",
+    "title": "Infrastructure and Automation",
+    "archive": "CS0016_DevNet_Part1of2.zip",
+    "path": "28 Module 7- Infrastructure and Automation/files/DEVASC_Module_7.pdf",
+    "pages": 111,
+    "topics": [
+      {
+        "section": "7.1",
+        "title": "Automating Infrastructure with Cisco",
+        "page": 4
+      },
+      {
+        "section": "7.2",
+        "title": "DevOps and SRE",
+        "page": 14
+      },
+      {
+        "section": "7.3",
+        "title": "Basic Automation Scripting",
+        "page": 22
+      },
+      {
+        "section": "7.4",
+        "title": "Automation Tools",
+        "page": 31
+      },
+      {
+        "section": "7.5",
+        "title": "Infrastructure as Code",
+        "page": 90
+      },
+      {
+        "section": "7.6",
+        "title": "Automating Testing",
+        "page": 95
+      },
+      {
+        "section": "7.7",
+        "title": "Network Simulation",
+        "page": 104
+      },
+      {
+        "section": "7.8",
+        "title": "Infrastructure and Automation Summary",
+        "page": 108
+      }
+    ]
+  },
+  {
+    "id": "m8",
+    "title": "Cisco Platforms and Development",
+    "archive": "CS0016_DevNet_Part2of2.zip",
+    "path": "31 Module 8- Cisco Platform and Development/files/DEVASC_Module_8.pdf",
+    "pages": 133,
+    "topics": [
+      {
+        "section": "8.1",
+        "title": "Introduction to Cisco Platforms",
+        "page": 3
+      },
+      {
+        "section": "8.2",
+        "title": "Cisco SDKs",
+        "page": 5
+      },
+      {
+        "section": "8.3",
+        "title": "Understanding Network Programmability and Device Models",
+        "page": 7
+      },
+      {
+        "section": "8.4",
+        "title": "Cisco Network Management",
+        "page": 21
+      },
+      {
+        "section": "8.5",
+        "title": "Cisco Compute Management",
+        "page": 62
+      },
+      {
+        "section": "8.6",
+        "title": "Cisco Collaboration Platforms",
+        "page": 91
+      },
+      {
+        "section": "8.7",
+        "title": "Cisco Security Platforms",
+        "page": 114
+      },
+      {
+        "section": "8.8",
+        "title": "Cisco Platforms and Development Summary",
+        "page": 127
+      }
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "37": {
+    "note": "The exhibit places the device path in component 3 and the HTTP method in component 4. The source explanation names component 4 for the path. The password placeholder also appends punctuation already present in its keyed match.",
+    "citation": "Original reviewer, question 37, exhibit, matching pairs and explanation",
+    "disputed": true
+  },
+  "124": {
+    "note": "The course introduces DevNet as a starting point for developers learning and using Cisco APIs. Its learning labs span basic coding and API use, supporting the original reviewer's broader audience.",
+    "citation": "DEVASC_Module_2.pdf, PDF pp. 4, 6",
+    "disputed": true
+  },
+  "160": {
+    "note": "The simulator displays a curl command that reproduces the request. A separate response-body field contains the books returned. The reconstructed midterm wording asks about data returned when running curl, which changes the interpretation.",
+    "citation": "Lab 4 - Explore REST APIs with API Simulator and Postman.docx, Part 2, GET /books exercise",
+    "disputed": true
+  },
+  "336": {
+    "note": "The course explains that devices communicate through a network and follows application data as it moves between hosts. This supports the original reviewer's network answer.",
+    "citation": "DEVASC_Module_5.pdf, PDF pp. 5, 9",
+    "disputed": true
+  },
+  "352": {
+    "note": "The course reserves 201 for creation of a resource. The prompt only specifies an update. Its wording provides no evidence that the operation created a resource, while 200 is consistent with a successful update.",
+    "citation": "DEVASC_Module_4.pdf, PDF pp. 24, 29",
+    "disputed": true
+  },
+  "488": {
+    "note": "The course expands the acronym YANG as Yet Another Next Generation.",
+    "citation": "DEVASC_Module_8.pdf, PDF p. 9",
+    "disputed": false
+  },
+  "492": {
+    "note": "RESTCONF provides an HTTP interface to data modeled in YANG.",
+    "citation": "DEVASC_Module_8.pdf, PDF p. 15",
+    "disputed": false
+  },
+  "500": {
+    "note": "The deployment comparison describes a rolling upgrade as a periodic rollout that preserves service to existing users. Its canary example focuses on trial users and rollback.",
+    "citation": "DEVASC_Module_6.pdf, PDF p. 37",
+    "disputed": false
+  },
+  "502": {
+    "note": "The course describes checking passwords by comparing the output of a one-way transformation. A password hash supports this comparison.",
+    "citation": "DEVASC_Module_6.pdf, PDF p. 53",
+    "disputed": false
+  },
+  "503": {
+    "note": "The course assigns the task of distributing incoming requests among servers to a load balancer.",
+    "citation": "DEVASC_Module_6.pdf, PDF p. 47",
+    "disputed": false
+  },
+  "505": {
+    "note": "The application's security module uses XSS as the abbreviation for cross-site scripting.",
+    "citation": "DEVASC_Module_6.pdf, PDF p. 66",
+    "disputed": false
+  },
+  "513": {
+    "note": "The course's serverless deployment model associates compute charges with running the application.",
+    "citation": "DEVASC_Module_6.pdf, PDF p. 10",
+    "disputed": false
+  },
+  "514": {
+    "note": "The container example uses docker build to turn the Dockerfile instructions into an image.",
+    "citation": "DEVASC_Module_6.pdf, PDF pp. 20, 23",
+    "disputed": false
+  },
+  "550": {
+    "note": "Part 4 of the virtual lab environment exercise covers installation of Webex Teams.",
+    "citation": "DEVASC_Module_1.pdf, PDF p. 6",
+    "disputed": false
+  },
+  "551": {
+    "note": "The course directs students who need more Python practice to the self-paced Python Essentials course.",
+    "citation": "DEVASC_Module_1.pdf, PDF p. 15",
+    "disputed": false
+  },
+  "552": {
+    "note": "The Python lab inspects an integer variable with type() and converts an integer to a string.",
+    "citation": "1.3.3 Lab - Python Programming Review.docx, Part 3, Review Data Types and Variables",
+    "disputed": false
+  },
+  "553": {
+    "note": "The course calls the physical machine a host and the virtual machines running on it guests.",
+    "citation": "DEVASC_Module_1.pdf, PDF p. 5",
+    "disputed": false
+  },
+  "554": {
+    "note": "The course describes developer support for integration issues, API connectivity and questions about Cisco developer use cases.",
+    "citation": "DEVASC_Module_2.pdf, PDF p. 11",
+    "disputed": false
+  },
+  "555": {
+    "note": "The DevNet support overview identifies the knowledge base as a collection of troubleshooting articles.",
+    "citation": "DEVASC_Module_2.pdf, PDF p. 12",
+    "disputed": false
+  },
+  "556": {
+    "note": "The course maps the creation of a new resource to an HTTP POST request.",
+    "citation": "DEVASC_Module_4.pdf, PDF p. 24",
+    "disputed": false
+  },
+  "557": {
+    "note": "The status-code table lists 500 for an internal server error.",
+    "citation": "DEVASC_Module_4.pdf, PDF p. 29",
+    "disputed": false
+  }
+}

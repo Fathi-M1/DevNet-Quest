@@ -1,0 +1,942 @@
+{
+  "source": {
+    "repository": "https://github.com/itsriffchan/devnet-finals-reviewer",
+    "commit": "254d3202eff7bb7cf8b4ba0fba59ace304d9cee5",
+    "retrieval": "web text recovery",
+    "paths": [
+      "index.html",
+      "question-banks/assessments.json",
+      "question-banks/import-report.json"
+    ],
+    "gitBlobs": {
+      "question-banks/assessments.json": "32a5574ca5e6b2169fdb2f9fbfaef9f52e757927",
+      "question-banks/import-report.json": "3d34f9912f2fdde4e480651979b30d835f3185ca"
+    }
+  },
+  "archiveInventory": [
+    {
+      "name": "CS0016_DevNet_Part1of2.zip",
+      "fileCount": 91
+    },
+    {
+      "name": "CS0016_DevNet_Part2of2.zip",
+      "fileCount": 35
+    }
+  ],
+  "license": "The reviewed root tree and README contain no redistribution license.",
+  "sourceFetchError": "fatal: unable to access 'https://github.com/itsriffchan/devnet-finals-reviewer/': Failed to connect to github.com:443 after 89 ms: Could not connect to server",
+  "totals": {
+    "playable": 578,
+    "original": 421,
+    "bonus": 157
+  },
+  "byType": {
+    "single": 465,
+    "multiple": 75,
+    "match": 38
+  },
+  "bySourceModule": {
+    "Course Final": 107,
+    "Module 1": 18,
+    "Module 2": 12,
+    "Module 3": 16,
+    "Module 4": 16,
+    "Module 5": 19,
+    "Module 6": 15,
+    "Module 7": 16,
+    "Module 8": 15,
+    "Practice Final": 99,
+    "DevNet Associate 1.2.3 Quiz - Linux Review (Answers)": 5,
+    "DevNet Associate 1.3.4 Quiz - Python Review (Answers)": 5,
+    "2.3.2 Module 2_ The DevNet Developer Environment Quiz (Answers)": 10,
+    "3.7.2 Module 3_ Software Development and Design Quiz (Answers)": 10,
+    "4.9.3 Module 4_ Understanding and Using APIs Quiz (Answers)": 12,
+    "5.7.2 Module 5_ Network Fundamentals Quiz (Answers)": 12,
+    "6.6.2 Module 6_ Application Deployment and Security Quiz": 13,
+    "7.8.2 Module 7_ Introduction to Automating, Developing, and Deploying Applications with Cisco Quiz (Answers)": 11,
+    "8.8.4 Module 8_ Cisco Platforms and Development Quiz (Answers)": 10,
+    "Summative Assessment 2": 38,
+    "Formative Assessment 5": 12,
+    "Summative Assessment 3": 44,
+    "Midterm Assessment": 42,
+    "Summative Assessment 4": 21
+  },
+  "typeByBank": {
+    "match": {
+      "original": 38
+    },
+    "multiple": {
+      "original": 75
+    },
+    "single": {
+      "original": 308,
+      "bonus": 157
+    }
+  },
+  "byModule": {
+    "Application Deployment and Security": {
+      "original": 52,
+      "bonus": 20
+    },
+    "Infrastructure and Automation": {
+      "original": 47,
+      "bonus": 4
+    },
+    "Network Fundamentals": {
+      "original": 71,
+      "bonus": 4
+    },
+    "Cisco Platforms and Development": {
+      "original": 51,
+      "bonus": 44
+    },
+    "The DevNet Developer Environment": {
+      "original": 35,
+      "bonus": 11
+    },
+    "Software Development and Design": {
+      "original": 56,
+      "bonus": 17
+    },
+    "Cross-module review": {
+      "original": 20,
+      "bonus": 18
+    },
+    "Understanding and Using APIs": {
+      "original": 61,
+      "bonus": 30
+    },
+    "Course Introduction": {
+      "original": 28,
+      "bonus": 9
+    }
+  },
+  "mappingBasis": {
+    "suggested by slide vocabulary": 309,
+    "unmapped": 38,
+    "source module; topic by slide vocabulary": 208,
+    "source module": 7,
+    "reviewed course citation": 16
+  },
+  "assessmentAppearances": {
+    "sourceOccurrences": 392,
+    "uniqueNewQuestions": 157,
+    "added": 157,
+    "existing-devnet": 165,
+    "duplicate-assessment": 69,
+    "needs-review": 1
+  },
+  "duplicates": {
+    "dup-b8f66f3ea26b4bf6": [
+      "original-5",
+      "original-365"
+    ],
+    "dup-e225d47510c7f9c4": [
+      "original-14",
+      "original-107"
+    ],
+    "dup-afe21e10dbcecdfa": [
+      "original-18",
+      "original-313"
+    ],
+    "dup-3a534946fa5976ac": [
+      "original-23",
+      "original-420"
+    ],
+    "dup-b725c03807927434": [
+      "original-26",
+      "original-418"
+    ],
+    "dup-314cde3739d3be33": [
+      "original-27",
+      "original-279"
+    ],
+    "dup-63b08750c2657244": [
+      "original-28",
+      "original-417"
+    ],
+    "dup-55c58f651c67473a": [
+      "original-78",
+      "original-369"
+    ],
+    "dup-a04c0f1a07c8cb48": [
+      "original-97",
+      "original-398"
+    ],
+    "dup-7c6a82206b360759": [
+      "original-142",
+      "original-278"
+    ],
+    "dup-7c07d5c2bca35214": [
+      "original-284",
+      "original-377"
+    ],
+    "dup-a2741cef06e9fe98": [
+      "original-288",
+      "original-302"
+    ]
+  },
+  "duplicateAppearanceGroups": {
+    "bonus-422": [
+      "appearance-310291d11be66a6e",
+      "appearance-3dc5aa165b361759"
+    ],
+    "bonus-425": [
+      "appearance-bf3728426452c9d6",
+      "appearance-7f74d525b12ab2c1"
+    ],
+    "original-342": [
+      "appearance-159d5398ea37eabe"
+    ],
+    "original-231": [
+      "appearance-cb31111511eadc97"
+    ],
+    "bonus-432": [
+      "appearance-4fbf169c58a972a1",
+      "appearance-104abb9e2606cbb4"
+    ],
+    "original-70": [
+      "appearance-e3fb1ad9b3e75fa2",
+      "appearance-443411ec3bb597f8",
+      "appearance-010eb2aaf6814d68"
+    ],
+    "bonus-435": [
+      "appearance-183798d97703d8b4",
+      "appearance-9e842a19082ea707"
+    ],
+    "original-31": [
+      "appearance-34403e487e46ab0e",
+      "appearance-b81cb61cd923aa33"
+    ],
+    "original-345": [
+      "appearance-fc1e3d3954bde9ed",
+      "appearance-8ca2f987e91a04dd"
+    ],
+    "original-116": [
+      "appearance-85eeb38a3324fd6b",
+      "appearance-9b9cf2e5dc13a36a"
+    ],
+    "original-232": [
+      "appearance-5dc490091b396048"
+    ],
+    "bonus-438": [
+      "appearance-3992a1fd9e9763ab",
+      "appearance-ae025ae9f84cf6b0",
+      "appearance-83f2ab8db3896f80"
+    ],
+    "bonus-439": [
+      "appearance-533a9bccb4503822",
+      "appearance-5355945aefd97a03"
+    ],
+    "bonus-440": [
+      "appearance-35b8a1fcc27d76c2",
+      "appearance-84d4c02c0e7c4f93",
+      "appearance-4496a1083be0fcd1"
+    ],
+    "bonus-441": [
+      "appearance-7562cc54086d7f54",
+      "appearance-5543b1bcd73918b0"
+    ],
+    "original-361": [
+      "appearance-7e56e080bd978e91",
+      "appearance-ae6005958e7d4038",
+      "appearance-3474d991ee1af2b7",
+      "appearance-6bd00b032379c73c"
+    ],
+    "bonus-442": [
+      "appearance-d2307ced2ef8c82d",
+      "appearance-0f46f7dcf97798e0"
+    ],
+    "bonus-444": [
+      "appearance-a741c0aa945c9842",
+      "appearance-b9d78fa18fef2551"
+    ],
+    "bonus-446": [
+      "appearance-f5d9493187039cd9",
+      "appearance-fe5fce2141e69e91"
+    ],
+    "original-65": [
+      "appearance-fe44d526b8eb2747"
+    ],
+    "bonus-447": [
+      "appearance-b972fe81f3c166c3",
+      "appearance-e83f53dca989a104"
+    ],
+    "bonus-448": [
+      "appearance-efc86224a90d4ef1",
+      "appearance-697209f2fcce5929"
+    ],
+    "bonus-450": [
+      "appearance-8d7eb4d8338fbdb3",
+      "appearance-d39899a0f2c9aa07"
+    ],
+    "bonus-451": [
+      "appearance-4a4bcc1c65cde712",
+      "appearance-3a1306916e5f09dd"
+    ],
+    "bonus-457": [
+      "appearance-ee89bd74ea36b312",
+      "appearance-bfa3f33dc140631c"
+    ],
+    "original-355": [
+      "appearance-4d23119bc2881a41",
+      "appearance-55774648d9a23f37",
+      "appearance-baab6c858bdfe819"
+    ],
+    "bonus-458": [
+      "appearance-d2fdd075fa067737",
+      "appearance-7478b561caaf083d"
+    ],
+    "bonus-459": [
+      "appearance-285389af77cba232",
+      "appearance-31861b2e9f373609"
+    ],
+    "original-362": [
+      "appearance-46965f8f5ebf0262",
+      "appearance-92a407d2b4e000ec",
+      "appearance-14217c4ef1256792",
+      "appearance-8edcc03d9aa24e97",
+      "appearance-86dfa4e89adaba21"
+    ],
+    "bonus-462": [
+      "appearance-fa8b733ed9029d83",
+      "appearance-500927ee2454b600"
+    ],
+    "bonus-463": [
+      "appearance-bc2da5b54a5ca57b",
+      "appearance-b364a6c8c8a4730c"
+    ],
+    "bonus-464": [
+      "appearance-a5fe8f59976510ad",
+      "appearance-9a22b6c2cfcd7659"
+    ],
+    "bonus-465": [
+      "appearance-f36af8b2eea2de02",
+      "appearance-5c272e78b16be752"
+    ],
+    "bonus-466": [
+      "appearance-7a8226a444638b62",
+      "appearance-0e078cd2661512d3"
+    ],
+    "original-265": [
+      "appearance-58c2951f83b7ce08",
+      "appearance-107bfc0416e96094"
+    ],
+    "bonus-469": [
+      "appearance-80b7d54f46eda22d",
+      "appearance-abc4908c8a33e030"
+    ],
+    "bonus-470": [
+      "appearance-e0b238f6b385eec2",
+      "appearance-db32370d334a94a4"
+    ],
+    "bonus-472": [
+      "appearance-b8f4072484d6003f",
+      "appearance-9770f90d20fe22d7"
+    ],
+    "original-208": [
+      "appearance-6c795135a7f815e5"
+    ],
+    "original-245": [
+      "appearance-92856bd8e55e6be7"
+    ],
+    "bonus-473": [
+      "appearance-2584cd7c6dddbc4c",
+      "appearance-e057c27d8427297f"
+    ],
+    "bonus-474": [
+      "appearance-dacb97b9ee2284a0",
+      "appearance-7e9dc30665ca577d"
+    ],
+    "bonus-484": [
+      "appearance-dfb81049c9e57f99",
+      "appearance-da41b23fedf0f972"
+    ],
+    "original-158": [
+      "appearance-0f2be89580ece596"
+    ],
+    "bonus-479": [
+      "appearance-f33ec48aae1f0872",
+      "appearance-acbb4eaa9d70ca53"
+    ],
+    "bonus-480": [
+      "appearance-076437fb4aec0b43",
+      "appearance-8b79d22ed8665cc3"
+    ],
+    "bonus-481": [
+      "appearance-e6a62a4e0e822bd2",
+      "appearance-8455d3defd3805f0"
+    ],
+    "bonus-483": [
+      "appearance-876fc448887465b2",
+      "appearance-2561480cdaea14e2"
+    ],
+    "bonus-486": [
+      "appearance-e46d23b0212e30fb",
+      "appearance-e6b8e013792a8b27"
+    ],
+    "bonus-487": [
+      "appearance-8d34d5a1a5fd499c",
+      "appearance-5eec9f532f73d7a7"
+    ],
+    "original-385": [
+      "appearance-98fa4878b5db9d98"
+    ],
+    "original-188": [
+      "appearance-3f43b1c425ec5365",
+      "appearance-5a4a58cf9cac14ec"
+    ],
+    "original-375": [
+      "appearance-8916d2d7140bebdf"
+    ],
+    "original-192": [
+      "appearance-31fbba59565a171f"
+    ],
+    "original-189": [
+      "appearance-617d6966ab902bcc"
+    ],
+    "original-185": [
+      "appearance-834756ea84741ef1"
+    ],
+    "original-381": [
+      "appearance-ab02a5f406273087"
+    ],
+    "original-193": [
+      "appearance-864cd4569ccb10da"
+    ],
+    "original-186": [
+      "appearance-2104002d820af107"
+    ],
+    "original-184": [
+      "appearance-0efc8d874843fbc3"
+    ],
+    "original-386": [
+      "appearance-5dfc850a1980e217"
+    ],
+    "original-187": [
+      "appearance-e4e707e1b696bc13"
+    ],
+    "original-378": [
+      "appearance-a0a5f91133183c0a"
+    ],
+    "original-284": [
+      "appearance-7e718105ce4913c0"
+    ],
+    "original-387": [
+      "appearance-aab67efe66807d2a"
+    ],
+    "original-181": [
+      "appearance-9dba0229eb985f4b",
+      "appearance-ae3b843f39dbda69"
+    ],
+    "original-190": [
+      "appearance-55ce36cc99309b8f"
+    ],
+    "original-191": [
+      "appearance-ba40f63fbb8da09c"
+    ],
+    "original-382": [
+      "appearance-560977fe07c2278c"
+    ],
+    "original-384": [
+      "appearance-27769cde1ad5246f"
+    ],
+    "original-180": [
+      "appearance-48c12ad70aaa9fb9"
+    ],
+    "original-379": [
+      "appearance-4b9a50a3564eda73"
+    ],
+    "original-194": [
+      "appearance-0a453a325edceb37"
+    ],
+    "original-183": [
+      "appearance-86207ab929f01234"
+    ],
+    "original-376": [
+      "appearance-62a6eaf8e997ac87"
+    ],
+    "original-182": [
+      "appearance-81f80a7feffe21da"
+    ],
+    "bonus-488": [
+      "appearance-670e9116cf94c4c5",
+      "appearance-6dcc63bc29e7884a",
+      "appearance-0c7df827805a9584"
+    ],
+    "bonus-493": [
+      "appearance-4b3e184e57068cbe",
+      "appearance-c91688814490827e"
+    ],
+    "bonus-494": [
+      "appearance-d48f5d3a7d0bc90c",
+      "appearance-0fdaabec6d1ca233"
+    ],
+    "original-10": [
+      "appearance-6921cee62ab33e50"
+    ],
+    "original-321": [
+      "appearance-b076c84aba46d771",
+      "appearance-cc0c75af79035afe",
+      "appearance-d8aac609d80c1736"
+    ],
+    "original-121": [
+      "appearance-db9ba1d4f838ebd1"
+    ],
+    "original-112": [
+      "appearance-84548962fd53ca02"
+    ],
+    "original-113": [
+      "appearance-b43940101597bb57"
+    ],
+    "original-326": [
+      "appearance-855d7c3610ecc8a7"
+    ],
+    "original-118": [
+      "appearance-453921f243bbb6d5"
+    ],
+    "original-328": [
+      "appearance-584af16742d43545"
+    ],
+    "original-325": [
+      "appearance-a47a79e6de131fdf"
+    ],
+    "original-111": [
+      "appearance-ea9dc59547236a13"
+    ],
+    "original-122": [
+      "appearance-602d37fa5e4a810e",
+      "appearance-9a52d94d552348e2"
+    ],
+    "original-411": [
+      "appearance-13257397a610aba4"
+    ],
+    "original-134": [
+      "appearance-972841224162bd43",
+      "appearance-f32bef26ae796bdc",
+      "appearance-d8c35183dd8c0e3d",
+      "appearance-c4156eb7f3150ec0"
+    ],
+    "original-131": [
+      "appearance-3743c0ab0822ed32",
+      "appearance-ec57f22dddc932f1",
+      "appearance-58825431dbfcc35f"
+    ],
+    "bonus-533": [
+      "appearance-deef1ea80b25ef37",
+      "appearance-8e10e020eb0c475a"
+    ],
+    "original-332": [
+      "appearance-08f9867491323629",
+      "appearance-7ec1e59c583c0178"
+    ],
+    "bonus-534": [
+      "appearance-31c4f1a981b93f6f",
+      "appearance-8d2bd952b9d734ea",
+      "appearance-e19aed944c7eff4d"
+    ],
+    "bonus-536": [
+      "appearance-1e3d4e5f69632770",
+      "appearance-09402f18f0a5b136"
+    ],
+    "original-133": [
+      "appearance-8528c3f8fb1dac3a",
+      "appearance-565642017e668b25"
+    ],
+    "original-338": [
+      "appearance-bb51a3e00970c140"
+    ],
+    "original-126": [
+      "appearance-537c21a91ad99876",
+      "appearance-b00cd513a1d76c98",
+      "appearance-a92d14a674260ef8"
+    ],
+    "original-331": [
+      "appearance-a6880dfddb9f6edd"
+    ],
+    "original-132": [
+      "appearance-4eec9f567783a241"
+    ],
+    "original-336": [
+      "appearance-615ea0c04913f264",
+      "appearance-73868f9b77c018b6"
+    ],
+    "original-130": [
+      "appearance-955fb0eceb42e5ba"
+    ],
+    "original-348": [
+      "appearance-9345e898409e38a8"
+    ],
+    "original-346": [
+      "appearance-b7d8ba4ef9b48994"
+    ],
+    "original-143": [
+      "appearance-e08dc122f8b229b2",
+      "appearance-c42002e214f95332"
+    ],
+    "original-349": [
+      "appearance-a3539d97e5707fcf"
+    ],
+    "original-145": [
+      "appearance-3a3a5ea4cb37e708"
+    ],
+    "original-350": [
+      "appearance-bd0358f88be464da"
+    ],
+    "original-412": [
+      "appearance-caa02dac28894ace"
+    ],
+    "original-343": [
+      "appearance-14cfc7e3efaf45d2"
+    ],
+    "original-136": [
+      "appearance-cd4800fc05f5d358"
+    ],
+    "original-147": [
+      "appearance-7d2a23b91db02fbe"
+    ],
+    "bonus-543": [
+      "appearance-cf16386e1f75743e",
+      "appearance-8381a1e18d38c091"
+    ],
+    "original-153": [
+      "appearance-5a4cd61834f084b7",
+      "appearance-47503aadbbb7af30"
+    ],
+    "original-157": [
+      "appearance-56442e2054d46c6c"
+    ],
+    "original-360": [
+      "appearance-e9e9d0b553169b0f"
+    ],
+    "original-357": [
+      "appearance-ec8b15fd5a9c6dad"
+    ],
+    "original-148": [
+      "appearance-3fdc27b268036203"
+    ],
+    "original-150": [
+      "appearance-c78557eb877426a6"
+    ],
+    "original-354": [
+      "appearance-3b634ae813ebb0dd",
+      "appearance-beb4371176d7515c"
+    ],
+    "original-353": [
+      "appearance-1f8b5568b326ee6b",
+      "appearance-4de2d89a6fb8559e"
+    ],
+    "original-324": [
+      "appearance-8062be6dff99094d"
+    ],
+    "original-410": [
+      "appearance-54635c88cfd49651"
+    ],
+    "original-322": [
+      "appearance-e372b4572ded464c"
+    ],
+    "original-327": [
+      "appearance-f38811cd54793598"
+    ],
+    "original-323": [
+      "appearance-7cde3a572096e6a8"
+    ],
+    "original-128": [
+      "appearance-3549eb351cbd067d"
+    ],
+    "original-124": [
+      "appearance-1c11f49a494b6657"
+    ],
+    "original-123": [
+      "appearance-205df20b26a22a39"
+    ],
+    "original-335": [
+      "appearance-dfcd7530b959a508"
+    ],
+    "original-337": [
+      "appearance-ecd853c46dd73c8d"
+    ],
+    "original-356": [
+      "appearance-74321e54a284d1b8"
+    ],
+    "original-160": [
+      "appearance-374cb7805cbdffe3"
+    ],
+    "original-352": [
+      "appearance-f22943baae69e7f3"
+    ],
+    "original-151": [
+      "appearance-dca7322fad59eb15"
+    ],
+    "original-415": [
+      "appearance-d720b53b02829b44"
+    ],
+    "original-152": [
+      "appearance-86c5b2b089104a21"
+    ],
+    "original-196": [
+      "appearance-b4331e7cdd74d5ea",
+      "appearance-620f0cae5cc0cd96"
+    ],
+    "original-205": [
+      "appearance-1c4ba082b4a34ccb",
+      "appearance-5647531ad127e572"
+    ],
+    "original-419": [
+      "appearance-3a222b0af0f7ca7d",
+      "appearance-4a4c32717205d101"
+    ],
+    "original-201": [
+      "appearance-a9275cab19d18c43",
+      "appearance-6d413ffa24d9cac8"
+    ],
+    "original-206": [
+      "appearance-e6461cab780263bf",
+      "appearance-221a517c1a12e8e2"
+    ],
+    "original-197": [
+      "appearance-bdc5c8b881fb0235",
+      "appearance-3d4f54a65299a485"
+    ],
+    "original-199": [
+      "appearance-a95618297ff16841",
+      "appearance-79cc914a39f45841"
+    ],
+    "original-204": [
+      "appearance-a0bb6d4e73a8736d",
+      "appearance-c98439d1348fa2d2"
+    ],
+    "original-202": [
+      "appearance-b5e89ca69c27a5ec",
+      "appearance-77a54ae5142d1fcd"
+    ],
+    "original-28": [
+      "appearance-c2e0c77984919410",
+      "appearance-e21e9eb2ff250564"
+    ],
+    "original-200": [
+      "appearance-95d1f0e632f7cd25",
+      "appearance-c5ae028e88cf27ea"
+    ],
+    "original-203": [
+      "appearance-bf6bcd48d59e4c8d",
+      "appearance-2069806c37b2186f"
+    ],
+    "original-195": [
+      "appearance-bb9a178fd7f60e21",
+      "appearance-3c3a0569583dbe1c"
+    ],
+    "original-26": [
+      "appearance-69c3f9b2b7680464",
+      "appearance-9caa971a89cc068d"
+    ],
+    "original-23": [
+      "appearance-4e9e14a9b44b8482",
+      "appearance-3e106002be434ce7"
+    ],
+    "bonus-558": [
+      "appearance-5685b6bf51e99fc1",
+      "appearance-8a9940652212477f"
+    ],
+    "bonus-559": [
+      "appearance-7a78ddef9c6a6416",
+      "appearance-00ff8c6ce713cadd"
+    ],
+    "bonus-560": [
+      "appearance-b9ed58689b51ce8b",
+      "appearance-b0f2124e6bc49b12"
+    ],
+    "bonus-561": [
+      "appearance-960f67d90c08a88f",
+      "appearance-795af635c092d828"
+    ],
+    "bonus-562": [
+      "appearance-301e2dcbd456b7d5",
+      "appearance-f70222f4f4138ec7",
+      "appearance-5035630c79d2f83a",
+      "appearance-cd05acf9886bef64"
+    ],
+    "bonus-563": [
+      "appearance-686f3f3b9e551036",
+      "appearance-84956cf175d5ced0"
+    ],
+    "bonus-564": [
+      "appearance-683aedf33caa94d3",
+      "appearance-25679c5dd0d2f595"
+    ],
+    "bonus-565": [
+      "appearance-caf58010fb88988c",
+      "appearance-059112241205437c"
+    ],
+    "bonus-566": [
+      "appearance-309bfe8dede4a6c9",
+      "appearance-b3f4421c0be8ddd9"
+    ],
+    "bonus-567": [
+      "appearance-4b37e3145d019d12",
+      "appearance-a8762de597d60c75"
+    ],
+    "bonus-568": [
+      "appearance-5a064bf740988b35",
+      "appearance-68011bdad30b79f4"
+    ],
+    "bonus-569": [
+      "appearance-8c76ad17ad191c6f",
+      "appearance-f0536853efd4111f"
+    ],
+    "bonus-570": [
+      "appearance-e9c2595f21bcee56",
+      "appearance-31af9e8f0ffc22a4"
+    ],
+    "bonus-571": [
+      "appearance-2cb11e863b5c9ee8",
+      "appearance-41cffd4908c04be5"
+    ],
+    "bonus-572": [
+      "appearance-2c1f460e0919b3f6",
+      "appearance-1a672cad5adbcfd9"
+    ],
+    "original-96": [
+      "appearance-e9a6687a14d91671",
+      "appearance-2bad85cad158241e"
+    ],
+    "bonus-573": [
+      "appearance-ba0b4a297a1f44a2",
+      "appearance-bfb678641230f514"
+    ],
+    "bonus-574": [
+      "appearance-9848b2601204698d",
+      "appearance-b9da9a002cc1d295"
+    ],
+    "bonus-575": [
+      "appearance-ead0407b22033437",
+      "appearance-d82fd9145c8bbebc"
+    ],
+    "bonus-576": [
+      "appearance-36dd7a8c31bcccee",
+      "appearance-19e3b56a7f26aba3"
+    ],
+    "bonus-577": [
+      "appearance-c5cdd86fd7c885f4",
+      "appearance-c186cb6025de34e6"
+    ],
+    "bonus-578": [
+      "appearance-a309b89ca0991fb0",
+      "appearance-5b3b0222731b212c"
+    ],
+    "original-12": [
+      "appearance-31f1aca3e2ed3b55",
+      "appearance-ad1684b162bfc6a4"
+    ]
+  },
+  "unscoredAppearances": [
+    {
+      "source": "SA3-Networking-Reviewer.html",
+      "number": "F5-9",
+      "status": "needs-review",
+      "assessment": "Formative Assessment 5",
+      "occurrenceId": "appearance-40b3ed39ad98dcca"
+    }
+  ],
+  "unknownKeys": [],
+  "disputed": [
+    "original-37",
+    "original-124",
+    "original-160",
+    "original-318",
+    "original-336",
+    "original-352",
+    "bonus-438",
+    "bonus-440",
+    "bonus-442",
+    "bonus-446",
+    "bonus-448",
+    "bonus-451",
+    "bonus-511",
+    "bonus-533",
+    "bonus-534",
+    "bonus-543",
+    "bonus-549"
+  ],
+  "upstreamConflicts": [
+    124,
+    336,
+    160,
+    352
+  ],
+  "missingAssets": [
+    {
+      "id": "original-318",
+      "role": "exhibit",
+      "reason": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    }
+  ],
+  "imageInventoryComplete": false,
+  "assetWarnings": [
+    "original-18",
+    "original-37",
+    "original-41",
+    "original-42",
+    "original-43",
+    "original-51",
+    "original-59",
+    "original-66",
+    "original-80",
+    "original-82",
+    "original-83",
+    "original-89",
+    "original-90",
+    "original-98",
+    "original-101",
+    "original-104",
+    "original-105",
+    "original-149",
+    "original-170",
+    "original-173",
+    "original-177",
+    "original-212",
+    "original-233",
+    "original-268",
+    "original-295",
+    "original-296",
+    "original-308",
+    "original-311",
+    "original-313",
+    "original-314",
+    "original-318",
+    "original-354",
+    "original-406",
+    "original-414",
+    "original-419"
+  ],
+  "embeddedImages": 0,
+  "courseReviews": [
+    "37",
+    "124",
+    "160",
+    "336",
+    "352",
+    "488",
+    "492",
+    "500",
+    "502",
+    "503",
+    "505",
+    "513",
+    "514",
+    "550",
+    "551",
+    "552",
+    "553",
+    "554",
+    "555",
+    "556",
+    "557"
+  ],
+  "textExhibits": 57,
+  "verifiedEligible": {
+    "original": 415,
+    "bonus": 146
+  },
+  "validationFailures": []
+}
