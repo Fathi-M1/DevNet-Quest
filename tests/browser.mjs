@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
-import { LEARNING_KEY, makeCard } from '../src/learning-store.ts'
+import { GAME_KEY, NetworkGame } from '../src/game.js'
 
 // A real subdirectory deployment catches accidental root-relative asset URLs.
 const prefix='/devnet-quest/'
@@ -106,7 +106,7 @@ function checkSources(gate, service) {
   assert.deepEqual([...new Set(loaded)].sort(), [...paths].sort())
 }
 async function saved(page) {
-  return page.evaluate(key => JSON.parse(localStorage.getItem(key)), LEARNING_KEY)
+  return page.evaluate(key => JSON.parse(localStorage.getItem(key)), GAME_KEY)
 }
 
 async function rawFirstVisit(browser, capture) {
@@ -120,7 +120,7 @@ async function rawFirstVisit(browser, capture) {
     await page.locator('.study-card').waitFor()
     checkSources(gate, 'raw')
     assert(!gate.calls.some(call => call.service === 'api'))
-    assert.equal(await page.locator('.legend-item.unseen b').textContent(), '421')
+    assert.equal(await page.locator('.pw-progress').getAttribute('aria-valuemax'), '421')
     console.log('PASS unseeded production first visit loads all 421 original questions from the pinned raw source')
   } finally { await context.close() }
 }
@@ -147,12 +147,12 @@ async function coldStart(browser, capture) {
       checkSources(gate, 'api')
       assert.equal(await page.locator('.study-card').count(), 1)
       const prompt = await page.locator('.question-title').textContent()
-      const original = (await saved(page)).practice.id
+      const original = (await saved(page)).card.id
       const calls = gate.calls.length
       gate.mode = 'outage'
       await page.reload()
       await page.locator('.study-card').waitFor()
-      assert.equal((await saved(page)).practice.id, original)
+      assert.equal((await saved(page)).card.id, original)
       assert.equal(await page.locator('.question-title').textContent(), prompt)
       assert.equal(gate.calls.length, calls, 'Cached questions must be usable while GitHub is offline.')
       console.log('PASS production cold start, retry through the pinned GitHub fallback and cached reload')
@@ -220,52 +220,45 @@ async function selectAnswer(page, q, correct) {
   }
 }
 
-async function setPracticeCard(page, q) {
-  // Select a known question type deterministically; leave the actual bank and
-  // the learner's accumulated history untouched.
-  await page.evaluate(({key, card}) => {
-    const state = JSON.parse(localStorage.getItem(key))
-    state.mode = 'practice'
-    state.filter = 'all'
-    state.practice = card
-    localStorage.setItem(key, JSON.stringify(state))
-  }, {key: LEARNING_KEY, card: makeCard(q)})
-  await page.reload()
-  await page.locator('.question-title').waitFor()
-  assert.equal(await page.locator('.question-title').textContent(), q.prompt)
+
+// Advance the actual engine to difficult-to-reach landmarks. Only the
+// disposable browser profile is seeded; all subsequent browser actions go
+// through the visible game and use the preserved source bank.
+function checkpoints(questions, modules) {
+  let seed = 721
+  const random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2 ** 32)
+  const game = new NetworkGame(questions, modules, {storage:null, random})
+  const found = {}
+  const remember = (name, condition) => {
+    if (condition && !found[name]) found[name] = structuredClone(game.state)
+  }
+  while (game.question) {
+    const q = game.question
+    remember('multi', q.type === 'multiple')
+    remember('match', q.type === 'match' && q.options.length <= 9)
+    remember('noExplanation', !q.explanation && q.type === 'single')
+    remember('rich', game.state.bandwidth >= 350 && q.type === 'single' && q.explanation &&
+      q.options.length >= 3 && game.state.records[q.id].bars > 0)
+    remember('boss', game.state.bossTickets === 1 && game.mastered === 30)
+    remember('final', game.mastered === 420 && game.state.records[q.id].bars === 2)
+    if (Object.keys(found).length === 6) return found
+    q.correctOptionIds.forEach((key, row) => game.select(key, row))
+    game.submit()
+    game.next()
+    assert(game.state.answered <= questions.length * 3)
+  }
+  throw Error('Failed to reach all browser checkpoints: ' + Object.keys(found).join(', '))
 }
 
-async function checkModuleMilestone(page, questions) {
-  const module = questions.filter(q => q.module === 'Course Introduction')
-  const last = module.find(q => q.type === 'single' && !q.disputed)
-  const record = run => ({attempts:run, correct:run, run, missed:false, lastTurn:0, due:null})
-  const records = Object.fromEntries(module.map(q => [q.id, record(q === last ? 1 : 2)]))
-  const total = module.length * 2 - 1
-  const nextMilestone = Math.ceil((total + 1) / 10) * 10
-  const extra = nextMilestone - 1 - total
-  const other = records[module.find(q => q !== last).id]
-  other.correct += extra
-  other.attempts += extra
-  await page.evaluate(({key, records, card}) => {
-    const state = JSON.parse(localStorage.getItem(key))
-    Object.assign(state, {mode:'practice', filter:'m1', records, practice:card, exam:null, streak:0})
-    localStorage.setItem(key, JSON.stringify(state))
-  }, {key:LEARNING_KEY, records, card:makeCard(last)})
+async function openCheckpoint(page, state) {
+  await page.evaluate(({key,state}) => localStorage.setItem(key, JSON.stringify(state)), {key: GAME_KEY, state})
   await page.reload()
   await page.locator('.study-card').waitFor()
-  const modulePill = page.locator('[data-filter="m1"]')
-  assert.equal(await modulePill.locator('.mastered-badge').count(), 0)
-  await selectAnswer(page, last, true)
-  await modulePill.locator('.mastered-badge').waitFor()
-  assert.match(await modulePill.getAttribute('aria-label'), /module mastered/i)
-  await page.locator('.milestone.visible').getByText(nextMilestone + ' correct answers!').waitFor()
-  assert.equal(await page.locator('.legend-item.mastered b').textContent(), String(module.length))
-  assert.equal(await page.locator('.streak b').textContent(), '1')
-  console.log('PASS every-ten-correct celebration and completed-module badge')
+  assert.equal((await saved(page)).card.id, state.card.id)
 }
 
-async function studyChecks(browser, bank) {
-  const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true})
+async function studyChecks(browser, bank, modules) {
+  const context = await browser.newContext({viewport:{width:390,height:844}, reducedMotion:'reduce'})
   try {
     const gate = await sourceBridge(context, null, 'outage')
     await context.addInitScript(({name, json}) => {
@@ -273,163 +266,196 @@ async function studyChecks(browser, bank) {
     }, {name:'devnet-quest.bank.v1', json:JSON.stringify(bank)})
     const page = await context.newPage()
     monitor(page)
-    await page.goto(base)
-    await page.locator('.study-card').waitFor()
+    const visited = new Set()
+    page.on('framenavigated', frame => { if (frame === page.mainFrame()) visited.add(frame.url()) })
     const questions = bank.questions.filter(q => q.bank === 'original')
     const byId = new Map(questions.map(q => [q.id, q]))
-    const single = questions.find(q => q.type === 'single' && !q.disputed && q.explanation)
-    const multi = questions.find(q => q.type === 'multiple')
-    const match = questions.find(q => q.type === 'match')
-    assert.equal(await page.locator('.legend-item.unseen b').textContent(), '421')
-    assert.equal(await page.locator('.legend-item.familiar b').textContent(), '0')
-    assert.equal(await page.locator('.legend-item.mastered b').textContent(), '0')
-    for (const filter of ['all', ...Array.from({length:9}, (_,i) => 'm' + i), 'missed']) {
-      assert.equal(await page.locator('[data-filter="' + filter + '"]').count(), 1)
+    const checkpoint = checkpoints(questions, modules)
+    await page.goto(base)
+    await page.locator('.study-card').waitFor()
+    const first = questions[0]
+    const initial = await saved(page)
+    assert.equal(initial.card.id, first.id)
+    assert.equal(initial.settings.sound, false)
+    assert.equal(await page.locator('.pw-server').count(), 10)
+    assert.equal(await page.locator('.pw-server[data-id]').count(), 10)
+    assert.equal(await page.locator('.pw-progress').getAttribute('aria-valuenow'), '0')
+    assert.equal(await page.locator('.question-title').textContent(), first.prompt)
+    assert.equal(await page.locator('.answer-feedback, .explanation').count(), 0)
+    for (const region of ['all', ...Array.from({length:9}, (_,i) => 'm' + i)]) {
+      assert.equal(await page.locator('[data-region="' + region + '"]').count(), 1)
     }
-    await page.locator('[data-filter="m0"]').click()
-    assert.equal(await page.locator('.study-card').count(), 0)
-    await page.locator('[data-filter="m1"]').click()
-    await page.locator('.study-card').waitFor()
-    assert.equal(byId.get((await saved(page)).practice.id).module, 'Course Introduction')
-
-    const toggle = page.locator('#theme-toggle')
-    await toggle.click()
-    assert.equal((await saved(page)).theme, 'dark')
+    await page.locator('[data-region="m0"]').click()
+    assert.equal((await saved(page)).region, 'm0')
+    assert.equal((await saved(page)).card.id, first.id)
+    await page.locator('[data-region="all"]').click()
+    await page.locator('#game-settings').click()
+    await page.locator('#settings-dialog').waitFor()
+    await page.locator('#sound').click()
+    await page.locator('#motion').click()
+    const prefs = (await saved(page)).settings
+    assert.deepEqual(prefs, {sound:true, motion:false})
+    await page.keyboard.press('Escape')
+    await page.locator('#settings-dialog').waitFor({state:'hidden'})
+    const top = () => page.locator('.question-title').evaluate(el => scrollY + el.getBoundingClientRect().top)
+    const beforeTop = await top()
+    await selectAnswer(page, first, true)
+    await page.locator('.answer-feedback.is-correct').waitFor()
+    assert(Math.abs((await top()) - beforeTop) < 1, 'Question moved when feedback appeared.')
+    assert.equal(await page.locator('.explanation-text').textContent(), first.explanation)
+    assert.equal(await page.locator('.pw-server[data-id="' + first.id + '"]').getAttribute('data-bars'), '1')
+    const answered = await saved(page)
+    assert.deepEqual([answered.bandwidth, answered.uptime, answered.bestUptime, answered.answered], [10,1,1,1])
+    assert.ok(answered.badges.includes('First Packet'))
     await page.reload()
-    await page.locator('.study-card').waitFor()
-    assert.equal((await saved(page)).theme, 'dark')
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
-    await toggle.click()
-    assert.equal((await saved(page)).theme, 'light')
-
-    await setPracticeCard(page, single)
-    const questionTop = () => page.locator('.question-title').evaluate(el => el.getBoundingClientRect().top + scrollY)
-    const beforeGrading = await questionTop()
-    await selectAnswer(page, single, false)
-    await page.locator('.answer-feedback.is-wrong').waitFor()
-    assert(Math.abs(await questionTop() - beforeGrading) < 1, 'The question text moved during grading.')
-    assert.equal(await page.locator('.explanation-text').textContent(), single.explanation)
-    assert(await page.locator('details.explanation').evaluate(node => node.open))
-    assert.equal(await page.locator('.answer-option.is-wrong').count(), 1)
-    assert.equal(await page.locator('.answer-option.is-correct').count(), 1)
-    const snapshot = await saved(page)
-    assert.equal(snapshot.records[single.id].attempts, 1)
-    assert.equal(snapshot.records[single.id].missed, true)
-    await page.reload()
-    await page.locator('.answer-feedback.is-wrong').waitFor()
-    assert.deepEqual(await saved(page), snapshot)
+    await page.locator('.answer-feedback.is-correct').waitFor()
+    assert.deepEqual(await saved(page), answered)
     await pressAction(page, 'Space')
-    assert.notEqual((await saved(page)).practice.id, single.id)
+    assert.notEqual((await saved(page)).card.id, first.id)
+    await page.locator('#badges summary').click()
+    assert.equal(await page.locator('#badges').evaluate(el => el.open), true)
+    await page.locator('#badges summary').click()
+    console.log('PASS single-page region/settings controls, unchanged source prompt, correct-choice feedback, three-bar rack and saved progress')
 
-    await page.locator('[data-filter="missed"]').click()
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      assert.equal((await saved(page)).practice.id, single.id)
-      await selectAnswer(page, single, true)
-      await page.locator('.answer-feedback.is-correct').waitFor()
-      assert.equal((await saved(page)).records[single.id].run, attempt)
-      await page.keyboard.press(attempt === 1 ? 'Enter' : 'Space')
-    }
-    assert.equal((await saved(page)).records[single.id].missed, false)
-    assert.equal(await page.locator('.study-card').count(), 0)
-
-    for (const q of [multi, match]) {
-      await setPracticeCard(page, q)
-      const title = page.locator('.question-title')
-      if (q.type === 'multiple') {
-        await title.focus()
-        await page.keyboard.press('Tab')
-        const first = page.locator('.answer-option').first()
-        assert(await first.evaluate(el => document.activeElement === el))
-        await page.keyboard.press('Space')
-        assert.equal(await first.getAttribute('aria-pressed'), 'true', 'Tab + Space must select a focused option.')
-        await page.keyboard.press('Space')
-        assert.equal(await first.getAttribute('aria-pressed'), 'false')
-        await selectAnswer(page, q, true)
-      } else if (q.options.length <= 9) {
-        await title.focus()
-        for (const [i, id] of q.correctOptionIds.entries()) {
-          const row = page.locator('.match-select').nth(i)
-          const number = await row.evaluate((select, value) => Array.from(select.options).findIndex(o => o.value === value), id)
+    for (const key of ['multi','match']) {
+      const state = checkpoint[key]
+      await openCheckpoint(page, state)
+      const q = byId.get(state.card.id)
+      if (q.type === 'match') {
+        await page.locator('.question-title').focus()
+        for (const [index,value] of q.correctOptionIds.entries()) {
+          const select = page.locator('.match-select').nth(index)
+          const number = await select.evaluate((el,id) => Array.from(el.options).findIndex(o => o.value === id), value)
           assert(number > 0 && number < 10)
           await page.keyboard.press(String(number))
-          assert.equal(await row.inputValue(), id)
-          const next = i + 1 < q.correctOptionIds.length ? page.locator('.match-select').nth(i + 1) : page.locator('.card-next')
-          assert(await next.evaluate(el => document.activeElement === el), 'Numeric matching should move focus to the next empty row or the submit button.')
+          assert.equal(await select.inputValue(), value)
         }
       } else await selectAnswer(page, q, true)
       assert.equal(await page.locator('.answer-feedback').count(), 0)
-      const pending = (await saved(page)).practice
       await page.reload()
       await page.locator('.study-card').waitFor()
-      assert.deepEqual((await saved(page)).practice, pending)
+      assert.deepEqual((await saved(page)).card.selection, q.correctOptionIds)
       await pressAction(page, 'Enter')
       await page.locator('.answer-feedback.is-correct').waitFor()
-      for (const width of [320, 390, 768, 1024, 1440]) {
+      for (const width of [320,390,768,1024,1440]) {
         await page.setViewportSize({width, height:844})
         await fit(page)
       }
     }
+    console.log('PASS numbered answers, matching and multi-select drafts, keyboard submit/next, mobile and desktop widths 320–1440')
 
-    const withoutExplanation = questions.find(q => q.type === 'single' && !q.explanation)
-    if (withoutExplanation) {
-      await setPracticeCard(page, withoutExplanation)
-      await selectAnswer(page, withoutExplanation, true)
-      await page.locator('.answer-feedback').waitFor()
-      assert.equal(await page.locator('.explanation-text').count(), 0)
-      if (bank.source?.commit === revision) await page.locator('.choice-reasons').waitFor()
-      else if (!withoutExplanation.options.some(o => o.rationale)) assert.equal(await page.locator('.explanation').count(), 0)
-    }
+    await openCheckpoint(page, checkpoint.noExplanation)
+    const withoutExplanation = byId.get(checkpoint.noExplanation.card.id)
+    assert.equal(await page.locator('.power[data-power="trace"]').isDisabled(), true)
+    await selectAnswer(page, withoutExplanation, true)
+    await page.locator('.answer-feedback').waitFor()
+    assert.equal(await page.locator('.explanation-text').count(), 0, 'Unavailable source explanations must stay absent.')
 
-    await page.setViewportSize({width:390,height:844})
-    await page.locator('#mock-mode').click()
-    await page.locator('#exam-size').fill('3')
-    await page.locator('#start-exam').click()
-    await page.locator('.study-card').waitFor()
-    const opening = await saved(page)
-    const items = opening.exam.items
-    assert.equal(new Set(items.map(item => item.id)).size, 3)
-    for (let i = 0; i < items.length; i++) {
-      const q = byId.get(items[i].id)
+    await openCheckpoint(page, checkpoint.rich)
+    const rich = await saved(page)
+    const richQ = byId.get(rich.card.id)
+    const beforeBars = rich.records[rich.card.id].bars
+    await pressAction(page, 'f')
+    let current = await saved(page)
+    assert.equal(current.bandwidth, rich.bandwidth - 40)
+    assert.equal(current.card.hidden.length, Math.min(2,richQ.options.length - 1))
+    assert.equal(await page.locator('.answer-option:visible').count(), richQ.options.length - current.card.hidden.length)
+    await pressAction(page, 'p')
+    current = await saved(page)
+    assert.ok(current.card.hint.includes(richQ.module))
+    assert.equal(current.bandwidth, rich.bandwidth - 65)
+    await pressAction(page, 't')
+    assert.equal((await saved(page)).card.traced, true)
+    assert((await page.locator('.study-card').textContent()).includes(richQ.explanation))
+    await selectAnswer(page, richQ, true)
+    assert.equal((await saved(page)).records[rich.card.id].bars, beforeBars)
+    await openCheckpoint(page, checkpoint.rich)
+    await selectAnswer(page, richQ, false)
+    await page.locator('.answer-feedback.is-wrong').waitFor()
+    await pressAction(page, 'r')
+    current = await saved(page)
+    assert.equal(current.records[richQ.id].bars, beforeBars)
+    assert.equal(current.uptime, rich.uptime)
+    assert.equal(current.bandwidth, rich.bandwidth - 150)
+    console.log('PASS F/P/T/R purchased effects, source explanation, Traceroute bar suppression and Retransmit recovery')
+
+    await openCheckpoint(page, checkpoint.boss)
+    await page.locator('#start-boss').click()
+    const bossStart = await saved(page)
+    assert.equal(new Set(bossStart.boss.ids).size, 10)
+    for (let i = 0; i < 10; i++) {
+      const q = byId.get(bossStart.boss.ids[i])
       assert.equal(await page.locator('.question-title').textContent(), q.prompt)
-      await selectAnswer(page, q, i !== 0)
-      assert.equal(await page.locator('.answer-feedback, .explanation, .is-correct, .is-wrong').count(), 0)
-      assert.deepEqual((await saved(page)).records, opening.records)
-      if (i === 1) {
-        const before = await saved(page)
+      assert.equal(await page.locator('.power:enabled').count(), 0)
+      await selectAnswer(page, q, i >= 2)
+      assert.equal(await page.locator('.study-card .answer-feedback, .study-card .explanation, .study-card .is-wrong, .study-card .is-correct').count(), 0)
+      const draft = await saved(page)
+      assert.equal(draft.answered, bossStart.answered)
+      assert.equal(draft.boss.health, 100)
+      if (i === 2) {
         await page.reload()
         await page.locator('.study-card').waitFor()
-        assert.deepEqual(await saved(page), before)
+        assert.deepEqual((await saved(page)).boss, draft.boss)
       }
-      const key = i % 2 ? 'Space' : 'Enter'
-      if (q.type === 'match') await pressAction(page, key)
-      else await page.keyboard.press(key)
+      await pressAction(page, 'Enter')
     }
-    await page.locator('.exam-summary').waitFor()
-    await page.getByText('67%', {exact:true}).waitFor()
-    const completed = await saved(page)
-    assert.equal(completed.turn - opening.turn, 3)
-    await page.locator('.review-missed').click()
-    await page.locator('.answer-feedback.is-wrong').waitFor()
-    assert.equal(await page.locator('.question-title').textContent(), byId.get(items[0].id).prompt)
-    await pressAction(page, 'Space')
-    await page.locator('.exam-summary').waitFor()
-    assert.deepEqual((await saved(page)).records, completed.records)
-    assert.equal(new URL(page.url()).hash, '')
-    await checkModuleMilestone(page, questions)
-    assert.equal(gate.calls.length, 0)
-    console.log('PASS filters M0–M8 and Missed, two-answer mastery, keyboard, instant feedback, matching, saved drafts, blind mock and missed review')
-    console.log('PASS persisted themes, cached bank, mobile and desktop overflow checks at 320–1440 px')
+    await page.locator('#boss-result').waitFor()
+    const result = await saved(page)
+    assert.equal(result.boss.score, 8)
+    assert.equal(result.boss.health, 80)
+    assert.equal(result.earned, bossStart.earned + 200)
+    assert.equal(result.answered, bossStart.answered + 10)
+    for (const id of result.boss.missed) assert.equal(result.records[id].bars, 2)
+    await page.locator('#end-boss').click()
+    assert.equal((await saved(page)).boss, null)
+    await page.locator('.study-card').waitFor()
+    console.log('PASS ten-question blind Boss, resume, health and reward, missed-server demotion, inline return to network')
+
+    await openCheckpoint(page, checkpoint.final)
+    const finalQuestion = byId.get(checkpoint.final.card.id)
+    await selectAnswer(page, finalQuestion, true)
+    if (!['single','true-false'].includes(finalQuestion.type)) await pressAction(page, 'Enter')
+    await page.locator('#master-ending').waitFor()
+    assert.equal(await page.locator('.pw-progress').getAttribute('aria-valuenow'), '421')
+    assert.equal(await page.locator('.pw-region.pw-region-done').count(), 10)
+    await page.locator('.pw-depot').click()
+    await page.locator('#pw-data-center').waitFor()
+    assert.match(await page.locator('#pw-data-center').textContent(), /421\s*\/\s*421/)
+    await page.locator('.pw-depot').click()
+    assert.equal((await saved(page)).completed, true)
+    await page.reload()
+    await page.locator('#master-ending').waitFor()
+    assert((await page.locator('#master-ending').textContent()).includes('DevNet Master'))
+    await page.locator('#game-settings').click()
+    await page.locator('#reset-game').click()
+    await page.locator('#confirm-reset').waitFor()
+    assert.equal((await saved(page)).completed, true, 'Reset must await confirmation.')
+    await page.locator('#confirm-reset').click()
+    await page.locator('.study-card').waitFor()
+    const fresh = await saved(page)
+    assert.equal(fresh.card.id, first.id)
+    assert.equal(fresh.earned, 0)
+    assert.equal(fresh.answered, 0)
+    assert.equal(fresh.bossTickets, 0)
+    assert.equal(fresh.completed, false)
+    assert.equal(fresh.settings.sound, false)
+    assert.deepEqual(fresh.badges, [])
+    assert.equal(await page.locator('#master-ending:visible').count(), 0)
+    assert.equal(page.url(), base)
+    assert.deepEqual([...visited], [base])
+    assert.equal(gate.calls.length, 0, 'Existing bank cache should not make any source requests.')
+    console.log('PASS single-sitting 421/421 Master ending, persisted summary and confirmed full reset to question 1')
   } finally { await context.close() }
 }
 
 try {
   browser = await launch()
-  const [capture, bank] = await Promise.all([loadSourceCapture(), loadTestBank()])
+  const [capture, bank, moduleText] = await Promise.all([loadSourceCapture(), loadTestBank(), readFile('public/data/modules.json', 'utf8')])
   await rawFirstVisit(browser, capture)
   await coldStart(browser, capture)
-  await studyChecks(browser, bank)
+  await studyChecks(browser, bank, JSON.parse(moduleText))
   assert.deepEqual(failures, [])
-  console.log('PASS static subdirectory delivery with no unexpected requests or browser exceptions')
+  console.log('PASS production subdirectory, local assets and zero page exceptions')
 } finally {
   await browser?.close()
   server.closeAllConnections()

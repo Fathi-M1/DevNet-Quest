@@ -1,2 +1,7 @@
-# Execute the complete build now
-Read AGENTS.md, GAME-SPEC.md, DATA-CONTRACT.md and reference/design-reference.webp. Build a complete working DevNet Quest web application in this folder, not a mockup or plan. First clone https://github.com/itsriffchan/devnet-finals-reviewer into a temporary directory, inspect its actual data, assets, licensing and implementation. Extract all original questions and separate additional assessments if present. Use the included official course archives for module mapping. Do not guess answers or counts. Then implement the application, run automated tests and browser smoke tests if available, fix failures, and provide exact local launch and static deployment commands. Keep going through all phases without asking for routine design decisions. If external retrieval fails, report the exact failure and implement a clearly labeled import workflow; never substitute fake questions.
+# Start DevNet Quest
+
+Run `npm ci` on first use, then `npm run dev -- --open` from this directory with Node.js 22.18 or later.
+
+The playable bank is the existing 421-question DevNet reviewer. Reuse its question files and supplied explanations. Run `npm test`, `npm run build` and `npm run test:browser` before delivering a change.
+
+The README covers local play, the cached question bank and static deployment. The game specification defines the single-page network, mastery, rewards, Boss and ending. [README](README.md) · [Game specification](GAME-SPEC.md) · [Data contract](DATA-CONTRACT.md)

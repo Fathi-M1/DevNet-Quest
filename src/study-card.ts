@@ -5,7 +5,11 @@ import { el } from './ui'
 export interface StudyCardView {
   question: Question
   selected: string[]
-  mode: 'practice' | 'exam' | 'review'
+  mode: 'network' | 'boss' | 'review'
+  hiddenOptions?: string[]
+  hint?: string | null
+  traced?: boolean
+  verdict?: string
   result?: boolean | null
   label: string
   moduleLabel?: string
@@ -49,6 +53,7 @@ function answerOptions(view: StudyCardView, actions: StudyCardActions, revealed:
   list.setAttribute('role', 'group')
   list.setAttribute('aria-label', 'Answer choices')
   q.options.forEach((option, index) => {
+    if (!revealed && view.hiddenOptions?.includes(option.id)) return
     const chosen = selected.includes(option.id)
     const position = selected.indexOf(option.id)
     const keyPosition = q.correctOptionIds?.indexOf(option.id) ?? -1
@@ -191,7 +196,7 @@ function answerDetails(q: Question) {
 
 export function renderStudyCard(view: StudyCardView, actions: StudyCardActions): HTMLElement {
   const q = view.question
-  const revealed = view.mode !== 'exam' && view.result !== undefined
+  const revealed = view.mode !== 'boss' && view.result !== undefined
   const card = el('article', 'study-card')
   const meta = el('div', 'card-meta')
   meta.append(el('span', 'card-label', view.label), el('span', 'card-module', view.moduleLabel ?? q.module))
@@ -213,6 +218,12 @@ export function renderStudyCard(view: StudyCardView, actions: StudyCardActions):
     : 'Select one answer.'
   card.append(el('p', 'choice-instruction', instruction))
   card.append(q.type === 'match' ? matchingOptions(view, actions, revealed) : answerOptions(view, actions, revealed))
+  if (view.hint && !revealed) card.append(el('p', 'hint', 'Ping · ' + view.hint))
+  if (view.traced && !revealed) {
+    const supplied = explanation(q)
+    card.append(el('p', 'hint trace-note', 'Traceroute active · This answer cannot add a mastery bar.'))
+    if (supplied) card.append(supplied)
+  }
   const footer = el('div', 'card-footer')
   if (revealed) {
     const feedback = el('div', 'answer-feedback')
@@ -221,39 +232,15 @@ export function renderStudyCard(view: StudyCardView, actions: StudyCardActions):
     feedback.classList.add(view.result === null ? 'is-unscored' : view.result ? 'is-correct' : 'is-wrong')
     const outcome = view.result === null ? 'Unscored · no answer key' : view.result ? 'Correct' : 'Incorrect'
     feedback.append(el('strong', 'feedback-title', outcome))
+    if (view.verdict) feedback.append(el('span', 'feedback-detail', view.verdict))
     footer.append(feedback)
   }
   const next = actionButton(view.actionLabel, 'card-next', actions.advance)
   if (revealed) next.setAttribute('aria-describedby', 'study-verdict')
   next.disabled = !view.canAdvance
-  footer.append(next)
-  card.append(footer)
+  const autoChecked = view.mode === 'network' && !revealed && (q.type === 'single' || q.type === 'true-false')
+  if (view.mode !== 'review' && !autoChecked) footer.append(next)
+  if (footer.childElementCount) card.append(footer)
   if (revealed) card.append(answerDetails(q))
   return card
-}
-
-export interface ExamScoreView {
-  total: number
-  correct: number
-  scored: number
-  missed: number
-}
-
-export function renderExamSummary(score: ExamScoreView, actions: { reviewMissed(): void; restart(): void }): HTMLElement {
-  const panel = el('section', 'exam-summary')
-  const heading = el('h2', '', 'Exam results')
-  heading.id = 'exam-results'
-  heading.tabIndex = -1
-  panel.setAttribute('aria-labelledby', heading.id)
-  const percent = score.scored ? Math.round(score.correct * 100 / score.scored) + '%' : 'Unscored'
-  panel.append(heading, el('strong', 'score-value', percent))
-  const parts = [score.correct + ' of ' + score.scored + ' correct']
-  if (score.missed) parts.push(score.missed + ' missed')
-  if (score.total > score.scored) parts.push((score.total - score.scored) + ' unscored')
-  panel.append(el('p', 'score-detail', parts.join(' · ')))
-  const controls = el('div', 'summary-actions')
-  if (score.missed) controls.append(actionButton('Review missed', 'review-missed', actions.reviewMissed))
-  controls.append(actionButton('New exam', 'exam-restart', actions.restart))
-  panel.append(controls)
-  return panel
 }

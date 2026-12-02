@@ -1,337 +1,251 @@
 import './style.css'
-import { Learning, LEARNING_KEY } from './learning'
+import { GAME_KEY, NetworkGame, multiplier, type PowerId } from './game.js'
 import { loadStudyBank, type StudyModule } from './study-bank'
-import { renderStudyCard, renderExamSummary } from './study-card'
-import { button, el, icon } from './ui'
+import { renderStudyCard } from './study-card'
+import { createPixelWorld, type WorldView } from './pixel-world'
+import { badgeShelf, bossReport, gameGuide, masterEnding, powerDock, settingsPanel } from './game-panels'
+import { el, button } from './ui'
+import hitSound from '../assets/sounds/correct.wav'
+import missSound from '../assets/sounds/incorrect.wav'
+import rewardSound from '../assets/sounds/reward.wav'
+import toolSound from '../assets/sounds/click.wav'
 
-const app = document.querySelector<HTMLElement>('#app')!
-const header = el('header', 'masthead')
-const bar = el('div', 'topbar')
-const identity = el('div', 'brand')
-const mark = el('span', 'brand-icon')
-mark.append(icon('book'))
-identity.append(mark, el('span', 'wordmark', 'DevNet Quest'))
-
-const mastery = el('div', 'mastery')
-const masteryTitle = el('div', 'mastery-heading')
-const masteryPercent = el('strong')
-masteryTitle.append(el('span', '', 'Bank mastery'), masteryPercent)
-const track = el('div', 'mastery-track')
-track.setAttribute('role', 'progressbar')
-track.setAttribute('aria-label', 'Bank mastery')
-track.setAttribute('aria-valuemin', '0')
-track.setAttribute('aria-valuemax', '100')
-const masteredBar = el('span', 'mastered-bar'), familiarBar = el('span', 'familiar-bar')
-track.append(masteredBar, familiarBar)
-const legend = el('div', 'mastery-legend')
-const stages = ['unseen', 'familiar', 'mastered'] as const
-const counts = stages.map(stage => {
-  const item = el('span', 'legend-item ' + stage)
-  const count = el('b', '', '–')
-  item.append(el('i'), count, document.createTextNode(' ' + stage))
-  legend.append(item)
-  return count
-})
-mastery.append(masteryTitle, track, legend)
-const streak = el('div', 'streak')
-streak.title = 'Consecutive correct answers'
-const streakNumber = el('b', '', '0')
-streak.append(icon('flame'), streakNumber, el('span', '', 'streak'))
-const theme = button('', 'theme-control', () => {
-  if (lesson) {
-    lesson.setTheme(lesson.state.theme === 'light' ? 'dark' : 'light')
-    render()
-  }
-})
-theme.id = 'theme-toggle'
-function applyTheme(dark: boolean) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#16241e' : '#f6f5ee')
-  theme.replaceChildren(icon(dark ? 'sun' : 'moon'))
-  theme.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme')
-  theme.title = theme.getAttribute('aria-label')!
-}
-applyTheme(false)
-theme.disabled = true
-const tools = el('div', 'header-tools')
-tools.append(streak, theme)
-bar.append(identity, mastery, tools)
-header.append(bar)
-
-const main = el('main', 'desk')
-main.id = 'main'
-main.tabIndex = -1
-const titleRow = el('div', 'desk-heading')
-const headingGroup = el('div')
-const title = el('h1', '', 'Practice')
-const context = el('p', 'pool-context')
-headingGroup.append(title, context)
-const toggle = button('', 'exam-toggle', () => {
-  if (!lesson) return
-  lesson.setMode(lesson.state.mode === 'exam' ? 'practice' : 'exam')
+const app=document.querySelector<HTMLElement>('#app')!
+let game:NetworkGame|undefined
+let modules:StudyModule[]=[]
+let cacheNotice=''
+let effectNumber=0
+let lastSound:HTMLAudioElement|undefined
+const quiet=window.matchMedia('(prefers-reduced-motion: reduce)')
+const world=createPixelWorld({onSettings:()=>settings.open(),onRegion:id=>{
+  game?.setRegion(id)
   render()
-})
-toggle.id = 'mock-mode'
-toggle.setAttribute('role','switch')
-toggle.setAttribute('aria-checked','false')
-toggle.disabled = true
-const switchTrack = el('span', 'switch-track')
-switchTrack.append(el('i'))
-toggle.append(switchTrack, document.createTextNode('Mock Exam'))
-titleRow.append(headingGroup, toggle)
-const filters = el('div', 'filters')
-filters.setAttribute('role','group')
-filters.setAttribute('aria-label','Question filters')
-const warning = el('p', 'notice')
-warning.setAttribute('role','status')
-warning.hidden = true
-const panel = el('div', 'card-slot')
-const keys = el('p', 'key-guide')
-keys.setAttribute('aria-label','Keyboard shortcuts')
-keys.append(el('kbd','','1–9'), document.createTextNode(' Pick an answer'), el('i'), el('kbd','','Enter'), el('kbd','','Space'), document.createTextNode(' Continue'))
-keys.hidden = true
-const toast = el('div', 'milestone')
-toast.setAttribute('role','status')
-toast.setAttribute('aria-live','polite')
-main.append(titleRow, filters, warning, panel, keys)
-app.append(header, main, toast)
-if (/^#(campaign|practice|session|journal|settings)$/.test(location.hash)) history.replaceState(null,'',location.pathname + location.search)
-
-let lesson: Learning | undefined
-let modules: StudyModule[] = []
-let cacheNotice = ''
-let toastTimer = 0
-const filterButtons = new Map<string, HTMLButtonElement>()
-const numberOfQuestions = (n: number) => n + (n === 1 ? ' question' : ' questions')
-function nameOf(filter: string) {
-  if (filter === 'all') return 'All modules'
-  if (filter === 'missed') return 'Missed questions'
-  return modules.find(m => m.id === filter)?.title ?? filter.toUpperCase()
+}})
+const main=el('main','game-layout')
+const board=el('div','game-board')
+const station=el('div','question-station')
+const round=el('div','round-slot')
+const invitation=el('div')
+const routing=el('p','routing-note')
+const cardSlot=el('div','card-slot')
+const powerSlot=el('div','power-slot')
+const endingSlot=el('div')
+const notice=el('p','notice'); notice.setAttribute('role','status'); notice.hidden=true
+const keys=el('p','key-guide')
+keys.append(el('kbd','','1–9'),document.createTextNode('Pick'),el('i'),el('kbd','','Enter'),el('kbd','','Space'),document.createTextNode('Submit / next'))
+const badges=badgeShelf()
+const guide=gameGuide()
+const settings=settingsPanel({get:()=>game,refresh:()=>{if(!game?.state.settings.sound)lastSound?.pause();render()},reset:()=>{
+  game!.reset();effectNumber++;clearToasts();world.closeDataCenter();badges.element.open=guide.open=false;render()
+}})
+const notifications=el('div','notifications')
+notifications.setAttribute('role','status');notifications.setAttribute('aria-live','polite')
+const toastTimers=new Set<number>()
+function clearToasts() {
+  for(const timer of toastTimers) clearTimeout(timer)
+  toastTimers.clear();notifications.replaceChildren()
 }
-function initFilters() {
-  const ids = ['all', ...Array.from({length:9}, (_, i) => 'm' + i), 'missed']
-  for (const id of ids) {
-    const label = id === 'all' ? 'All' : id === 'missed' ? 'Missed' : id.toUpperCase()
-    const pill = button('', 'pill', () => {
-      lesson!.setFilter(id)
-      render()
+function toast(text:string) {
+  const item=el('div','toast',text)
+  notifications.append(item)
+  const timer=window.setTimeout(()=>{item.remove();toastTimers.delete(timer)},2800)
+  toastTimers.add(timer)
+}
+station.append(notice,routing,round,cardSlot,powerSlot,keys,endingSlot,invitation,badges.element,guide)
+board.append(world.element,station)
+main.append(board)
+app.append(main,settings.element,notifications)
+document.querySelector('#skip-question')?.addEventListener('click',()=>focusQuestion(true))
+quiet.addEventListener('change',()=>render())
+function focusQuestion(scroll:boolean) {
+  const target=cardSlot.querySelector<HTMLElement>('.question-title,h2') ?? endingSlot.querySelector<HTMLElement>('h2')
+  if(target) {
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    const where=target.getBoundingClientRect()
+    if(scroll && (where.top<0 || where.top>innerHeight*.85)) target.scrollIntoView({block:'start',behavior:'instant'})
+  }
+}
+function play(url:string) {
+  if(!game?.state.settings.sound) return
+  lastSound?.pause()
+  lastSound=new Audio(url)
+  lastSound.volume=.22
+  void lastSound.play().catch(()=>{})
+}
+function dispatchFeedback() {
+  if(!game)return
+  const e=game.effect
+  if(e || game.events.length) effectNumber++
+  if(e || game.events.length) {
+    if(e==='wrong'||e==='failover')play(missSound)
+    else if(e==='correct')play(hitSound)
+    else if(e)play(rewardSound)
+    // Show simultaneous awards together so the status region announces them once.
+    if(game.events.length) toast(game.events.join('  ·  '))
+  }
+}
+function doPower(id:PowerId) {
+  if(!game)return
+  if(!game.usePower(id)) return
+  if(!game.effect) play(toolSound)
+  dispatchFeedback();render()
+  cardSlot.querySelector<HTMLElement>('.question-title')?.focus({preventScroll:true})
+}
+function worldState(g:NetworkGame):WorldView {
+  const s=g.state
+  const ended=g.mastered===421
+  const signals:Record<string,WorldView['feedback']>={correct:'correct',wrong:'wrong',failover:'failover',mastered:'mastered',redeemed:'mastered',retransmit:'failover','boss-win':'correct'}
+  const regions=[{id:'m0',title:'No assigned questions'},...modules].map(m=>({id:m.id,title:m.title,...g.regionStats(m.id)}))
+  return {
+    mastered:g.mastered,total:g.questions.length,rank:g.rank,bandwidth:s.bandwidth,earned:s.earned,
+    uptime:s.uptime,best:s.bestUptime,multiplier:multiplier(s.uptime),links:s.links,filter:s.region,
+    regions,servers:s.pool.map(id=>({id,label:g.byId.get(id)!.sourceId,bars:s.records[id].bars,mistake:s.records[id].mistake})),
+    masteredServers:g.questions.filter(q=>s.records[q.id].bars===3).map(q=>({id:q.id,label:'Server '+q.sourceId+' · '+q.module})),
+    currentId:g.card?.id??null,regionLocked:!!s.boss,motion:s.settings.motion&&!quiet.matches,
+    feedback:ended&&g.effect?'ending':g.effect?signals[g.effect]:null,
+    eventKey:effectNumber,feedbackId:s.card?.id,masterBadge:s.completed
+  }
+}
+function bossControls(g:NetworkGame) {
+  const {boss,bossTickets}=g.state
+  round.replaceChildren();invitation.replaceChildren()
+  if(boss && !boss.finished) {
+    const bar=el('div','boss-bar')
+    const label=el('div');label.append(el('strong','pixel-label','Outage Boss'),el('small','','Feedback unlocks after question 10.'))
+    const health=el('progress','health');health.max=100;health.value=100
+    health.setAttribute('aria-label','Network health, revealed at the end')
+    bar.append(label,health);round.append(bar)
+  } else if(!boss && bossTickets>0) {
+    const bar=el('div','boss-offer')
+    const label=el('div')
+    label.append(el('strong','pixel-label','Outage Boss'),el('small','','10 mastered servers · 8/10 earns 200 BW'))
+    const go=button('Start Boss','boss-button',()=>{
+      if(g.startBoss()){render();focusQuestion(true)}
     })
-    pill.dataset.filter = id
-    if (id === 'all' || id === 'missed') pill.append(icon(id === 'all' ? 'grid' : 'repeat'))
-    pill.append(el('span','',label))
-    const detail = el('span','pill-extra')
-    pill.append(detail)
-    filterButtons.set(id,pill)
-    filters.append(pill)
+    go.id='start-boss'
+    if(g.mastered<10) {go.disabled=true;go.title='Restore at least ten servers first.'}
+    bar.append(label,go);invitation.append(bar)
   }
 }
-
-function updateChrome(study: Learning) {
-  const {state} = study
-  const overall = study.counts()
-  const percent = (n: number) => overall.total ? n * 100 / overall.total : 0
-  for (const [i,stage] of stages.entries()) counts[i].textContent = String(overall[stage])
-  const rate = String(Math.floor(percent(overall.mastered)))
-  masteryPercent.textContent = rate + '%'
-  mastery.title = 'A question is mastered after two correct answers in a row.'
-  track.setAttribute('aria-valuenow',rate)
-  track.setAttribute('aria-valuetext',overall.mastered + ' of ' + overall.total + ' mastered')
-  masteredBar.style.width = percent(overall.mastered) + '%'
-  familiarBar.style.width = percent(overall.familiar) + '%'
-  streakNumber.textContent = String(state.streak)
-  theme.disabled = toggle.disabled = false
-  applyTheme(state.theme === 'dark')
-  toggle.setAttribute('aria-checked', String(state.mode === 'exam'))
-  const activeExam = state.mode === 'exam' ? state.exam : null
-  for (const [id,pill] of filterButtons) {
-    const scope = study.counts(id)
-    const badge = pill.lastElementChild!
-    badge.replaceChildren()
-    const complete = id.startsWith('m') && id !== 'missed' && scope.total > 0 && scope.mastered === scope.total
-    if (id === 'missed') badge.textContent = String(scope.total)
-    else if (complete) badge.append(icon('check'))
-    badge.classList.toggle('mastered-badge', complete)
-    badge.setAttribute('aria-hidden', 'true')
-    const text = nameOf(id) + (complete ? ' · Module mastered' : '') + ' · ' + scope.mastered + ' of ' + scope.total + ' mastered'
-    pill.title = text
-    pill.setAttribute('aria-label', (id.startsWith('m') && id !== 'missed' ? id.toUpperCase() + ', ' : '') + text)
-    pill.setAttribute('aria-pressed', String(state.filter === id))
-    pill.disabled = !!activeExam
-  }
-  const scope = study.counts(state.filter)
-  title.textContent = activeExam?.reviewIndex != null ? 'Review missed' : state.mode === 'exam' ? 'Mock exam' : 'Practice'
-  context.textContent = activeExam ? numberOfQuestions(activeExam.items.length) + ' in this exam'
-    : nameOf(state.filter) + ' · ' + numberOfQuestions(scope.total) + (state.filter !== 'all' && state.filter !== 'missed' && scope.total ? ' · ' + scope.mastered + ' mastered' : '')
-  const message = [study.storageWarning,cacheNotice].filter(Boolean).join(' ')
-  warning.textContent = message
-  warning.hidden = !message
-}
-
-function messageCard(heading: string, detail: string, control?: HTMLButtonElement) {
-  const section = el('section','empty-card')
-  section.append(el('h2','',heading), el('p','',detail))
-  if (control) section.append(control)
-  return section
-}
-function emptyPanel() {
-  const filter = lesson!.state.filter
-  const back = button('Use all modules','primary',() => { lesson!.setFilter('all'); render() })
-  return filter === 'missed'
-    ? messageCard('No missed questions', 'A missed answer appears here until you answer that question correctly twice in a row.',back)
-    : messageCard('No questions in ' + filter.toUpperCase(), 'The current question bank has no questions assigned to this module.',back)
-}
-function examSetup(study: Learning) {
-  const total = study.pool().length
-  if (!total) return emptyPanel()
-  const section = el('section', 'exam-setup')
-  section.append(el('h2','','Set up your exam'), el('p','','Questions are drawn at random from your selected pool. Your score and explanations appear after the last answer.'))
-  const form = el('form','exam-form')
-  const label = el('label','','Number of questions')
-  const input = el('input')
-  input.type = 'number'
-  input.inputMode = 'numeric'
-  input.id = label.htmlFor = 'exam-size'
-  input.required = true
-  input.min = input.step = '1'
-  input.max = String(total)
-  input.value = String(Math.min(10,total))
-  const helper = el('small','','1–' + total + ' available')
-  helper.id = 'exam-limit'
-  input.setAttribute('aria-describedby',helper.id)
-  const row = el('div','size-row')
-  const start = el('button','primary','Start exam')
-  start.id = 'start-exam'
-  start.type = 'submit'
-  row.append(input,start)
-  form.append(label,row,helper)
-  form.onsubmit = event => {
-    event.preventDefault()
-    if (!form.reportValidity()) return
-    study.startExam(input.valueAsNumber)
-    render()
-    focusCard(true)
-  }
-  section.append(form)
-  return section
-}
-function focusCard(allowScroll: boolean) {
-  const next = panel.querySelector<HTMLElement>('.question-title,#exam-results')
-  next?.focus({preventScroll:true})
-  if (allowScroll && panel.getBoundingClientRect().top < -12) panel.scrollIntoView({block:'start',behavior:'instant'})
-}
-
-function celebrate(before: number, after: number) {
-  const milestone = Math.floor(after / 10) * 10
-  if (milestone <= before) return
-  clearTimeout(toastTimer)
-  toast.replaceChildren(icon('award'), el('strong','',milestone + ' correct answers!'))
-  toast.classList.add('visible')
-  toastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2600)
+function emptyCard(title:string,copy:string,action?:HTMLButtonElement) {
+  const panel=el('section','result-panel')
+  panel.append(el('h2','',title),el('p','',copy))
+  if(action)panel.append(action)
+  return panel
 }
 function render() {
-  const study = lesson
-  if (!study) return
-  updateChrome(study)
-  const {state,card,question,summary} = study
-  keys.hidden = !card
-  if (!card || !question) {
-    if (state.mode === 'exam' && summary) {
-      panel.replaceChildren(renderExamSummary({...summary, missed:summary.missed.length},{
-        reviewMissed() { study.startReview(); render(); focusCard(true) },
-        restart() { study.newExam(); render(); panel.querySelector('input')?.focus() }
-      }))
-    } else panel.replaceChildren(state.mode === 'exam' ? examSetup(study) : emptyPanel())
+  const g=game
+  if(!g)return
+  const s=g.state, boss=s.boss, current=g.card, q=g.question
+  const end=g.mastered===421
+  document.documentElement.dataset.motion=s.settings.motion&&!quiet.matches?'on':'off'
+  world.update(worldState(g))
+  badges.update(g)
+  const issue=[cacheNotice,g.storageWarning].filter(Boolean).join(' ')
+  notice.hidden=!issue;notice.textContent=issue
+  routing.hidden=s.region==='all'||!!boss
+  if(!routing.hidden) {
+    const region=modules.find(m=>m.id===s.region)
+    routing.textContent=region ? 'Next arrivals from '+s.region.toUpperCase()+' · '+region.title
+      : 'M0 has no assigned servers. Your current network stays online.'
+  }
+  bossControls(g)
+  powerSlot.replaceChildren();keys.hidden=!current
+  endingSlot.replaceChildren()
+  if(end) endingSlot.append(masterEnding(g))
+  if(boss?.finished) {
+    cardSlot.replaceChildren(bossReport(g,()=>{g.closeBoss();render();focusQuestion(true)}))
     return
   }
-  const exam = state.mode === 'exam' ? state.exam : null
-  const review = exam?.reviewIndex != null
-  const mode = review ? 'review' : state.mode
-  const last = review ? exam!.reviewIndex === summary!.missed.length - 1 : exam && exam.cursor === exam.items.length - 1
-  const check = mode === 'practice' && !card.submitted && !['single','true-false'].includes(question.type)
-  const actionLabel = review ? (last ? 'Back to results' : 'Next missed') : exam && last ? 'Finish exam' : check ? 'Check answer' : 'Next question'
-  const history = state.records[question.id]
-  let label = !history?.attempts ? 'Unseen' : history.run === 2 ? 'Mastered · 2/2' : 'Familiar · ' + history.run + '/2'
-  if (review) label = 'Missed ' + (exam!.reviewIndex! + 1) + ' / ' + summary!.missed.length
-  else if (exam) label = 'Question ' + (exam.cursor + 1) + ' / ' + exam.items.length
-  const module = study.moduleId(question)
-  const focusAfterPick = (selector:string) => {
-    render()
-    if (study.card?.submitted) panel.querySelector<HTMLButtonElement>('.card-next')?.focus({preventScroll:true})
-    else panel.querySelector<HTMLElement>(selector)?.focus({preventScroll:true})
+  if(!current || !q) {
+    if(end) cardSlot.replaceChildren()
+    else cardSlot.replaceChildren(emptyCard(s.region==='m0'?'No servers in M0':'Region complete',s.region==='m0'?'The supplied bank assigns its servers to M1–M8.':'All available servers in this region are restored.',
+      button('Connect all regions','primary',()=>{g.setRegion('all');render();focusQuestion(true)})))
+    return
   }
-  const node = renderStudyCard({
-    question, selected:card.selection, mode, result:card.submitted ? card.result : undefined, label,
-    moduleLabel: (module === 'unmapped' ? '' : module.toUpperCase() + ' · ') + question.module,
-    canAdvance: review || card.submitted || study.canSubmit, actionLabel
-  }, {
-    pick(option) {
-      const before = state.totalCorrect
-      study.select(option)
-      focusAfterPick('.answer-option[data-option-index="' + question.options.findIndex(o => o.id === option) + '"]')
-      celebrate(before, study.state.totalCorrect)
-    },
-    match(row,option) {
-      study.select(option,row)
-      focusAfterPick('.match-select[data-match-index="' + row + '"]')
-    },
-    advance() {
-      const before = state.totalCorrect
-      if (check) study.submit()
-      else study.next()
-      render()
-      if (check) panel.querySelector<HTMLButtonElement>('.card-next')?.focus({preventScroll:true})
-      else focusCard(true)
-      celebrate(before, study.state.totalCorrect)
-    }
-  })
-  panel.replaceChildren(node)
+  const record=s.records[q.id]
+  const checked=current.submitted && !boss
+  const single=q.type==='single'||q.type==='true-false'
+  const label=boss?'Boss '+(boss.cursor+1)+' / 10':'Server '+q.sourceId.padStart(3,'0')
+  const canAdvance=checked || g.canSubmit
+  const actionLabel=boss?(boss.cursor===9?'Finish Boss':'Next question'):checked?(end?'Finish session':'Next server'):single?'Select an answer':'Submit answer'
+  const say=checked ? current.result===false ? (current.undo===null?'Retransmitted · retry scheduled':'Retry scheduled · '+record.bars+'/3 bars')
+    : current.traced?'Traceroute · no bar added':record.bars===3?'Mastered · sent to the Data Center':record.bars+'/3 signal bars' : undefined
+  const node=renderStudyCard({question:q,selected:current.selection,mode:boss?'boss':'network',
+    result:checked?current.result:undefined,hiddenOptions:current.hidden,hint:current.hint,traced:current.traced,
+    verdict:say,label,moduleLabel:g.moduleId(q).toUpperCase()+' · '+q.module,actionLabel,canAdvance},
+    {pick(id){
+      const accepted=g.select(id)
+      if(accepted && !boss && single) g.submit(q.id)
+      dispatchFeedback();render()
+      if(g.card?.submitted) cardSlot.querySelector<HTMLButtonElement>('.card-next')?.focus({preventScroll:true})
+      else {
+        const index=q.options.findIndex(o=>o.id===id)
+        cardSlot.querySelector<HTMLElement>('[data-option-index="'+index+'"]')?.focus({preventScroll:true})
+      }
+    },match(row,id){
+      g.select(id,row);render()
+      cardSlot.querySelector<HTMLElement>('[data-match-index="'+row+'"]')?.focus({preventScroll:true})
+    },advance(){
+      const submitPractice=!boss&&!checked
+      if(submitPractice)g.submit(q.id)
+      else g.next()
+      dispatchFeedback();render()
+      if(submitPractice)cardSlot.querySelector<HTMLElement>('.card-next')?.focus({preventScroll:true})
+      else focusQuestion(true)
+    }})
+  node.dataset.server=q.id
+  const meta=node.querySelector('.card-meta')!
+  const bars=el('span','card-signal')
+  if(!boss) {
+    bars.setAttribute('aria-label',record.bars+' of 3 signal bars')
+    bars.title=record.bars+' / 3 signal bars'
+    for(let i=1;i<=3;i++)bars.append(el('i',record.bars>=i?'filled':''))
+    meta.firstElementChild!.append(bars)
+  }
+  cardSlot.replaceChildren(node)
+  powerSlot.append(powerDock(g,doPower))
 }
 
-document.addEventListener('keydown', event => {
-  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !lesson?.card) return
-  const target = event.target
-  if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input,textarea')) return
-  const row = target.closest<HTMLSelectElement>('.match-select')
-  if (/^[1-9]$/.test(event.key)) {
-    const n = Number(event.key)
-    const match = row ?? panel.querySelector<HTMLSelectElement>('.match-select:enabled:has(option:checked[value=""])')
-    if (match && !match.disabled && match.options[n]) {
-      event.preventDefault()
-      match.value = match.options[n].value
-      match.dispatchEvent(new Event('change',{bubbles:true}))
-      const remaining = panel.querySelector<HTMLSelectElement>('.match-select:enabled:has(option:checked[value=""])')
-      const next = remaining ?? panel.querySelector<HTMLButtonElement>('.card-next:enabled')
+document.addEventListener('keydown',event=>{
+  const g=game, target=event.target
+  if(!g || !g.card || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+    || !(target instanceof HTMLElement) || target.isContentEditable || settings.element.open || target.closest('input,textarea'))return
+  const power=({f:'filter',p:'ping',t:'trace',r:'retransmit'} as Record<string,PowerId>)[event.key.toLowerCase()]
+  if(power && !target.closest('select')) {event.preventDefault();doPower(power);return}
+  if(/^[1-9]$/.test(event.key)) {
+    const n=Number(event.key)
+    const row=target.closest<HTMLSelectElement>('.match-select')??cardSlot.querySelector<HTMLSelectElement>('.match-select:enabled:has(option:checked[value=""])')
+    if(row && !row.disabled && row.options[n]) {
+      event.preventDefault();row.value=row.options[n].value;row.dispatchEvent(new Event('change',{bubbles:true}))
+      const next=cardSlot.querySelector<HTMLElement>('.match-select:enabled:has(option:checked[value=""])')??cardSlot.querySelector<HTMLElement>('.card-next:enabled')
       next?.focus({preventScroll:true})
     } else {
-      const option = panel.querySelector<HTMLButtonElement>('.answer-option[data-option-index="' + (n - 1) + '"]:enabled')
-      if (option) {
-        event.preventDefault()
-        option.click()
-        if (!lesson.card?.submitted) focusCard(false)
-      }
+      const choice=cardSlot.querySelector<HTMLButtonElement>('.answer-option[data-option-index="'+(n-1)+'"]:enabled')
+      if(choice){event.preventDefault();choice.click();if(!g.card?.submitted)focusQuestion(false)}
     }
-  } else if (event.key === 'Enter' || event.key === ' ') {
-    if (target.closest('select,summary,a') || (target.closest('button') && !target.closest('.card-next'))) return
-    const advance = panel.querySelector<HTMLButtonElement>('.card-next:enabled')
-    if (advance) { event.preventDefault(); advance.click() }
+  } else if(event.key==='Enter'||event.key===' ') {
+    if(target.closest('select,summary,a') || (target.closest('button')&&!target.closest('.card-next')))return
+    const go=cardSlot.querySelector<HTMLButtonElement>('.card-next:enabled')
+    if(go){event.preventDefault();go.click()}
   }
 })
-window.addEventListener('storage', event => {
-  if ((event.key === LEARNING_KEY || event.key === null) && lesson?.reload()) render()
+window.addEventListener('storage',event=>{
+  if((event.key===GAME_KEY||event.key===null)&&game?.reload()) {clearToasts();render()}
 })
-
 async function open() {
-  panel.replaceChildren(messageCard('Loading questions…','Opening your saved question bank.'))
+  keys.hidden=true;badges.element.hidden=guide.hidden=true
+  cardSlot.replaceChildren(emptyCard('Connecting servers…','Loading your saved question bank.'))
   try {
-    const bank = await loadStudyBank()
-    modules = bank.modules
-    cacheNotice = bank.cacheNotice ?? ''
-    lesson = new Learning(bank.questions,modules)
-    initFilters()
+    const bank=await loadStudyBank()
+    modules=bank.modules;cacheNotice=bank.cacheNotice??''
+    game=new NetworkGame(bank.questions,modules)
+    badges.element.hidden=guide.hidden=false
     render()
-  } catch (error) {
-    const retry = button('Try again','primary',() => void open())
-    panel.replaceChildren(messageCard('Questions couldn’t load', (error instanceof Error ? error.message : 'Check your connection.') + ' Try again to open the reviewer.', retry))
+  } catch(error) {
+    const retry=button('Try again','primary',()=>void open())
+    cardSlot.replaceChildren(emptyCard('Servers unavailable',error instanceof Error?error.message:'Check your connection and try again.',retry))
   }
 }
 void open()
