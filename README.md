@@ -1,74 +1,58 @@
-﻿# DevNet Quest · Road to 421
+# DevNet Quest
 
-DevNet Quest is a static Vite and TypeScript study game for CS0016. It loads all 421 original questions across the eight official course modules and a separate bank of 157 bonus questions. It preserves the upstream ledger of 392 assessment appearances.
+DevNet Quest is a single-page reviewer for the 421 original CS0016 DevNet questions. Answer one question at a time, practice a module, or take a randomly sampled mock exam. The app runs entirely in the browser.
 
-## Play locally
+## Run locally
 
-In this delivered folder the dependencies and personal question bank are already present. Run this in PowerShell and Vite will open the game in your browser.
+Use Node.js 22.18 or later. From the project directory, run the following in Git Bash, macOS Terminal, or a Linux shell.
 
-```powershell
-npm.cmd run dev -- --open
+```bash
+npm ci
+npm run dev -- --open
 ```
 
-For a fresh checkout, use Node.js 22.18 or newer and run `npm ci` first. Vite prints the local URL, normally `http://127.0.0.1:5173/`. Stop the server with Ctrl+C. On macOS or Linux use `npm` in place of `npm.cmd`.
+Vite prints the address, normally `http://127.0.0.1:5173/`. In PowerShell, use `npm.cmd` in place of `npm` if script execution is restricted. Press Ctrl+C to stop the server.
 
-On a new browser profile the deployed site automatically downloads the three audited source files from GitHub, combines them with the course index, then opens the playable atlas. The first visit needs a connection to GitHub. Later visits reuse the browser’s saved bank. The development server can also read the supplied private `local-data/questions.json` directly. [Original reviewer](https://itsriffchan.github.io/devnet-finals-reviewer/) · [Audited upstream revision](https://github.com/itsriffchan/devnet-finals-reviewer/tree/254d3202eff7bb7cf8b4ba0fba59ace304d9cee5)
+## Practice and mastery
 
-## Campaign and practice
+- **All** draws from the entire original bank. The module pills narrow the pool. The supplied catalog assigns all 421 questions to **M1–M8**. **M0** has zero questions.
+- Pick a numbered answer to receive immediate feedback. For a multi-select or matching question, complete your selections and check the answer. Available explanations and per-choice study notes appear after grading. The card identifies disputed keys when you review the answer.
+- **Unseen** means you have never completed the question. **Familiar** means you have attempted it and are still working toward mastery. Two consecutive correct answers to the same question make it **mastered**. Getting a mastered question wrong returns it to familiar.
+- A wrong answer adds the question to **Missed** and schedules it again after three intervening cards when the selected pool is large enough. It leaves Missed when you master it.
+- The streak counts consecutive correct answers across questions. Every tenth correct answer earns a small celebration. A module pill gains its mastery badge when you master every question in that module.
+- Use **1–9** to choose a numbered answer and **Enter** or **Space** to check or advance. Matching rows also support native keyboard selection. Use the top-bar theme control to switch between paper and dark themes.
 
-Select a gemstone on the atlas to see its mission. Use the chapter controls to move around the realm and the campaign selector to switch to bonus assessments. The supplied campaigns divide into missions of 10–20 occurrences. A personal bank with fewer than ten questions forms a single smaller mission. Every mission is available from the start.
+## Mock exams
 
-Choose **Practice → Mixed-module exam** for a shuffled 10-, 25-, 50- or 100-question exam from the original campaign. It samples across all eight modules and shuffles the resulting question order. Submit to see your score and review why each choice fits or misses the question. Each original choice has a separately authored study note alongside the available upstream explanation. The 100-question version records a boss score.
+Choose **All** for a mixed-module exam, or select a module or Missed to practice that pool under exam conditions. Turn on **Mock Exam**, choose the number of questions, and start. Each exam samples that many distinct questions from the selected pool. Your selections are saved as you go. Grading and mastery updates happen when you finish the exam. The inline summary shows the score, and **Review missed** opens each incorrect response with its answer feedback.
 
-The Practice hall also offers topic, bookmarked, unanswered, redemption, randomized and endless rounds. The pool size is visible before starting. List view shows questions together. Use 1–9 to select a choice or focused matching response, and Enter to check or advance. The Journal shows progress toward three mastery credits per eligible question for the full campaign and each module. The total question counts include disputed items.
+Progress, theme, current card, exam selections, and review position are saved in localStorage for this browser profile and site address. Reopen the app at the same address to resume. Existing progress for matching original question IDs carries forward from the previous version.
 
-- A correct first-ever attempt earns 10 XP. The first time you master a question earns another 30 XP. Three correct answers in distinct rounds since the last mistake establish mastery.
-- A wrong answer resets the combo and that question’s mastery. Replaying a question in the same round cannot advance mastery. XP already earned stays on your record.
-- Combos of 5, 10 and 20 grant 5, 10 and 20 XP. Each 200 XP gains a level. The journal tracks achievements, cosmetic rewards, local-calendar streak, weak modules and topics, and boss scores.
-- The first mission star requires attempting every question. The second requires at least 80% verified mastery and the third requires 100%. Disputed source keys carry warnings and stay outside the verified denominator. Items with a missing key remain unscored.
+## Question files and first use
 
-## Save or transfer progress
+The app reads its course catalog, module index, and supplied choice notes as delivered. It first checks for an existing cached bank. In development, an existing private `local-data/questions.json` also works directly. To use a personal copy, place the existing bank JSON at that path before running Vite.
 
-The game saves answers, selections, option order, session position and preferences in versioned browser storage. Reopen the same origin to resume. Use Settings to export a progress JSON. On another device, open the campaign and restore the progress JSON in Settings. Settings has a two-step reset. Larger banks use IndexedDB to preserve exhibits and the occurrence ledger.
+On a fresh public deployment, the browser downloads the pinned reviewer files from GitHub and caches the bank locally. The first load on each new browser profile needs access to GitHub. The private JSON stays outside the published build. The original source also contains 157 bonus questions. This reviewer uses the 421 originals. The private development copy includes preformatted exhibits and has gaps in raster diagrams. The card shows the supplied availability notice when an exhibit is missing. [Question data audit](DATA-AUDIT.md) · [Pinned reviewer source](https://github.com/itsriffchan/devnet-finals-reviewer/tree/254d3202eff7bb7cf8b4ba0fba59ace304d9cee5)
 
-## Recover or update the source bank
+## Test, build, and preview
 
-The public build contains the app, graphics, audio, module assignments and authored answer notes. Browsers acquire the original question wording, options and keys directly from the pinned upstream repository. The private question bank, course archives and design reference are excluded from Git. The source loader tries the raw GitHub file URL first, then the GitHub Contents API for the same revision. An interrupted download offers a retry and leaves existing progress in place.
-
-The browser decodes the reviewer’s embedded diagrams alongside its question records. It also attempts to cache the separate JPEG linked from original question 318. If the image host refuses the request, the question displays an exhibit notice. The private development recovery has 57 preformatted exhibits and lacks the upstream raster dictionary. [Data audit](DATA-AUDIT.md)
-
-To rebuild the private bank, keep the two original `CS0016_DevNet_Part*of2.zip` archives under `sources/`. Use Python 3.10 or newer with PyMuPDF. The commands below use an adjacent, new reviewer checkout and pin the audited revision.
-
-```powershell
-git clone https://github.com/itsriffchan/devnet-finals-reviewer.git ../devnet-reviewer-source
-git -C ../devnet-reviewer-source checkout 254d3202eff7bb7cf8b4ba0fba59ace304d9cee5
-python -m pip install PyMuPDF
-python -B scripts/import_bank.py ../devnet-reviewer-source
+```bash
+npm test
+npm run build
+npm run test:browser
+npm run preview -- --open
 ```
 
-The maintainer importer reads the source literals as data. It writes the private bank, regenerates the review index for browsers and updates the audit reports. Run `python -B scripts/course_catalog.py` to regenerate the module catalog from the official PDFs.
+The build type-checks the app and writes production assets to `dist/`. Preview normally runs at `http://127.0.0.1:4173/`. The browser tests serve the production build under a repository-style subdirectory. If you need to install the test browser, run `npx playwright install chromium`.
 
-## Production build and verification
+## Deploy
 
-```powershell
-npm.cmd test
-npm.cmd run build
-npm.cmd run test:browser
-npm.cmd run preview -- --open
-```
+Publish the contents of `dist/` to any static HTTPS host. Vite uses a relative base, so the same build works at the domain root or a repository subdirectory.
 
-The build type-checks the application and writes `dist/`. The preview serves it over HTTP, normally on port 4173. On a machine without Chromium, Edge or Chrome, install the test browser with `npx playwright install chromium` before running the browser suite.
+For the existing GitHub Pages setup, include the rebuilt `dist/` in your own commit, then publish that directory from the committed project.
 
-The browser suite serves `dist/` under a repository-style subdirectory. It checks responsive layout from 320 to 1440 pixels, campaign and bonus navigation, keyboard interaction, concealed exam feedback, reload/resume, malformed imports, mute, backup and confirmed reset. Test sessions use isolated browser profiles. Private-source checks run when their local inputs are present.
-
-## Deploy the static build
-
-Any static host can serve the contents of `dist/`. Relative application asset URLs and hash navigation support repository subpaths. Use HTTPS or loopback HTTP. The app uses public GitHub access on the first download and requires no backend or credentials.
-
-For GitHub Pages, commit the current production `dist/` with the project. From your committed project on your own machine, publish the static directory to a Pages branch.
-
-```powershell
+```bash
 git subtree push --prefix dist origin gh-pages
 ```
 
-In the repository’s **Settings → Pages**, select **Deploy from a branch**, then **gh-pages** and **/(root)**. Rebuild, commit and repeat the subtree command to deploy an update. [GitHub Pages publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+In the repository's **Settings → Pages**, select **Deploy from a branch**, **gh-pages**, and **/(root)**. Rebuild and repeat the publish command after subsequent commits. [GitHub Pages publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
